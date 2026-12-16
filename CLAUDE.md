@@ -1,12 +1,17 @@
 # TODO: the project's name
 
-TODO: what the project is and who it is for, in two or three
-sentences.
+Whatnot-helper is a cleaner control panel for live Whatnot streams:
+one-tap actions, a quiet chat, and a helper that runs the routine
+stuff. It is for the owner first, a watch seller who streams from a
+computer with OBS, and is built so that other Whatnot sellers can
+use it too.
 
 ## Who decides
 
-TODO: who decides what the product does, how they want to be asked,
-and what a conversation may settle on its own.
+The owner decides what the product does. The owner does not read
+code: ask in plain words, as a question with two to four answers to
+tap, the recommended one first. A conversation may settle on its own
+whatever stays inside one module and can be undone later.
 
 ## The next step
 
