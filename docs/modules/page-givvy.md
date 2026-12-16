@@ -5,7 +5,7 @@ kind: page-actor
 phase: 5
 order: 5
 depends: [action-guard, page-health]
-files: [src/page-givvy/**]
+files: [src/page-givvy/**, e2e/page-givvy/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-givvy/"

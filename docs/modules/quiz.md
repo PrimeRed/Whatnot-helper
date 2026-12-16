@@ -5,7 +5,7 @@ kind: feature
 phase: 5
 order: 8
 depends: [page-post, page-chat, approved-words, risk-switches, screen]
-files: [src/quiz/**]
+files: [src/quiz/**, e2e/quiz/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/quiz/"

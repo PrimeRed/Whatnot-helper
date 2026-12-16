@@ -51,7 +51,10 @@ with their own key (D3, D9, D17).
 - **Where it lives.** Its code and its unit tests are in
   `src/<module>/`, a test beside what it tests as `*.test.ts` or
   `*.test.tsx`. Its end-to-end tests, where it has some, are in
-  `e2e/<module>/`. A walkthrough has only `e2e/<module>/`. `shell`
+  `e2e/<module>/`, as `*.spec.ts`. A module with a screen also has
+  `e2e/<module>/shots.spec.ts`, which saves a picture of each of
+  its screens into the folder that `SHOTS_DIR` names. A walkthrough
+  has only `e2e/<module>/`. `shell`
   alone also owns `src/entrypoints/`, where WXT looks. The fake
   Whatnot page is in `fakes/`. The copies of Whatnot's page that
   the owner saved are in `captures/`: they are the owner's, no

@@ -1,0 +1,46 @@
+{
+  "name": "whatnot-helper",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "postinstall": "node tools/checks/prepare.mjs",
+    "tools": "node tools/checks/setup-tools.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "rules": "node tools/checks/rules.mjs",
+    "unit": "vitest run",
+    "build": "node tools/checks/build.mjs",
+    "manifest": "node tools/checks/manifest.mjs",
+    "e2e": "node tools/checks/build.mjs && playwright test --pass-with-no-tests",
+    "secrets": "node tools/checks/secrets.mjs",
+    "audit-deps": "node tools/checks/audit.mjs",
+    "screenshot": "node tools/checks/screenshot.mjs",
+    "quick": "pnpm -s typecheck && pnpm -s lint && pnpm -s rules && pnpm -s unit && pnpm -s secrets",
+    "full": "pnpm -s typecheck && pnpm -s lint && pnpm -s rules && pnpm -s unit && pnpm -s manifest && pnpm -s e2e && pnpm -s secrets && pnpm -s audit-deps"
+  },
+  "dependencies": {
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@testing-library/preact": "3.2.6",
+    "@types/node": "22.20.8",
+    "@vitest/eslint-plugin": "1.6.28",
+    "eslint": "10.17.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-no-unsanitized": "4.1.5",
+    "eslint-plugin-playwright": "2.12.3",
+    "jsdom": "31.3.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "wxt": "0.21.5"
+  }
+}

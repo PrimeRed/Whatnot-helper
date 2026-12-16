@@ -5,7 +5,7 @@ kind: page-reader
 phase: 2
 order: 5
 depends: [types, lifecycle, page-health]
-files: [src/page-chat/**]
+files: [src/page-chat/**, e2e/page-chat/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-chat/"

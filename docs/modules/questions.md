@@ -5,7 +5,7 @@ kind: feature
 phase: 2
 order: 7
 depends: [page-chat, screen, store]
-files: [src/questions/**]
+files: [src/questions/**, e2e/questions/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/questions/"

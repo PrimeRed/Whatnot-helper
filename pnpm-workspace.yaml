@@ -1,0 +1,10 @@
+# The guards of D19. `pnpm -s rules` refuses a change that weakens them.
+minimumReleaseAge: 1440
+trustPolicy: no-downgrade
+strictPeerDependencies: false
+onlyBuiltDependencies:
+  - esbuild
+# A release that pnpm's trust check refuses though nothing is wrong
+# with it is listed here, each one by its exact version.
+trustPolicyExclude:
+  - undici-types@6.21.0

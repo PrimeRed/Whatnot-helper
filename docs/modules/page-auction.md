@@ -5,7 +5,7 @@ kind: page-reader
 phase: 3
 order: 3
 depends: [types, lifecycle, page-health]
-files: [src/page-auction/**]
+files: [src/page-auction/**, e2e/page-auction/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-auction/"

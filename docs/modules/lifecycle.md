@@ -5,7 +5,7 @@ kind: library
 phase: 1
 order: 2
 depends: [types]
-files: [src/lifecycle/**]
+files: [src/lifecycle/**, e2e/lifecycle/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/lifecycle/"

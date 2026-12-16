@@ -5,7 +5,7 @@ kind: page-reader
 phase: 2
 order: 2
 depends: [types, lifecycle]
-files: [src/page-health/**]
+files: [src/page-health/**, e2e/page-health/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-health/"

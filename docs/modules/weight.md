@@ -5,7 +5,7 @@ kind: feature
 phase: 4
 order: 4
 depends: [seller-api, page-lineup, run-sheet, screen]
-files: [src/weight/**]
+files: [src/weight/**, e2e/weight/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/weight/"

@@ -5,7 +5,7 @@ kind: feature
 phase: 4
 order: 5
 depends: [shell, screen, run-sheet, stop-all, settings]
-files: [src/shortcuts/**]
+files: [src/shortcuts/**, e2e/shortcuts/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/shortcuts/"

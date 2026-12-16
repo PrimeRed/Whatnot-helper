@@ -5,7 +5,7 @@ kind: page-reader
 phase: 3
 order: 2
 depends: [types, lifecycle, page-health]
-files: [src/page-lineup/**]
+files: [src/page-lineup/**, e2e/page-lineup/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-lineup/"

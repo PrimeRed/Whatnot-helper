@@ -5,7 +5,7 @@ kind: library
 phase: 3
 order: 1
 depends: [types]
-files: [src/action-guard/**]
+files: [src/action-guard/**, e2e/action-guard/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/action-guard/"

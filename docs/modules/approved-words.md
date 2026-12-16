@@ -5,7 +5,7 @@ kind: feature
 phase: 5
 order: 3
 depends: [store, settings]
-files: [src/approved-words/**]
+files: [src/approved-words/**, e2e/approved-words/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/approved-words/"

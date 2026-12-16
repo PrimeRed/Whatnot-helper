@@ -5,7 +5,7 @@ kind: page-reader
 phase: 2
 order: 3
 depends: [types, lifecycle, page-health]
-files: [src/page-video/**]
+files: [src/page-video/**, e2e/page-video/**]
 sources: [docs/sources/sketch-note.md]
 connectors: []
 done_check: "pnpm -s unit src/page-video/"

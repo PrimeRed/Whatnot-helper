@@ -5,7 +5,7 @@ kind: feature
 phase: 3
 order: 7
 depends: [action-guard, store, screen]
-files: [src/stop-all/**]
+files: [src/stop-all/**, e2e/stop-all/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/stop-all/"

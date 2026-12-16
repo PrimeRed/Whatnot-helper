@@ -5,7 +5,7 @@ kind: feature
 phase: 6
 order: 5
 depends: [obs-link, ai-vision, video-cards, page-post, screen]
-files: [src/spot-watch/**]
+files: [src/spot-watch/**, e2e/spot-watch/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/spot-watch/"

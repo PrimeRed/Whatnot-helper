@@ -5,7 +5,7 @@ kind: background
 phase: 1
 order: 3
 depends: [types]
-files: [src/router/**]
+files: [src/router/**, e2e/router/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/router/"

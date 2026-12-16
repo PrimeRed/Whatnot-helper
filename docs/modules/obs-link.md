@@ -5,7 +5,7 @@ kind: link
 phase: 6
 order: 1
 depends: [secrets, router, settings, types]
-files: [src/obs-link/**]
+files: [src/obs-link/**, e2e/obs-link/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/obs-link/"

@@ -5,7 +5,7 @@ kind: feature
 phase: 5
 order: 6
 depends: [page-givvy, schedules, risk-switches, screen, stop-all]
-files: [src/givvy-loop/**]
+files: [src/givvy-loop/**, e2e/givvy-loop/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/givvy-loop/"

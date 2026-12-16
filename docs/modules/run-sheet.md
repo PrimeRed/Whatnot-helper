@@ -5,7 +5,7 @@ kind: feature
 phase: 3
 order: 5
 depends: [page-run, page-lineup, page-auction, store, screen]
-files: [src/run-sheet/**]
+files: [src/run-sheet/**, e2e/run-sheet/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/run-sheet/"

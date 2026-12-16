@@ -5,7 +5,7 @@ kind: feature
 phase: 2
 order: 6
 depends: [page-chat, screen]
-files: [src/quiet-chat/**]
+files: [src/quiet-chat/**, e2e/quiet-chat/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/quiet-chat/"

@@ -22,10 +22,15 @@ prints the run, what is now and next, and what is parked.
 
 | For | Command |
 |---|---|
-| Setup | TODO: the exact command |
-| Quick check | TODO: the exact command |
-| One test | TODO: the exact command, with a sample test named |
-| Full check, as CI runs it | TODO: the exact command |
+| Setup | `pnpm -s install --frozen-lockfile && pnpm -s tools` |
+| Quick check | `pnpm -s quick` |
+| One test | `pnpm -s unit tools/checks/rules.test.mjs -t "refuses a size in rem and takes one in px"` |
+| Full check, as CI runs it | `pnpm -s full` |
+
+A check is quiet when it passes. One part of a check alone:
+`pnpm -s typecheck`, `lint`, `rules`, `unit`, `manifest`, `e2e`,
+`secrets` or `audit-deps`. A module's tests alone:
+`pnpm -s unit src/<module>/` or `pnpm -s e2e e2e/<module>/`.
 
 ## Where things are
 

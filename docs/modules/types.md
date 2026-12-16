@@ -5,7 +5,7 @@ kind: library
 phase: 1
 order: 1
 depends: []
-files: [src/types/**]
+files: [src/types/**, e2e/types/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/types/"

@@ -5,7 +5,7 @@ kind: page
 phase: 7
 order: 2
 depends: [settings]
-files: [src/privacy-notice/**]
+files: [src/privacy-notice/**, e2e/privacy-notice/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/privacy-notice/"

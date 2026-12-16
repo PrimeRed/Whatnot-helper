@@ -5,7 +5,7 @@ kind: library
 phase: 2
 order: 1
 depends: [fake-whatnot, page-capture]
-files: [src/fake-from-capture/**, fakes/captured/**]
+files: [src/fake-from-capture/**, e2e/fake-from-capture/**, fakes/captured/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/fake-from-capture/"

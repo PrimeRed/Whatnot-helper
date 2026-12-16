@@ -1,9 +1,9 @@
 ---
 name: "Puck"
-setup: "TODO: the command that readies a fresh clone, or leave it empty"
-quick_check: "TODO: the quick check, run often while building"
-full_check: "TODO: the full check, exactly what CI runs"
-screenshot: "TODO: the screenshot command, or leave it empty"
+setup: "pnpm -s install --frozen-lockfile && pnpm -s tools"
+quick_check: "pnpm -s quick"
+full_check: "pnpm -s full"
+screenshot: "pnpm -s screenshot"
 sensitive: ["src/secrets/**", "src/store/**", "src/router/**", "src/settings/**", "src/seller-api/**", "src/ai-vision/**", "src/obs-link/**", "src/page-capture/**", "src/action-guard/**", "src/risk-switches/**", "src/entrypoints/**", "captures/**", ".github/**", "tools/checks/**", "eslint.config.js", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.json", "vitest.config.ts", "playwright.config.ts", "wxt.config.ts"]
 extra_sections: ["Data and state", "Presentation"]
 ---
@@ -22,8 +22,7 @@ run's issue, not here.
 
 ## Publishing
 
-TODO: the steps that publish what a run landed, in order. "None" if
-nothing is published.
+None.
 
 ## Risky changes
 

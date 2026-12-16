@@ -5,7 +5,7 @@ kind: page-actor
 phase: 5
 order: 4
 depends: [action-guard, page-health, approved-words, risk-switches]
-files: [src/page-post/**]
+files: [src/page-post/**, e2e/page-post/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-post/"

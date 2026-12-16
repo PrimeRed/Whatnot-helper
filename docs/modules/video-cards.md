@@ -5,7 +5,7 @@ kind: feature
 phase: 6
 order: 4
 depends: [obs-link]
-files: [src/video-cards/**]
+files: [src/video-cards/**, e2e/video-cards/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/video-cards/"

@@ -5,7 +5,7 @@ kind: link
 phase: 6
 order: 3
 depends: [secrets, router, types]
-files: [src/ai-vision/**]
+files: [src/ai-vision/**, e2e/ai-vision/**]
 sources: [docs/sources/ai-note.md]
 connectors: []
 done_check: "pnpm -s unit src/ai-vision/"

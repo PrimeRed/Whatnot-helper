@@ -5,7 +5,7 @@ kind: link
 phase: 4
 order: 3
 depends: [secrets, router, types]
-files: [src/seller-api/**]
+files: [src/seller-api/**, e2e/seller-api/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/seller-api/"

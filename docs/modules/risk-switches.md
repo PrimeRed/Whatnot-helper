@@ -5,7 +5,7 @@ kind: feature
 phase: 5
 order: 1
 depends: [store, settings, screen]
-files: [src/risk-switches/**]
+files: [src/risk-switches/**, e2e/risk-switches/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/risk-switches/"

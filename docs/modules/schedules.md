@@ -5,7 +5,7 @@ kind: background
 phase: 5
 order: 2
 depends: [store, router, types]
-files: [src/schedules/**]
+files: [src/schedules/**, e2e/schedules/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/schedules/"

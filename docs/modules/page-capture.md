@@ -5,7 +5,7 @@ kind: page-reader
 phase: 1
 order: 7
 depends: [types, lifecycle, shell]
-files: [src/page-capture/**]
+files: [src/page-capture/**, e2e/page-capture/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-capture/"

@@ -5,7 +5,7 @@ kind: feature
 phase: 5
 order: 7
 depends: [page-post, page-chat, schedules, risk-switches, screen]
-files: [src/polls/**]
+files: [src/polls/**, e2e/polls/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/polls/"

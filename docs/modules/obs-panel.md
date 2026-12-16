@@ -5,7 +5,7 @@ kind: feature
 phase: 6
 order: 2
 depends: [obs-link, screen, settings, store]
-files: [src/obs-panel/**]
+files: [src/obs-panel/**, e2e/obs-panel/**]
 sources: [docs/sources/obs-panel-note.md]
 connectors: []
 done_check: "pnpm -s unit src/obs-panel/"

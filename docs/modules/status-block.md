@@ -5,7 +5,7 @@ kind: feature
 phase: 3
 order: 6
 depends: [page-auction, screen]
-files: [src/status-block/**]
+files: [src/status-block/**, e2e/status-block/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/status-block/"
