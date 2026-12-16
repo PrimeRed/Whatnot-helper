@@ -12,6 +12,10 @@ decision or a fix. Only open lines stay.
 - "maybe other games" besides the quiz (`docs/sources/idea.md`): which games is the owner's to say, when `quiz` is designed.
 - L15 is unproved: that the background part reaches OBS on real Chrome without a prompt. Try it once before `obs-link` is designed.
 - Which AI model recognises watches well enough is untested (D2, D9): try a few on the owner's own watches before `ai-vision` is designed.
+- A result that is called for and thrown away unread passes every check: the type check cannot see it, and lint refuses only an unhandled promise (`docs/modules/types.md`, Behaviour). A lint rule could refuse it; the lint's settings are a coder's (D19).
+- `secrets` will build on `types`, which gives the sealed `Secret` that no message, reason or event can hold (`docs/modules/types.md`, Decisions): when `secrets` is designed, it says how one is sealed and opened, and takes `types` into its `depends`.
+- The list of messages in `types` starts with one ask, `shell.hello`, named for `shell` before `shell` is designed (`docs/modules/types.md`, Decisions): when `shell` is designed, it says who answers that ask, or takes it off the list and names its own.
+- A helper that designs a module is not told how the kit reads a Decisions table: a row is the choice, its why and what was considered, with no column before them, and the choice holds the words "Taken, for review". The first design (`types`) learned it from the kit's code and from its reviewer. Say it where a helper reads it, or point a design's Map at `docs/modules/types.md` as the pattern.
 
 ## Defects
 

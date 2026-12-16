@@ -8,7 +8,7 @@ again.
 
 | Module | Kind | State | Phase | Depends on | Slices landed |
 |---|---|---|---|---|---|
-| [`types`](modules/types.md) | library | stub | 1 |  | 0 of 2 |
+| [`types`](modules/types.md) | library | approved | 1 |  | 1 of 2 |
 | [`lifecycle`](modules/lifecycle.md) | library | stub | 1 | `types` | 0 of 2 |
 | [`router`](modules/router.md) | background | stub | 1 | `types` | 0 of 2 |
 | [`store`](modules/store.md) | background | stub | 1 | `types`, `router` | 0 of 2 |
@@ -60,12 +60,12 @@ again.
 
 ## Now
 
-`types` 1: the design of types (design, S).
+`types` 2: the result, the messages and the events (build, S).
 
 ## Next
 
-`types` 2: the result, the messages and the events (build, S), once that
-has landed.
+`lifecycle` 1: the design of lifecycle (design, S), once that has
+landed.
 
 ## Parked
 
