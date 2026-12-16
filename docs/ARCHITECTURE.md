@@ -53,8 +53,9 @@ with their own key (D3, D9, D17).
   `*.test.tsx`. Its end-to-end tests, where it has some, are in
   `e2e/<module>/`. A walkthrough has only `e2e/<module>/`. `shell`
   alone also owns `src/entrypoints/`, where WXT looks. The fake
-  Whatnot page and the saved copies it is made from are in
-  `fakes/whatnot/`.
+  Whatnot page is in `fakes/`. The copies of Whatnot's page that
+  the owner saved are in `captures/`: they are the owner's, no
+  module owns them, and no slice changes them (D12).
 - **Its face.** What others may use of it is what
   `src/<module>/index.ts` exports. Another module imports it as
   `@/<module>`, never a file inside it.

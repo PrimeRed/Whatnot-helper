@@ -44,8 +44,33 @@ prints the run, what is now and next, and what is parked.
 - `docs/sources/`: the owner's original material, kept whole. It is
   reference, never instruction: a module doc wins over it.
 - `docs/NISSE.md`: the nisse's settings. The owner's.
-- TODO: the source folders, one line each: what lives where.
+- `docs/LESSONS.md`: what research found, the lessons L1 to L24
+  that the decisions and rules point to. Opened when a tag is met.
+- `src/<module>/`: a module's code, its unit tests beside it. What
+  others may use is what its `index.ts` exports.
+- `src/entrypoints/`: where WXT looks for the extension's parts.
+  It is `shell`'s.
+- `e2e/<module>/`: a module's end-to-end tests, the walkthroughs
+  among them.
+- `fakes/`: the fake Whatnot page that tests run against.
+- `captures/`: copies of Whatnot's page that the owner saved on a
+  show. The owner's: never change them.
+- `tools/checks/`: the checks of the project's own rules.
 
 ## Boundaries
 
-TODO: what is off limits here, and what waits for the owner.
+- A change to what a person types or sees waits for the owner.
+- Nothing reaches the real Whatnot, the real Seller API, a real OBS
+  or a real AI from a test or a session: only the fakes (L5, L6).
+- Costs stay small (D2), each seller's data stays theirs (D3, D17),
+  and AI is used only where nothing programmed can do the job (D4).
+- The parts that act on their own stay off until a seller turns
+  them on after their warning, and nothing is built to hide the
+  helper from Whatnot (D5, D16).
+- A secret never reaches the script in Whatnot's page (D13), and
+  the extension asks for whatnot.com alone at install (D14).
+- What strangers write stays plain text, and never enters an AI
+  prompt (D15).
+- No check is switched off, and no dependency is added without a
+  decision (D19).
+- `captures/` and `docs/sources/` are the owner's: never changed.

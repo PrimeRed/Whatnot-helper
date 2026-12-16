@@ -4,8 +4,8 @@ setup: "TODO: the command that readies a fresh clone, or leave it empty"
 quick_check: "TODO: the quick check, run often while building"
 full_check: "TODO: the full check, exactly what CI runs"
 screenshot: "TODO: the screenshot command, or leave it empty"
-sensitive: ["TODO: the sensitive paths, or leave the list empty"]
-extra_sections: []
+sensitive: ["src/secrets/**", "src/store/**", "src/router/**", "src/settings/**", "src/seller-api/**", "src/ai-vision/**", "src/obs-link/**", "src/page-capture/**", "src/action-guard/**", "src/risk-switches/**", "src/entrypoints/**", "captures/**", ".github/**", "tools/checks/**", "eslint.config.js", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.json", "vitest.config.ts", "playwright.config.ts", "wxt.config.ts"]
+extra_sections: ["Data and state", "Presentation"]
 ---
 
 # The nisse's settings
@@ -27,5 +27,4 @@ nothing is published.
 
 ## Risky changes
 
-TODO: who the owner shows a change marked worth a coder's look.
-"Nobody yet" if there is no one.
+Nobody yet.
