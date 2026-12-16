@@ -1,4 +1,4 @@
-# TODO: the project's name
+# Whatnot-helper
 
 Whatnot-helper is a cleaner control panel for live Whatnot streams:
 one-tap actions, a quiet chat, and a helper that runs the routine

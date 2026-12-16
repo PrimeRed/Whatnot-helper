@@ -1,5 +1,5 @@
 ---
-name: "TODO: the name this project's nisse carries"
+name: "Puck"
 setup: "TODO: the command that readies a fresh clone, or leave it empty"
 quick_check: "TODO: the quick check, run often while building"
 full_check: "TODO: the full check, exactly what CI runs"

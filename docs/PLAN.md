@@ -32,7 +32,7 @@ never rewritten.
 | D4 | AI is used only where nothing programmed can do the job, such as recognising a watch or writing quiz questions. Everything else is plain programmed logic: hiding joins, timers, loops, buttons, counting votes. A module's design says which of its parts use AI, and why. | The owner's word (`docs/sources/ai-note.md`); it also serves D2. | 2026-12-16 |
 | D5 | Everything the owner asked for is built, though part of it is a grey area in Whatnot's rules. What Whatnot's official Seller API can do goes through it. The parts that act on their own (the chat host's posts, givvy loops, timed polls) start switched off: a seller turns each on after a plain warning that Whatnot's rules may not allow it. The host is paced so that it never floods chat, real givvys run through Whatnot's own givvy feature, and nothing is built to hide the tool from Whatnot. | The owner first asked to keep within Whatnot's rules, then chose the full extension knowing the clash, and settled it this way: each seller chooses their own risk, informed. Whatnot's terms reportedly ban "automated use" broadly and, from 2 December 2026, bots that inflate chat activity; no ban of a seller for such a tool was found, which is tolerance, not permission. The terms were read as search excerpts only: their exact wording, or a written answer from Whatnot support, is still owed (`docs/QUEUE.md`). | 2026-12-16 |
 | D6 | It is a Chrome extension that sits on Whatnot's own seller live page: a quiet chat, one-press actions and a programmed chat host, driving the page for the seller. It also uses Whatnot's official Seller API, with the seller's own token, for what that covers (shipping weight, the line-up), and OBS's built-in link for the camera picture and for cards on the video. | See "Why D6" below. | 2026-12-16 |
-| D7 | TODO: the stack | TODO: the reason | TODO: the day it was taken |
+| D7 | It is built with WXT (pinned to an exact version, its auto-imports off) as a Manifest V3 extension for Chrome alone; Preact with TSX for the panel, in an open shadow root on Whatnot's page; TypeScript 6 in strict mode; Vitest with jsdom for unit tests against saved copies of Whatnot's page; Playwright with its own headless Chromium for end-to-end tests against a fake Whatnot page, a fake OBS and a fake Seller API; ESLint with typescript-eslint; pnpm; Node 24. | See "Why D7" below. | 2026-12-16 |
 
 ## Why D6
 
@@ -125,3 +125,56 @@ from search excerpts; GitHub pages were read in full.
   <https://svyatov.com/blog/keeping-code-alive-on-a-dom-you-dont-own-12-year-chrome-extension-story/>.
 - OBS's link:
   <https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md>.
+
+## Why D7
+
+The owner chose it as recommended. WXT is the best-kept toolkit for
+Chrome extensions (0.21.5, October 2026) and has the strongest
+testing: a Vitest plugin and an in-memory fake of the browser's own
+functions. Plasmo has had no release in 19 months; CRXJS and a
+hand-written manifest would leave the builder to write the
+shadow-root mounting, the fake browser and the packaging itself.
+Preact is about 7 kB against React's 115 kB, which matters since it
+loads into Whatnot's page each time (D1). Chrome is the only browser
+Whatnot supports for sellers who stream with OBS. TypeScript stays
+at 6 because typescript-eslint does not yet run on 7.
+
+**What the stack's research adds to the lessons.**
+
+- L11. WXT is not yet at 1.0 and its upgrades break things: its
+  version is pinned, and an upgrade is a slice of its own.
+- L12. The panel is styled in px, never rem: rem follows Whatnot's
+  page and leaks through the shadow root.
+- L13. Playwright cannot open Chrome's real side panel, so the main
+  panel lives in the page, and tests keep shadow roots open and run
+  one worker.
+- L14. A schedule is kept in the browser's storage as its next time
+  to fire, and an alarm wakes the background part, which tells the
+  page to act; what was missed is reconciled when the page loads
+  (L2). An alarm may be no closer than 30 seconds.
+- L15. The link to OBS opens from the extension's own background
+  part or page, never from the script in Whatnot's page, which
+  Whatnot's own security rules and Chrome's local-network prompt
+  would stop. It is to be checked once on real Chrome.
+- L16. The AI call uses the seller's own key, kept in their browser
+  and sent only to the AI provider, behind one interface so that a
+  shared service can replace it later (D2, D3). A seller without a
+  key loses only the parts that need AI (D4).
+- L17. The Chrome Web Store wants a privacy policy and a plain
+  notice in the product of what data goes where, even for data that
+  never leaves the browser.
+- L18. Green checks prove nothing about today's live Whatnot page
+  (L5): the extension checks at run time that it can still find
+  what it needs, and tells the seller plainly when it cannot.
+
+**The sources.** <https://github.com/wxt-dev/wxt>,
+<https://github.com/wxt-dev/wxt/blob/main/docs/guide/essentials/unit-testing.md>,
+<https://github.com/crxjs/chrome-extension-tools/discussions/974>,
+<https://github.com/PlasmoHQ/plasmo>,
+<https://github.com/microsoft/playwright/blob/main/docs/src/chrome-extensions-js-python.md>,
+<https://github.com/microsoft/playwright/issues/26693>,
+<https://github.com/WICG/local-network-access/issues/41>,
+<https://github.com/chromium/chromium/blob/main/extensions/browser/api/alarms/alarms_api_constants.h>,
+<https://github.com/obsproject/obs-browser/blob/master/README.md>,
+<https://github.com/nanobrowser/nanobrowser>, and the npm registry
+for versions and dates.
