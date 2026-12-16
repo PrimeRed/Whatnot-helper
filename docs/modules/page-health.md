@@ -19,7 +19,7 @@ slices:
 
 ## 1. Purpose
 
-Checks, while the helper runs, that each thing the helper needs can still be found in Whatnot's page, and says which cannot (L1, L18). It mends nothing: when a part is missing the helper says so and steps aside (D10).
+Tells, while the helper runs, which of the things it needs can no longer be found in Whatnot's page (L1, L18). It mends nothing: when a part is missing the helper says so and steps aside (D10).
 
 ## 2. Behaviour
 

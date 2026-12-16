@@ -19,7 +19,7 @@ slices:
 
 ## 1. Purpose
 
-Finds Whatnot's own video picture in the page and places it in the centre of the helper's screen, whole and uncovered: "the video feed is 1080p or 720p vertical". It moves Whatnot's own player and never copies or records the picture.
+Places Whatnot's own video picture in the centre of the helper's screen, whole and uncovered: "the video feed is 1080p or 720p vertical". It moves Whatnot's own player and never copies or records the picture.
 
 ## 2. Behaviour
 

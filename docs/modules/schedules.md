@@ -19,7 +19,7 @@ slices:
 
 ## 1. Purpose
 
-Keeps each timed job as its next time to fire, wakes on an alarm, and tells the page to act (L2, L14). What was missed while the page was closed is not made up for in a burst. It decides nothing about what a job does.
+Keeps each timed job firing at its time, though the background part sleeps in between (L2, L14): a job is kept as its next time to fire, an alarm wakes the background part, and the page is told to act. What was missed while the page was closed is not made up for in a burst. It decides nothing about what a job does.
 
 ## 2. Behaviour
 

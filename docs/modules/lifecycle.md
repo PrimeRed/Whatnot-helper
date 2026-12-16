@@ -19,7 +19,7 @@ slices:
 
 ## 1. Purpose
 
-Every listener, observer and timer of the page's script is set through it, and it removes them all when Whatnot's page moves on or the extension reloads (L23). It does not decide what they do.
+The one place where a listener, an observer or a timer of the page's script is set, so that every one of them is removed when Whatnot's page moves on or the extension reloads (L23). It does not decide what they do.
 
 ## 2. Behaviour
 

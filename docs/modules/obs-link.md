@@ -20,7 +20,7 @@ slices:
 
 ## 1. Purpose
 
-Talks to OBS on the seller's own computer through OBS's built-in link, from the background part (L15): it takes a picture of the camera, and does what the OBS panel and the video cards ask. Access to OBS is asked for when the seller switches it on (D14). It reaches no other computer.
+Talks to OBS on the seller's own computer through OBS's built-in link, from the background part (L15), for the parts that need OBS: a picture of the camera, the OBS panel's buttons, the cards on the video. Access to OBS is asked for when the seller switches it on (D14). It reaches no other computer.
 
 ## 2. Behaviour
 
