@@ -1,0 +1,10 @@
+# The secret scan's settings. A made-up sample that the scan takes
+# for a real key is listed here, with the reason.
+title = "whatnot-helper"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "What the setup and the build write, and the lock file's checksums"
+paths = ['''(^|/)node_modules/''', '''(^|/)\.output/''', '''(^|/)\.wxt/''', '''(^|/)test-results/''', '''(^|/)\.git/''', '''pnpm-lock\.yaml$''']

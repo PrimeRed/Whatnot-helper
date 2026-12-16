@@ -1,0 +1,18 @@
+{
+  "preact": "D7: the helper's screen",
+  "wxt": "D7: the extension's toolkit, pinned exactly (L11)",
+  "vite": "D7: WXT and Vitest build with it",
+  "typescript": "D7: at 6 until typescript-eslint runs on 7",
+  "vitest": "D7: unit tests",
+  "jsdom": "D7: a page for unit tests",
+  "@testing-library/preact": "D7: unit tests of the screen's parts",
+  "@playwright/test": "D7: end-to-end tests, at the version the builders' sessions hold a browser for",
+  "@axe-core/playwright": "D18: the screen is checked for what a keyboard or a reader cannot use",
+  "eslint": "D7: lint",
+  "typescript-eslint": "D7: lint of TypeScript",
+  "eslint-plugin-jsx-a11y": "D18: controls with labels, reachable by keyboard",
+  "eslint-plugin-no-unsanitized": "D15: no text put into the page as HTML",
+  "eslint-plugin-playwright": "D19: no skipped test, no fixed wait",
+  "@vitest/eslint-plugin": "D19: no skipped test",
+  "@types/node": "D7: types for the checks and the configs"
+}

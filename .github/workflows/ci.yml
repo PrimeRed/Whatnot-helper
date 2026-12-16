@@ -1,0 +1,38 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - name: setup
+        run: |
+          pnpm -s install --frozen-lockfile && pnpm -s tools
+      - name: nisse check
+        run: tools/nisse/nisse check
+      - name: nisse done-checks
+        run: tools/nisse/nisse done-checks
+      - name: docs only
+        id: docs
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only --no-renames origin/main...HEAD)
+          if echo "$changed" | grep -qv '^docs/'
+          then echo only=false >> "$GITHUB_OUTPUT"
+          else echo only=true >> "$GITHUB_OUTPUT"
+          fi
+      - name: full check
+        if: steps.docs.outputs.only != 'true'
+        run: |
+          pnpm -s full
