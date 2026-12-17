@@ -11,7 +11,7 @@ again.
 | [`types`](modules/types.md) | library | approved | 1 |  | 1 of 2 |
 | [`lifecycle`](modules/lifecycle.md) | library | approved | 1 |  | 1 of 2 |
 | [`router`](modules/router.md) | background | approved | 1 | `types` | 1 of 2 |
-| [`store`](modules/store.md) | background | stub | 1 | `types`, `router` | 0 of 2 |
+| [`store`](modules/store.md) | background | approved | 1 | `types`, `router` | 1 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | stub | 1 |  | 0 of 3 |
 | [`shell`](modules/shell.md) | extension | stub | 1 | `types`, `lifecycle`, `router`, `fake-whatnot` | 0 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | stub | 1 | `types`, `lifecycle`, `shell` | 0 of 3 |
