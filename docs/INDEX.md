@@ -9,7 +9,7 @@ again.
 | Module | Kind | State | Phase | Depends on | Slices landed |
 |---|---|---|---|---|---|
 | [`types`](modules/types.md) | library | approved | 1 |  | 1 of 2 |
-| [`lifecycle`](modules/lifecycle.md) | library | stub | 1 | `types` | 0 of 2 |
+| [`lifecycle`](modules/lifecycle.md) | library | approved | 1 |  | 1 of 2 |
 | [`router`](modules/router.md) | background | stub | 1 | `types` | 0 of 2 |
 | [`store`](modules/store.md) | background | stub | 1 | `types`, `router` | 0 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | stub | 1 |  | 0 of 3 |
@@ -64,8 +64,8 @@ again.
 
 ## Next
 
-`lifecycle` 1: the design of lifecycle (design, S), once that has
-landed.
+`lifecycle` 2: setting and removing listeners, observers and timers
+(build, S), once that has landed.
 
 ## Parked
 
