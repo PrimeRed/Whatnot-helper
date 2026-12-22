@@ -1,6 +1,7 @@
 ---
 module: page-capture
-state: designed
+state: approved
+approved: 2026-12-22
 kind: page-reader
 phase: 1
 order: 7
@@ -278,6 +279,8 @@ of the press. Its top, which says what was taken out, is under
 - Decides: the owner
 
 ### In which corner of Whatnot's page should the small Capture button sit, until the helper has a screen of its own?
+
+Decided: Bottom left, by the owner, 22 December 2026.
 
 - Bottom left (recommended): the corner that web pages most often
   leave free. No builder has seen Whatnot's page, so only you can
