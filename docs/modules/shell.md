@@ -268,6 +268,9 @@ Decided: `https://www.whatnot.com/dashboard/live/` and then the show's
 
 ### When the helper is updated while a show is on, what should happen in the open page?
 
+Decided: It comes back by itself within seconds, by the owner, 22
+  December 2026.
+
 - It comes back by itself within seconds (recommended): the new
   background part puts a fresh copy of the script into the show's
   page, and nothing is loaded again. Tried on Chromium by hand. It
