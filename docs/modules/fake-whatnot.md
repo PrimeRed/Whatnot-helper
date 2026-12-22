@@ -10,11 +10,12 @@ files: [fakes/whatnot/**, e2e/fake-whatnot/**]
 sources: []
 connectors: []
 done_check: "pnpm -s e2e e2e/fake-whatnot/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of fake-whatnot", size: S, state: landed}
   - {id: 2, kind: build, title: "a hand-made seller page and its server for tests", size: M, state: todo}
   - {id: 3, kind: build, title: "the show's script: chat, joins and an auction on a clock", size: M, state: todo}
+  - {id: 4, kind: build, title: "a saved copy's make drawn, with the show played into it", size: M, state: todo}
 ---
 
 # fake-whatnot: a fake Whatnot seller page for tests
@@ -67,11 +68,9 @@ the screen of the address it is at.
 | `auction` | what is on sale: the item, the top bid and who made it, the time left. Or how the last one ended. Or that nothing is on sale |
 | `lineup` | the products waiting, in order |
 
-Its structure is made by hand and is a guess: no builder has seen
-Whatnot's page (L5). It has a role and a label where one belongs,
-and class names that mean nothing. No page reader is to be built on
-it: readers come after `fake-from-capture`. It also holds what a
-saved copy must not keep (D12): a script in the page and one in a
+Its structure is a guess made by hand (L5), with a role and a label
+where one belongs and class names that mean nothing: no page reader
+is built on it. It also holds what a saved copy must not keep (D12): a script in the page and one in a
 file; addresses, in a link to the host, in a link to another host
 and in a picture; ids; attributes that hold the id of a viewer or
 a product; and what looks like an email address and what looks like
@@ -139,16 +138,30 @@ reload and a move: a part until its `restore`, new names for good.
 | `remake` a part of words: `head`, `chat`, `auction` or `lineup` | Its words are there in the same order, in other elements: each a plain `div` or `span` with no role, no label and no attribute but its class, all one level deeper, and no box to type in. What the show adds comes in the same make |
 | `restore` a part | It is as the page first made it, with the show where it stands |
 
+**A make** given to `attach` is drawn in the hand-made live screen's
+place: data, `fake-from-capture`'s or a test's own, drawn as that
+doc says under ["Drawn"](fake-from-capture.md#2-behaviour), the
+show's words worded as on the hand-made page. A word with no spot
+is not shown, and one that the show lacks then, as a bidder before
+the first bid, is put in empty. A kind with no piece is drawn as
+the hand-made page makes it, marked `data-by-hand`: a guess still. Elsewhere the fake adds only what a
+copy never keeps: its script, its style, and to each element a
+class name that means nothing. Nothing is planted and no link
+added: only Back and Forward lead from this live screen to the
+other, which is the fake's own. The picture plays in the first
+`video` of the `video` part, or not at all. The clock and the
+changes of structure hold as above. A part is the element at its
+spot, and remade it keeps its texts, the copy's made-up ones too,
+and no word that stood in a label.
+
 **What it leaves to others.**
 
 - Starting the browser and loading the extension: the test's, and
   `shell`'s. Running behind `nowhere` is each test's own, until
   the runner's settings do it (`docs/QUEUE.md`).
-- What a seller presses: starting an auction, posting, a givvy.
-  The fake has no such control yet (`docs/QUEUE.md`).
-- The real structure: `fake-from-capture`. Show and structure are
-  kept apart here, so that a show can play into another make of
-  the page; what such a make must give is settled with that design.
+- What a seller presses, as starting an auction: no such control
+  yet (`docs/QUEUE.md`).
+- The make of Whatnot's real structure: `fake-from-capture`.
 - That a reader then says what it cannot find: its own acceptance.
 
 ## 3. Interface
@@ -163,7 +176,7 @@ const nowhere: { server: string }     // for the browser's `proxy` setting: it l
 const planted: { email: string; token: string }
 const standard: Show
 
-function attach(context: BrowserContext, options?: { show?: Show; picture?: 1080 | 720 }): Promise<Fake>
+function attach(context: BrowserContext, options?: { show?: Show; picture?: 1080 | 720; make?: Make }): Promise<Fake>
 
 type Fake = {
   tab(page: Page): Tab                // that tab's fake, opened yet or not
@@ -191,6 +204,9 @@ type Happening = { at: number } & (
 - `BrowserContext` and `Page` are Playwright's. `attach` takes any
   context, the one that holds the loaded extension among them, once,
   before a tab of it opens a whatnot.com address.
+- `Make` is [fake-from-capture's](fake-from-capture.md#3-interface),
+  written again in the face, as neither module imports the other.
+  The fake reads `page` and `pieces` alone.
 - A mistake of the test's throws, and the test fails: a show that
   cannot happen, a `to` back in time, a second `attach`. It is no
   part of the helper, and gives no result of `types`.
@@ -201,7 +217,8 @@ Each line is proved by end-to-end tests in `e2e/fake-whatnot/`, run
 in Playwright's own Chromium with no extension loaded, behind
 `nowhere`; the build names each test's file. Lines 1 to 4 are the
 page's: slice 2 builds them, with the page as the show's start has
-it. Lines 5 to 8 are the show's, and slice 3's. What needs an
+it. Lines 5 to 8 are the show's, and slice 3's. Line 9 is slice 4's,
+on makes that its tests write. What needs an
 extension was tried by hand (Built, entry 1), and is proved where
 `shell` first loads one in a test.
 
@@ -213,6 +230,7 @@ extension was tried by hand (Built, entry 1), and is proved where
 6. The standard show has chat lines, "joined" lines, questions and an auction that starts, counts down and sells. Moved through the times of its table, the page shows each row, and the line of markup shows as its own characters and adds no element. In the first auction the time left reads 30 at 0:20, one less at each second, and 1 at 0:49; each bid shows as the top bid with its bidder; at 0:50 the part says that the item sold, to whom and for how much, the chat names the winner, and two products wait; at 0:55 nothing is on sale. The second ends unsold at 1:25, and its product still waits. The number watching is the show's own and one more for each join so far. `standard` holds, as data, every name and every word the page shows of it, and each `say` that asks is marked. Proved by a test of each.
 7. A test can give a show of its own. With `attach` given one, the page shows that show's start and plays its happenings. 500 lines at one same time are all in the chat, in the list's order, after one `to`. `attach` refuses a show that cannot happen, and names the happening, for each of the five ways Behaviour lists, a bid at the very time its auction ends among them. A start at that time is taken, and the winner's notice stands above that time's lines. Proved by a test of each.
 8. The show goes on, whatever is done to the structure. In a remade chat, the lines the show adds come in that same make. A part that was removed while the show went on shows, once restored, where the show stands. A `rename` in mid-show loses no line. Of two tabs of one context, a `to` or a change told to one leaves the other as it was. Proved by a test of each.
+9. It draws a make, and the show plays into it. With `attach` given a make that holds a `div` inside a `p` and lacks a kind and a word's spot, the live screen, read in the browser, is as "A make" says, element for element, and holds nothing beyond it: at the start, and at each time of the standard show's table, the bidder empty before the first bid. The picture plays in the part's `video`, and with a make that has none there, none plays. Lines 4, 5 and 8 hold on this page too, a remade part without its label's word. Proved by a test of each.
 
 ## 5. Decisions
 
@@ -229,8 +247,9 @@ undone later.
 | The hand-made page is a guess and says so. It has roles, labels and class names that mean nothing, and plants each kind of thing a saved copy must drop. Taken, and kept, as the owner answered on 22 December 2026. | In phase 1 it is ground for `shell` to load on and for a capture to scrub: a page with nothing to scrub proves nothing (D12). Readers come after the real structure, and class names that mean nothing keep anyone from leaning on them (L1). | The structure as tools that read Whatnot's page have it: stale, and one of them may not be copied (L9). |
 | Three changes of structure, each for any part: `rename`, `remove`, `remake`. Taken, and kept, as the owner answered on 22 December 2026. | L1 both ways: a reader must live through new class names, and must say so when its part is gone or made another way. `remake` is the silent break: the words are there, and nothing to find them by. Being general, they will do for a captured page too. | A list of breaks for each reader: no reader is designed yet. `remove` alone: it never shows a reader that finds its part and misreads its lines. |
 | The picture is drawn once in the page and plays in a `video` from no file, in both sizes. Taken, and kept, as the owner answered on 22 December 2026. | Tried: the `video` is not paused and its time moves on, with no timer and no frame called for, also when moved within the page, as `page-video` will need. No file to keep, and no picture of anyone. | A video file: bytes in the repository. A picture that moves: a timer in the page. An `img`: `page-video` could not see it play. |
-| What the builders do not know is kept plain and not guessed at: both addresses are made up, in one place; an auction has a fixed length, and its end shows for five seconds; nothing is there for a seller to press; no other make of the page is taken yet. Taken, and kept, as the owner answered on 22 December 2026. | No builder has seen Whatnot's addresses, its rules for an auction's last seconds or its controls, and a saved copy drops addresses (D12). Which address is the seller live page is `shell`'s to say ([lifecycle.md](lifecycle.md)). | Guesses dressed as Whatnot's own: a reader proved against one, and each to undo. |
+| What the builders do not know is kept plain and not guessed at: both addresses are made up, in one place; an auction has a fixed length, and its end shows for five seconds; nothing is there for a seller to press. Taken, and kept, as the owner answered on 22 December 2026. | No builder has seen Whatnot's addresses, its rules for an auction's last seconds or its controls, and a saved copy drops addresses (D12). Which address is the seller live page is `shell`'s to say ([lifecycle.md](lifecycle.md)). | Guesses dressed as Whatnot's own: a reader proved against one, and each to undo. |
 | Proved end to end alone, and the done-check stays. The face gives `nowhere`. Taken, and kept, as the owner answered on 22 December 2026. | It lies outside `src/`, where alone unit tests are looked for. One proxy setting, said once, for every test that must reach nothing real (L5). | Unit tests of the show's data: the runner's settings would have to change, which are a coder's (D19). |
+| Given a make, the fake draws it and adds only class names: no link, nothing planted. A kind that the make lacks is drawn as on the hand-made page, marked as a guess. Taken, for review. | `fake-from-capture` leaves the drawing here, and its line 1 lets the page hold no more than a copy never keeps. No copy shows an item just sold, and a show with a sale must play; the mark keeps a reader off the guess (L1). | A show refused where its kind lacks. Nothing drawn there: a show poorer in silence. |
 
 ## 6. Map
 
@@ -247,8 +266,8 @@ undone later.
   scan reads this module's files too, `planted` among them.
 - [shell.md](shell.md), [try-capture.md](try-capture.md) and
   [page-capture.md](page-capture.md): the first to use it.
-  [fake-from-capture.md](fake-from-capture.md): gives it the real
-  structure.
+  [fake-from-capture.md](fake-from-capture.md): the make, and how
+  it is drawn.
 - The shelf holds nothing for this module.
 
 ## 7. Open questions
@@ -258,19 +277,13 @@ None.
 ## 8. Built
 
 **1, the design of fake-whatnot (2026-12-22).** Every section
-written, from ARCHITECTURE.md, the rules, the lessons and the draft
-lines of the modules that will stand on it. No code landed. What the
-design leans on was first tried outside the repository, on Chromium
-159 with Playwright 1.63.0, behind a proxy that led nowhere. A page
-answered by a context's route at a whatnot.com address opened as a
-secure page of that host, and without the route nothing opened. A
-picture drawn once played in a `video` at both sizes, with no timer
-and no frame called for, and went on playing when moved. With a
-throwaway extension loaded: its script ran in that page and saw 500
-lines that one step added; an ask of the script and one of its
-background part both passed the route, refused and recorded;
-Playwright's paused clock held the page's own timer and not the
-script's. A socket passed no route and failed at the proxy, and of
-two routes the later answered. Acceptance went from four draft lines
-to eight: the four are lines 1, 5, 6 and 4. Seven lines went to
-`docs/QUEUE.md`, and two there were put right.
+written; no code landed. What the doc gives as tried was tried
+outside the repository, on Chromium 159 with Playwright 1.63.0,
+behind a proxy that led nowhere. A throwaway extension's script saw
+500 lines that one step added, and its asks passed the route.
+
+**The look after fake-from-capture 1 (2026-12-22).** For the make
+that its design leaves the fake to draw: "A make", `make` in the
+face, line 9, the last decision, slice 4. The eighth decision lost
+its clause on other makes. That design tried the drawing by script.
+Entry 1 was cut for room: the doc is at its cap (`docs/QUEUE.md`).
