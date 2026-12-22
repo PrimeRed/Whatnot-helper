@@ -62,6 +62,12 @@ decision or a fix. Only open lines stay.
   median 320801, and one doc was cut eight times. The analyst proposed
   it at the close of run 2, and the owner said yes on 22 December 2026:
   a change to the process, made through adapt.
+- raise the per line ceiling for size S from 10000 to about 13000, since
+  the median is 10714 and 6 of 9 helpers passed it; a design lands one
+  doc of some 300 lines, so its reading and trials always weigh heavy
+  per line. The analyst proposed it at the close of run 2, and the owner
+  said yes on 22 December 2026: a change to the process, made through
+  adapt.
 
 ## Defects
 
