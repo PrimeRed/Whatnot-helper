@@ -239,7 +239,7 @@ undone later.
 | After an update, what is no longer on the list is removed. Taken, and kept, as the owner answered on 22 December 2026. | Kept no longer than needed (D3): no code can read it again, and nothing else would ever remove it. | Leaving it until the helper is removed: an item dropped by mistake would then lose no seller's value. The list is a sensitive path, and an item leaves it in a slice that says so. |
 | A save replaces the whole item, and the later of two stands. Taken, and kept, as the owner answered on 22 December 2026. | The items are small wholes, and no lock outlives the background part's sleep. | A change in place, read and written as one step: nothing needs it yet. |
 | One reason, `failed`, for all that Chrome refuses, a full area among it. Taken, and kept, as the owner answered on 22 December 2026. | No module would do anything else for one than for the other, and no text of Chrome's crosses (D13). Settings and small state stay far under 10 MB. | A reason of its own for a full area. |
-| Everything is kept for good, and nothing in memory alone. No word of a change is sent. Taken, for review. | Nothing asks for either yet. An item's line can later say where it lies, and a tell waits for `router`'s door for tells. | The area Chrome holds in memory, now, for what must not reach the disk (D17). A tell, now. |
+| Everything is kept for good, and nothing in memory alone. No word of a change is sent. Taken, and kept, as the owner answered on 22 December 2026. | Nothing asks for either yet. An item's line can later say where it lies, and a tell waits for `router`'s door for tells. | The area Chrome holds in memory, now, for what must not reach the disk (D17). A tell, now. |
 
 ## 6. Map
 
