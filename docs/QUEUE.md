@@ -56,6 +56,12 @@ decision or a fix. Only open lines stay.
   landed, and would block every slice to come. The analyst proposed it
   at the close of run 2, and the owner said yes on 22 December 2026: a
   change to the process, made through adapt.
+- have the brief of a design slice name the 24 KB doc cap, one finished
+  design as the pattern, what each linked module leaves to it, and one
+  shared Chromium trial runner; 5 of 9 helpers passed the 300000 peak,
+  median 320801, and one doc was cut eight times. The analyst proposed
+  it at the close of run 2, and the owner said yes on 22 December 2026:
+  a change to the process, made through adapt.
 
 ## Defects
 
