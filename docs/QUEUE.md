@@ -52,7 +52,24 @@ decision or a fix. Only open lines stay.
 - When a copy lands in `captures/`, nothing runs `pnpm -s captured`, which takes it up into the fake's page and says what it changed (`docs/modules/fake-from-capture.md`, "The command"). The conversation that adds a copy for the owner (`docs/modules/try-capture.md`, third open question) could run it and bring the take-up as a change of its own; a copy that the owner uploads on GitHub tells nobody. CLAUDE.md's table of commands could name the command. Both are the owner's.
 - When `page-chat`, `page-auction` and the other readers are designed: each reads Whatnot's structure from `fakes/captured/outline.txt`, never from a copy whole, which may be megabytes (`docs/modules/fake-from-capture.md`, "The outline"). A kind that the make `lacks`, as an item just sold or one that ended unsold, is shown by no copy: its reader's design asks the owner for a copy saved at that moment. A word of Whatnot's own that a reader finds a control by needs a place in the make: a slice of `fake-from-capture`, which a look adds.
 - A copy holds no word, so which line of the chat is a message and which a "joined" line is told by its shape alone (`docs/modules/fake-from-capture.md`, "What it leaves to others"). The owner's private-show copy holds the line they typed themselves (`docs/modules/try-capture.md`, step 3): its shape is a message's. Whether that copy can show a "joined" line too, as by a second account that joins the private show before the press, is the owner's to say: it would spare a question when `fake-from-capture` 2 writes the map.
-- `pnpm -s audit-deps` fails on main's own lock file, as of 2026-12-22: six advisories, two of them high, against `domutils` 3.2.2, which comes in by `wxt`, `linkedom` and `htmlparser2`; 4.1.0 and later are without them. The helper's own code does not use it, but the full check fails for every slice until it is moved: a slice of its own, on the lock file or pnpm's overrides, which are a coder's (D19). `nisse finish` of the design of `fake-from-capture` stopped at it, with the design written and reviewed.
+- clear the domutils advisories on main in a slice of its own, and keep
+  the dependency audit out of the full check of slices that change docs
+  alone; six new advisories blocked a finished design, 18.39 dollars not
+  landed, and would block every slice to come. The analyst proposed it
+  at the close of run 2, and the owner said yes on 22 December 2026: a
+  change to the process, made through adapt.
+- have the brief of a design slice name the 24 KB doc cap, one finished
+  design as the pattern, what each linked module leaves to it, and one
+  shared Chromium trial runner; 5 of 9 helpers passed the 300000 peak,
+  median 320801, and one doc was cut eight times. The analyst proposed
+  it at the close of run 2, and the owner said yes on 22 December 2026:
+  a change to the process, made through adapt.
+- raise the per line ceiling for size S from 10000 to about 13000, since
+  the median is 10714 and 6 of 9 helpers passed it; a design lands one
+  doc of some 300 lines, so its reading and trials always weigh heavy
+  per line. The analyst proposed it at the close of run 2, and the owner
+  said yes on 22 December 2026: a change to the process, made through
+  adapt.
 
 ## Defects
 

@@ -1,6 +1,7 @@
 ---
 module: shell
-state: designed
+state: approved
+approved: 2026-12-22
 kind: extension
 phase: 1
 order: 6
@@ -203,16 +204,16 @@ be undone later.
 
 | Decision | Why | What else was considered |
 |---|---|---|
-| The script is in every page of `https://www.whatnot.com`, and starts the parts on the seller live page alone. Taken, for review. | Line 4: a seller who comes to the show by a move never loads its address, and Chrome starts a script at a load alone. Chrome's warning at install is the same for one page of the host as for all. | A script for the show's address alone: it misses every seller who came by a move. A copy put in by the background part when a tab moves: more permissions (D14). |
-| One show's page is one place, and all other addresses one. Taken, for review. | A change of what follows `?` must not lose the chat on screen ([lifecycle.md](lifecycle.md)), and the next show must not inherit the last one's. Elsewhere nothing is on, so nothing need start anew. | Every address a place of its own, `lifecycle`'s default. |
-| The page bears a mark while the helper is on, which says whether the door answered. Taken, for review. | Starting must be seen before any part exists to show it: lines 1 to 5 are proved by a plain look at the page. It is one attribute on an element every page has, and hides nothing (D16). | A sign in the script's own world: only the debugging protocol reads it. An element of the helper's own: `screen`'s to make, in phase 2. |
-| `shell.hello` stays, asks nothing, answers nothing, and is sent once at each start on a seller live page. The parts do not wait for it. Taken, for review. | It gives line 3 a real ask of the page's script before any part has one, and wakes the background part as the show opens (D1). `page-capture` needs no background part, and must not wait for one. | Taking it off the list: in phase 1 no ask of the page's script could then be answered. Starting the parts on its answer alone: where it fails, a line for the seller, in a module with no screen. |
-| A part that throws does not stop the others. Taken, for review. | One part's fault must not take the seller's other controls with it (D10), and an error is never swallowed (ARCHITECTURE.md). | Letting it through: the parts after it on the list never start. |
-| The lists of what is started are in the entry files, and are this module's face. Taken, for review. | `src/shell/` then imports no part, and each part may import it. The entry files are sensitive paths: what runs in Whatnot's page gets a coder's look. | The lists in `src/shell/`: it would import every module that imports it. An entry file for each module: several scripts in the page, each with a `start`. |
-| The policy lets the background part and the helper's own pages call the helper's own files and nothing else. Taken, for review. | Tried: Chrome then stops a fetch and a socket before the network, whatever a message made the code ask for ([router.md](router.md), line 3). In phase 1 nothing calls out. | Chrome's own default, which lets every address through. |
-| It leans on WXT for the build and the entry files' form, and on nothing WXT sets in the page. Taken, for review. | L11. WXT's sign of a newer copy is an event that Whatnot's page could send too (L23), and `lifecycle` sees a reload by itself. Whatnot's own listeners need not get WXT's message. | Passing WXT's sign on to the stop that `start` gives: a way for Whatnot's page to end the helper. |
-| The script starts once the page stands, in the top frame, as Chrome does by default. Taken, for review. | Least in the way of Whatnot's own loading (D10). An inner frame is refused at the door anyway. | Before the page's own scripts: `screen` may ask for it in phase 2. |
-| Proved end to end, with unit tests for what only stand-ins can show, and the done-check runs both. `loaded` is for every module's end-to-end tests. Taken, for review. | It is the first module that Chrome loads, so what other designs left to Chromium is proved here (lines 5 to 7). The done-check as it stood ran no test of lines 8 to 10. One way of loading, behind `nowhere`, keeps every such test from the real Whatnot (L5). | The end-to-end tests alone as the done-check. Each module's tests loading the extension themselves. |
+| The script is in every page of `https://www.whatnot.com`, and starts the parts on the seller live page alone. Taken, and kept, as the owner answered on 22 December 2026. | Line 4: a seller who comes to the show by a move never loads its address, and Chrome starts a script at a load alone. Chrome's warning at install is the same for one page of the host as for all. | A script for the show's address alone: it misses every seller who came by a move. A copy put in by the background part when a tab moves: more permissions (D14). |
+| One show's page is one place, and all other addresses one. Taken, and kept, as the owner answered on 22 December 2026. | A change of what follows `?` must not lose the chat on screen ([lifecycle.md](lifecycle.md)), and the next show must not inherit the last one's. Elsewhere nothing is on, so nothing need start anew. | Every address a place of its own, `lifecycle`'s default. |
+| The page bears a mark while the helper is on, which says whether the door answered. Taken, and kept, as the owner answered on 22 December 2026. | Starting must be seen before any part exists to show it: lines 1 to 5 are proved by a plain look at the page. It is one attribute on an element every page has, and hides nothing (D16). | A sign in the script's own world: only the debugging protocol reads it. An element of the helper's own: `screen`'s to make, in phase 2. |
+| `shell.hello` stays, asks nothing, answers nothing, and is sent once at each start on a seller live page. The parts do not wait for it. Taken, and kept, as the owner answered on 22 December 2026. | It gives line 3 a real ask of the page's script before any part has one, and wakes the background part as the show opens (D1). `page-capture` needs no background part, and must not wait for one. | Taking it off the list: in phase 1 no ask of the page's script could then be answered. Starting the parts on its answer alone: where it fails, a line for the seller, in a module with no screen. |
+| A part that throws does not stop the others. Taken, and kept, as the owner answered on 22 December 2026. | One part's fault must not take the seller's other controls with it (D10), and an error is never swallowed (ARCHITECTURE.md). | Letting it through: the parts after it on the list never start. |
+| The lists of what is started are in the entry files, and are this module's face. Taken, and kept, as the owner answered on 22 December 2026. | `src/shell/` then imports no part, and each part may import it. The entry files are sensitive paths: what runs in Whatnot's page gets a coder's look. | The lists in `src/shell/`: it would import every module that imports it. An entry file for each module: several scripts in the page, each with a `start`. |
+| The policy lets the background part and the helper's own pages call the helper's own files and nothing else. Taken, and kept, as the owner answered on 22 December 2026. | Tried: Chrome then stops a fetch and a socket before the network, whatever a message made the code ask for ([router.md](router.md), line 3). In phase 1 nothing calls out. | Chrome's own default, which lets every address through. |
+| It leans on WXT for the build and the entry files' form, and on nothing WXT sets in the page. Taken, and kept, as the owner answered on 22 December 2026. | L11. WXT's sign of a newer copy is an event that Whatnot's page could send too (L23), and `lifecycle` sees a reload by itself. Whatnot's own listeners need not get WXT's message. | Passing WXT's sign on to the stop that `start` gives: a way for Whatnot's page to end the helper. |
+| The script starts once the page stands, in the top frame, as Chrome does by default. Taken, and kept, as the owner answered on 22 December 2026. | Least in the way of Whatnot's own loading (D10). An inner frame is refused at the door anyway. | Before the page's own scripts: `screen` may ask for it in phase 2. |
+| Proved end to end, with unit tests for what only stand-ins can show, and the done-check runs both. `loaded` is for every module's end-to-end tests. Taken, and kept, as the owner answered on 22 December 2026. | It is the first module that Chrome loads, so what other designs left to Chromium is proved here (lines 5 to 7). The done-check as it stood ran no test of lines 8 to 10. One way of loading, behind `nowhere`, keeps every such test from the real Whatnot (L5). | The end-to-end tests alone as the done-check. Each module's tests loading the extension themselves. |
 
 ## 6. Map
 
@@ -251,6 +252,9 @@ be undone later.
 
 ### What does Chrome's address bar show on the page you run a show from?
 
+Decided: `https://www.whatnot.com/dashboard/live/` and then the show's
+  own code, by the owner, 22 December 2026.
+
 - `https://www.whatnot.com/dashboard/live/` and then the show's own
   code (recommended): the builders' best guess from what is public,
   and one tap if it is right. No builder has seen the page (L5).
@@ -263,6 +267,9 @@ be undone later.
 - Decides: the owner
 
 ### When the helper is updated while a show is on, what should happen in the open page?
+
+Decided: It comes back by itself within seconds, by the owner, 22
+  December 2026.
 
 - It comes back by itself within seconds (recommended): the new
   background part puts a fresh copy of the script into the show's

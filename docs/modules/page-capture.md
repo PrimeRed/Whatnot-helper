@@ -1,6 +1,7 @@
 ---
 module: page-capture
-state: designed
+state: approved
+approved: 2026-12-22
 kind: page-reader
 phase: 1
 order: 7
@@ -222,14 +223,14 @@ where the box sits, is not among them: those are open questions.
 
 | Decision | Why | What else was considered |
 |---|---|---|
-| A copy is put together from the helper's own lists: nothing the page wrote reaches it but the names of its elements. The finished text is checked once more. Taken, for review. | No builder has seen the page (L5), so a list of what to take out would miss what nobody thought of, and a file once in a public repository cannot be taken back (D3, D12). A slip in a list must stop here, not in public. | Taking out what is known to be real. Keeping class names and `data-` values: handy to find a part by, but they may hold an id, and change with Whatnot's releases (L1). |
-| A made-up text says its kind and has a number of its own. Taken, for review. | A reader of the auction must tell the price from the time left, and a kind says nothing of a person. By its number the owner and a builder can name one text. | The same made-up text wherever the real one was the same: it would show the "joined" lines, and also who wrote how often. A letter for a letter: a name's length. |
-| An id that something points to is replaced by a made-up one, and its pointers follow. Taken, for review. | Which label belongs to which control is structure (line 3). No id of the page's is kept (D12). | Dropping every id and pointer. |
-| The file is plain text, named `.txt`, its markup well-formed as XML, one thing to a line. Taken, for review. | Line 6: opened by the owner it shows its top, where a browser would open an `.html` and hide it. Nothing in a text file can run. As XML it gives the page's tree exactly (tried), and two copies compare line by line. | `.html`. A format of the helper's own: a reader to write. |
-| The file is handed to Chrome as a link to the browser's own memory, pressed outside the page, within the real press. Taken, for review. | No new permission (D14, L20) and no background part. Tried: one download, no request, and the page sees nothing of it. | Chrome's downloads: a permission, and a warning to every seller. The browser's save dialog: more presses (D1). The link put in the page: the page sees a second click (tried). |
-| A page is copied whole, however long, but for its frames and shadow roots, which are counted. Taken, for review. | A reader needs the rare line too, as a sale's notice among the chat (figures under Built). Whether Whatnot's page has a shadow root is not known: the first copy's count will say. | A long run of like lines cut short (`docs/QUEUE.md`). Reading open shadow roots now. |
-| Until `screen` is built, the button is in a box of this module's own. Taken, for review. | Phase 1 has no screen, and phase 2 is built on the copies. | No button before phase 2. |
-| Proved by unit tests and end to end, and the done-check runs both. `depends` gains `fake-whatnot`. Taken, for review. | A download, a real press and a form's stand-in fields are Chromium's alone (tried). | The unit tests alone, as the done-check stood. |
+| A copy is put together from the helper's own lists: nothing the page wrote reaches it but the names of its elements. The finished text is checked once more. Taken, and kept, as the owner answered on 22 December 2026. | No builder has seen the page (L5), so a list of what to take out would miss what nobody thought of, and a file once in a public repository cannot be taken back (D3, D12). A slip in a list must stop here, not in public. | Taking out what is known to be real. Keeping class names and `data-` values: handy to find a part by, but they may hold an id, and change with Whatnot's releases (L1). |
+| A made-up text says its kind and has a number of its own. Taken, and kept, as the owner answered on 22 December 2026. | A reader of the auction must tell the price from the time left, and a kind says nothing of a person. By its number the owner and a builder can name one text. | The same made-up text wherever the real one was the same: it would show the "joined" lines, and also who wrote how often. A letter for a letter: a name's length. |
+| An id that something points to is replaced by a made-up one, and its pointers follow. Taken, and kept, as the owner answered on 22 December 2026. | Which label belongs to which control is structure (line 3). No id of the page's is kept (D12). | Dropping every id and pointer. |
+| The file is plain text, named `.txt`, its markup well-formed as XML, one thing to a line. Taken, and kept, as the owner answered on 22 December 2026. | Line 6: opened by the owner it shows its top, where a browser would open an `.html` and hide it. Nothing in a text file can run. As XML it gives the page's tree exactly (tried), and two copies compare line by line. | `.html`. A format of the helper's own: a reader to write. |
+| The file is handed to Chrome as a link to the browser's own memory, pressed outside the page, within the real press. Taken, and kept, as the owner answered on 22 December 2026. | No new permission (D14, L20) and no background part. Tried: one download, no request, and the page sees nothing of it. | Chrome's downloads: a permission, and a warning to every seller. The browser's save dialog: more presses (D1). The link put in the page: the page sees a second click (tried). |
+| A page is copied whole, however long, but for its frames and shadow roots, which are counted. Taken, and kept, as the owner answered on 22 December 2026. | A reader needs the rare line too, as a sale's notice among the chat (figures under Built). Whether Whatnot's page has a shadow root is not known: the first copy's count will say. | A long run of like lines cut short (`docs/QUEUE.md`). Reading open shadow roots now. |
+| Until `screen` is built, the button is in a box of this module's own. Taken, and kept, as the owner answered on 22 December 2026. | Phase 1 has no screen, and phase 2 is built on the copies. | No button before phase 2. |
+| Proved by unit tests and end to end, and the done-check runs both. `depends` gains `fake-whatnot`. Taken, and kept, as the owner answered on 22 December 2026. | A download, a real press and a form's stand-in fields are Chromium's alone (tried). | The unit tests alone, as the done-check stood. |
 
 ## 6. Map
 
@@ -258,6 +259,8 @@ where the box sits, is not among them: those are open questions.
 
 ### Are these the right words for the Capture button? On it: "Capture". After a press, for ten seconds: "Copy made: whatnot-page-2026-12-22-184530.txt. Look for it in Chrome's downloads. Nothing was sent anywhere." When it fails: "No copy was made. The helper could not make a clean copy of this page, so it kept nothing. Nothing was sent anywhere."
 
+Decided: Yes, these words, by the owner, 22 December 2026.
+
 The file is named as that line has it, after the day and the time
 of the press. Its top, which says what was taken out, is under
 "Presentation", word for word, and the answer covers it too.
@@ -276,6 +279,8 @@ of the press. Its top, which says what was taken out, is under
 - Decides: the owner
 
 ### In which corner of Whatnot's page should the small Capture button sit, until the helper has a screen of its own?
+
+Decided: Bottom left, by the owner, 22 December 2026.
 
 - Bottom left (recommended): the corner that web pages most often
   leave free. No builder has seen Whatnot's page, so only you can
