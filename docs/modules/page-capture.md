@@ -258,6 +258,8 @@ where the box sits, is not among them: those are open questions.
 
 ### Are these the right words for the Capture button? On it: "Capture". After a press, for ten seconds: "Copy made: whatnot-page-2026-12-22-184530.txt. Look for it in Chrome's downloads. Nothing was sent anywhere." When it fails: "No copy was made. The helper could not make a clean copy of this page, so it kept nothing. Nothing was sent anywhere."
 
+Decided: Yes, these words, by the owner, 22 December 2026.
+
 The file is named as that line has it, after the day and the time
 of the press. Its top, which says what was taken out, is under
 "Presentation", word for word, and the answer covers it too.
