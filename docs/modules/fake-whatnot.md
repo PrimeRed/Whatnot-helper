@@ -10,7 +10,7 @@ files: [fakes/whatnot/**, e2e/fake-whatnot/**]
 sources: []
 connectors: []
 done_check: "pnpm -s e2e e2e/fake-whatnot/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of fake-whatnot", size: S, state: landed}
   - {id: 2, kind: build, title: "a hand-made seller page and its server for tests", size: M, state: todo}
