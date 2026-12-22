@@ -1,17 +1,17 @@
 ---
 module: page-capture
-state: stub
+state: designed
 kind: page-reader
 phase: 1
 order: 7
-depends: [types, lifecycle, shell]
+depends: [types, lifecycle, shell, fake-whatnot]
 files: [src/page-capture/**, e2e/page-capture/**]
 sources: []
 connectors: []
-done_check: "pnpm -s unit src/page-capture/"
+done_check: "pnpm -s unit src/page-capture/ && pnpm -s e2e e2e/page-capture/"
 review: false
 slices:
-  - {id: 1, kind: design, title: "the design of page-capture", size: S, state: todo}
+  - {id: 1, kind: design, title: "the design of page-capture", size: S, state: landed}
   - {id: 2, kind: build, title: "the scrubber: structure kept, every text replaced", size: M, state: todo}
   - {id: 3, kind: build, title: "the capture button and the saved file", size: S, state: todo}
 ---
@@ -24,49 +24,282 @@ Saves a copy of Whatnot's seller page for the builders, at one press of the owne
 
 ## 2. Behaviour
 
-Not designed yet. This section will say what the module does, as
-someone outside would see it: a state table for anything
-interactive, operations as input and output for a service or
-library.
+A part of the page's script, which `shell` starts on the seller live
+page, with two operations behind it. It needs no background part,
+asks the door nothing and keeps nothing.
+
+**What it reads.** The page as it stands at the press, from its
+root down: elements, attributes, texts and comments, in a way that
+a form's own fields cannot stand in (line 8). It reads no value
+typed into a field, nothing of a picture or the video but its
+element, and the inside of no frame and no shadow root. It changes
+nothing in the page.
+
+**The copy.** `scrub` gives the page's tree again, with nothing in
+it that the page wrote but the names of its elements. All else in a
+copy is a word from the helper's own closed lists, or made up.
+
+| On the page | In the copy |
+|---|---|
+| an element | its name, at its place. A name that is not plain (small letters, digits and hyphens, 30 at most), or that the check below would refuse, as `script-x` and `sk-` with 16 more, is written `unknown` |
+| a text | a made-up text. White space alone is left out |
+| `script`, `style`, `link`, `meta`, `base`, `noscript`, `template`; a comment | left out, with all inside |
+| a picture: `img`, `canvas`, `video`, and what is not HTML, as `svg` | the element alone, with nothing inside |
+| kept as it is: `role`, `type`, `dir`, `contenteditable`, and the states `aria-hidden`, `-expanded`, `-selected`, `-checked`, `-pressed`, `-disabled`, `-busy`, `-modal`, `-atomic`, `-live`, `-haspopup`, `-current`, `-orientation` | the words of its value that are on that attribute's own list. With none, left out |
+| a flag: `hidden`, `disabled`, `checked`, `selected`, `readonly`, `required`, `multiple`, `open`, `inert` | the flag, with no value |
+| a small number: `tabindex`, `aria-level`, `colspan`, `rowspan` | a whole number of three digits at most, with a minus or without, or left out |
+| a label: `aria-label`, `-description`, `-placeholder`, `-roledescription`, `-valuetext`, `-valuenow`, `-valuemin`, `-valuemax`, `alt`, `title`, `placeholder`, `value`, `label` | the attribute, with a made-up text. An empty one stays empty |
+| `href` of an `a` or an `area` | `https://example.invalid/` |
+| `id` | a made-up one, `id-1`, `id-2` and so on, where something in the copy points to it. Otherwise left out |
+| a pointer: `for`, `list`, `form`, `headers`, `aria-labelledby`, `-describedby`, `-controls`, `-owns`, `-activedescendant`, `-details`, `-errormessage` | the made-up ids of what it finds, or left out |
+| any other attribute: `class`, `style`, `src`, `data-…`, `on…` and all that is on no list | left out |
+| what the helper put there: the elements `scrub` is given, and `shell`'s mark | left out, and not counted |
+
+The build may add a name or a word to a list of these kinds. A new
+kind is a design's.
+
+**A made-up text** is a word for its kind and a number of its own,
+counted from 1 in the page's order through texts and labels alike.
+No two are the same, and none says how long the text was.
+
+| Kind | The text, white space at its ends aside | As |
+|---|---|---|
+| `Time` | groups of digits with colons between | `0:27`, `1:02:33` |
+| `Money` | a number with a money sign before or after it | `$25`, `25 €` |
+| `Number` | digits and their marks, with at most a sign, `%`, `K`, `M` or `+` | `132`, `1,204`, `1.2K`, `50%` |
+| `Text` | all else | `joined`, `3 bids`, `Sold for $25` |
+
+**Its form.** A copy is lines of markup: an element's opening, a
+text or an element's closing to a line, indented by one space for
+each level of depth. An empty element is one line, and one that
+HTML never closes is written as `<br/>`. A value stands in double
+quotes, a flag as `hidden=""`. Read as XML, the lines give the
+page's tree as it was. HTML's own reading moves elements where a
+page nests what HTML forbids, as a `div` in a `p` (tried).
+
+**The counts.** With the lines, `scrub` gives what it took out:
+`texts`, each text and label replaced; `addresses`, each `href`,
+`src`, `srcset`, `action`, `formaction` and `poster`; `scripts`,
+each `script` and `on…` attribute; `pictures`, each picture of the
+table; `ids`; `others`, every other attribute, element and comment
+left out; and `unread`, each `iframe` and shadow root, whose inside
+it did not read.
+
+**The file.** `fileOf` puts the top before the lines, as one
+comment, and names the file (Presentation). It is plain text, all
+of it ASCII. It first checks the whole text for the four things
+that the project's check of a saved copy refuses: `<script`, an
+address other than the made-up one, what looks like an email
+address, and what looks like a token, as that check has each. With
+the lists that cannot happen; if it does, the answer is `unclean`,
+with no file.
+
+**The press.** The part shows one button. A real press of it, by
+mouse or by key, makes the copy and the file and hands the file to
+Chrome, all within the press, and the box says what happened
+(Presentation). A press that the page's own script makes does
+nothing (D16): tried without that, each one started a download.
+
+It has failed where the answer is `unclean`, and where anything
+threw on the way. What was thrown is handed to the browser as an
+uncaught error of the script's own world, which Whatnot's page does
+not see. Either way nothing is handed to Chrome.
+
+**The save.** Chrome is handed the text as a link to save under the
+file's name. The link is never in the page and leads to the
+browser's own memory: no request is made, and Whatnot's page sees
+the press on the box and nothing more (tried). Chrome saves the
+file with the seller's downloads, or asks where, as the seller has
+set it, and does not tell the helper which. A second press saves a
+second file.
+
+**The box** is one element of the helper's own at the page's root,
+with an open shadow root, in the corner that the second open
+question settles. It leaves with the life.
+
+**What it leaves to others.**
+
+- Getting the file into `captures/`: the owner's, and
+  `try-capture`'s to walk through.
+- Reading a copy back, and the fake's page from it:
+  `fake-from-capture`.
+- The words on Whatnot's page, of which a copy has none (D12), and
+  the button's place once the helper has a screen of its own:
+  `docs/QUEUE.md`.
 
 ## 3. Interface
 
-Not designed yet. This section will give its public surface in prose
-and signatures. It links to the source and does not copy it.
+Its face is `src/page-capture/index.ts`. The build slices write it,
+and link each name here to its source.
+
+```ts
+const capture: PagePart     // its line in shell's list of the page's parts
+
+function scrub(root: Element, own?: readonly Element[]): Copy
+type Copy = { lines: readonly string[]; took: Took }
+type Took = { texts: number; addresses: number; scripts: number; pictures: number; ids: number; others: number; unread: number }
+
+function fileOf(copy: Copy, made: Date, version: string): Result<CaptureFile, { kind: 'unclean' }>
+type CaptureFile = { name: string; text: string }
+
+// e2e/page-capture/saved.ts: for an end-to-end test that wants a saved copy.
+function saved(page: Page): Promise<CaptureFile>   // presses Capture, and reads what Chrome saved
+```
+
+- `PagePart` is `shell`'s, `Result` is `types`', `Page` is
+  Playwright's. Slice 3 adds `capture` to the list in the entry
+  file of the page's script, which is `shell`'s face.
+- The file is its face too: `fake-from-capture` reads it by its
+  top and its form. It gives out no event and sends no message.
+
+## Presentation
+
+Everything a person reads of this module. The first open question
+asks whether it is right.
+
+| The box | Shows | Until |
+|---|---|---|
+| waits | the button: `Capture` | a real press |
+| has made a copy | the button, and under it: `Copy made: whatnot-page-2026-12-22-184530.txt. Look for it in Chrome's downloads. Nothing was sent anywhere.` | ten seconds on, or the next press |
+| has failed | the button, and under it: `No copy was made. The helper could not make a clean copy of this page, so it kept nothing. Nothing was sent anywhere.` | the next press |
+
+The file's name is `whatnot-page-2026-12-22-184530.txt`: the day
+and the time of the press to the second, by the seller's own clock.
+Its top, marks and all, with the numbers as the page gave them, and
+the line `Not read` only where the number is not 0:
+
+```
+<!--
+A copy of Whatnot's seller page: its structure, and nothing real.
+Made by Whatnot-helper 0.1.0 on 2026-12-22 at 18:45, in your own
+browser. It was sent nowhere.
+
+Taken out before this file was written:
+- Texts, 412: every name, message, price and title. Each now reads
+  Text, Number, Money or Time, and a number of its own.
+- Addresses, 38: a link now leads to https://example.invalid/
+- Scripts, 12.
+- Pictures and videos, 31: the place of each is kept, empty.
+- Ids, 57: where the page points to one, a made-up id stands.
+- Other names and values of Whatnot's own code, 2114: class names,
+  styles and the like.
+- Not read, 2: the inside of each frame and walled-off part.
+-->
+```
+
+The box is small, sized in px (L12), with readable contrast and a
+focus that shows (D18). The button's label is its word, and a line
+is said to a screen reader as a status.
 
 ## 4. Acceptance
 
-Draft. The design makes each line observable and says how it is
-proved: a test, a trial, or by hand.
+Lines 1 to 5 are slice 2's: proved by unit tests in
+`src/page-capture/`, in jsdom, on pages the tests make. Lines 6 to
+9 are slice 3's: line 6 by unit tests, and lines 7 to 9 by
+end-to-end tests in `e2e/page-capture/`, on the built extension
+through `shell`'s `loaded`, on the fake's live screen, to which a
+test adds what its line needs. The build names each test's file.
+jsdom makes no real press and saves nothing (tried): where line 9
+says so, a unit test with a faked clock calls what a real press
+calls. `e2e/page-capture/shots.spec.ts` saves a picture of the box
+in each of its three states.
 
-1. One press saves one file to the seller's computer, and nothing is sent anywhere.
-2. The file holds no text that was on the page: no name, no message, no price, no title.
-3. The file holds no script, no address, no picture and no id from the page.
-4. The file still shows the page's structure: its elements, their roles and labels' places, and how they nest.
-5. The owner can see the file is clean: it opens as plain text, and says at its top what was taken out.
+1. The copy holds no text that was on the page: no name, no message, no price, no title. With words on the page as text, in each label of the table and typed into a field, no word of them is in the lines. Each text and each label has a made-up text in its place, numbered from 1 in the page's order, of the kind that the table of kinds gives each of its examples. Two texts side by side in one element are two lines, and white space alone is none. Proved by a test of each.
+2. The copy holds no script, no address, no picture and no id from the page. With each of these on the page: a `script` with code and one with an address, an `on…` attribute, a `style` element and attribute, a comment, an address in a link, a picture, a form and a `data-` attribute, a drawn `svg`, a `data:` picture, an `id`, a class name, and what looks like an email address and like a token, as words and in an attribute: no word of any is in the lines. A link has `href="https://example.invalid/"`, and nothing else holds an address. Each picture of the table is there, with nothing inside. Proved by a test of each.
+3. The copy shows the page's structure: its elements, their roles, its labels' places, and how they nest. Read back as XML, the lines give the page's own tree: each element by its name, in its order and at its depth, less what the table leaves out, and a `div` that the page has inside a `p` is inside it. An attribute that is kept as it is has the words of its list and no other: `role="img banana button"` gives `role="img button"`. A flag is there with no value, `tabindex="-1"` is kept, and `colspan="1e9"` is left out. Each label's attribute is at its place. A `label`'s `for` and an `aria-labelledby` find, by made-up ids, the copies of what they found on the page; a pointer that found nothing is left out, and so is an `id` that nothing points to. Proved by a test of each.
+4. Nothing that the page wrote reaches a copy but the names of its elements. Two pages of one structure, whose texts keep their kinds while every word, value, class name, id and comment differs, give the same lines and counts. An attribute on no list is left out, whatever its name; an element's name that is not plain, and each of `script-x` and `sk-live-chat-message-row`, is `unknown`; every character of the lines is ASCII. Proved by a test of each.
+5. `scrub` reads the page and changes nothing: after it the page is as before, element for element, and an observer saw no change. The elements it is given and `shell`'s mark are left out and not counted. An open shadow root and an `iframe` are counted, and nothing inside them is in the lines. On a page the test makes, each of the seven counts is what the page holds. Proved by a test of each.
+6. The owner can see the file is clean: it opens as plain text, and says at its top what was taken out. `fileOf` gives the name as Presentation has it, from the time it is given, and a text that begins with Presentation's top, mark for mark and word for word, with the copy's counts, the day, the time and the version, and with `Not read` only where its number is not 0. The copy's lines follow, and a new line ends the text. A copy whose lines hold `<script`, an address other than the made-up one, what looks like an email address, a run of 40 letters and digits, or `sk-` with 16 more gives `unclean`. Proved by a test of each.
+7. One press saves one file to the seller's computer, and nothing is sent anywhere. On the fake's live screen a press of `Capture` gives one download, named as Presentation has it, and the line that names it. From the press to the saved file the browser makes no request, counted by the test, and the fake's `refused` stays empty. Whatnot's own world sees the press on the box and nothing else: no element added, no other click, no error. Enter and Space on the button save a file each, and three presses save three. A press that the page's own script makes saves nothing. Proved by a test of each.
+8. The saved copy of the fake's show holds nothing of the show. With the standard show at 0:40, under the file's top: no `who`, no `text`, no item, no title and no seller's name of `standard`, and neither of `planted`. `cleanCapture`, the project's own check, finds nothing in the file. Read back as XML it has one `video` and no element of the helper's. With a form added whose fields are named `attributes`, `childNodes`, `localName` and `id`, which Chromium lets stand in for the form's own and jsdom does not (tried), and a `label` that points to one: the copy has the form, its four fields, and the label with its pointer. Proved by a test of each.
+9. The box says what happened, and leaves with the show's page. The button is reached by Tab, and the accessibility check finds nothing in the box (D18). After a move to the other screen no element of the helper's is in the page, and back on the live screen there is one box. The line after a copy goes after ten seconds, and at the next press: by a unit test. When the making throws, as when the test takes the blob away from the script's own world: the fault's line shows until the next press, nothing is saved, the error reaches the `error` event of the script's own world, uncaught, and Whatnot's own world sees none. Where the answer is `unclean`, the same line shows and Chrome is handed nothing: by a unit test. Proved by a test of each.
 
 ## 5. Decisions
 
-Not designed yet. This section will be a table: the decision, why,
-and what else was considered. A decision that is replaced is marked
-superseded, never rewritten.
+Each was taken by the helper that designed the module, on
+2026-12-22, and each can be undone later. What a person reads, and
+where the box sits, is not among them: those are open questions.
+
+| Decision | Why | What else was considered |
+|---|---|---|
+| A copy is put together from the helper's own lists: nothing the page wrote reaches it but the names of its elements. The finished text is checked once more. Taken, for review. | No builder has seen the page (L5), so a list of what to take out would miss what nobody thought of, and a file once in a public repository cannot be taken back (D3, D12). A slip in a list must stop here, not in public. | Taking out what is known to be real. Keeping class names and `data-` values: handy to find a part by, but they may hold an id, and change with Whatnot's releases (L1). |
+| A made-up text says its kind and has a number of its own. Taken, for review. | A reader of the auction must tell the price from the time left, and a kind says nothing of a person. By its number the owner and a builder can name one text. | The same made-up text wherever the real one was the same: it would show the "joined" lines, and also who wrote how often. A letter for a letter: a name's length. |
+| An id that something points to is replaced by a made-up one, and its pointers follow. Taken, for review. | Which label belongs to which control is structure (line 3). No id of the page's is kept (D12). | Dropping every id and pointer. |
+| The file is plain text, named `.txt`, its markup well-formed as XML, one thing to a line. Taken, for review. | Line 6: opened by the owner it shows its top, where a browser would open an `.html` and hide it. Nothing in a text file can run. As XML it gives the page's tree exactly (tried), and two copies compare line by line. | `.html`. A format of the helper's own: a reader to write. |
+| The file is handed to Chrome as a link to the browser's own memory, pressed outside the page, within the real press. Taken, for review. | No new permission (D14, L20) and no background part. Tried: one download, no request, and the page sees nothing of it. | Chrome's downloads: a permission, and a warning to every seller. The browser's save dialog: more presses (D1). The link put in the page: the page sees a second click (tried). |
+| A page is copied whole, however long, but for its frames and shadow roots, which are counted. Taken, for review. | A reader needs the rare line too, as a sale's notice among the chat (figures under Built). Whether Whatnot's page has a shadow root is not known: the first copy's count will say. | A long run of like lines cut short (`docs/QUEUE.md`). Reading open shadow roots now. |
+| Until `screen` is built, the button is in a box of this module's own. Taken, for review. | Phase 1 has no screen, and phase 2 is built on the copies. | No button before phase 2. |
+| Proved by unit tests and end to end, and the done-check runs both. `depends` gains `fake-whatnot`. Taken, for review. | A download, a real press and a form's stand-in fields are Chromium's alone (tried). | The unit tests alone, as the done-check stood. |
 
 ## 6. Map
 
-Not designed yet. This section will say where to look when the need
-arises, and what each place is good for: a document and section, a
-shelf file, a source file, the built module to take the pattern
-from. Paths are relative to this doc.
+- [PLAN.md, Decisions](../PLAN.md#decisions): D12 for what a copy
+  is; D3, D14, D16, D18.
+  [LESSONS.md, the lessons](../LESSONS.md#the-lessons): L1, L5, L12.
+- [ARCHITECTURE.md, "The contract every module meets"](../ARCHITECTURE.md#the-contract-every-module-meets):
+  how a failure is reported, and where a screen's pictures go.
+- [tools/checks/rules.mjs](../../tools/checks/rules.mjs):
+  `cleanCapture`, whose four patterns `fileOf` repeats. No file in
+  `src/` may import it, and no `.ts` file can: an end-to-end test
+  hands it the saved file in a `node` of its own (tried).
+- [shell.md](shell.md): the list of the page's parts, the mark,
+  `loaded` and its `inScript`. [lifecycle.md](lifecycle.md): a
+  life, `after`, `atEnd`. [types.md](types.md): a result.
+  [fake-whatnot.md](fake-whatnot.md): what its page plants,
+  `standard`, `planted`, `refused`.
+- [try-capture.md](try-capture.md) presses the button first, and
+  [fake-from-capture.md](fake-from-capture.md) reads a copy first.
+- [eslint.config.js](../../eslint.config.js): what a `page-*`
+  module may name. [NISSE.md](../NISSE.md): `src/page-capture/**`
+  is a sensitive path.
+- The shelf holds nothing for this module.
 
 ## 7. Open questions
 
-Not designed yet. Each question here will be ready to tap: two to
-four answers with the recommended one first and its reason, whether
-it blocks the build, whether it can be undone later, and who
-answers.
+### Are these the right words for the Capture button? On it: "Capture". After a press, for ten seconds: "Copy made: whatnot-page-2026-12-22-184530.txt. Look for it in Chrome's downloads. Nothing was sent anywhere." When it fails: "No copy was made. The helper could not make a clean copy of this page, so it kept nothing. Nothing was sent anywhere."
+
+The file is named as that line has it, after the day and the time
+of the press. Its top, which says what was taken out, is under
+"Presentation", word for word, and the answer covers it too.
+
+- Yes, these words (recommended): they say plainly what happened
+  and that nothing was sent, and the file's top lists in plain
+  words what was taken out: so many texts, addresses, scripts,
+  pictures and ids. That is how you see that a copy is clean.
+- Yes, but one short line after a press: "Copy made." or "No copy
+  made." and no more, which is less to read while live. The file's
+  name and its top stay.
+- Other words: answer in your own words, with the line and what it
+  should say.
+- Blocks the build: yes
+- Can be undone: yes
+- Decides: the owner
+
+### In which corner of Whatnot's page should the small Capture button sit, until the helper has a screen of its own?
+
+- Bottom left (recommended): the corner that web pages most often
+  leave free. No builder has seen Whatnot's page, so only you can
+  tell which corner has nothing of Whatnot's in it.
+- Bottom right
+- Top right
+- Top left
+- Blocks the build: yes
+- Can be undone: yes
+- Decides: the owner
 
 ## 8. Built
 
-Nothing yet. Each slice will leave one short entry: what landed,
-what the build settled that the design had not, the measured
-figures, and `affects:` any other module whose ground it changed.
+**1, the design of page-capture (2026-12-22).** Every section
+written; no code landed. What the design leans on was first tried
+outside the repository: a throwaway extension with a scrubber much
+as this design has it, in Chromium 159 with Playwright 1.63.0, on a
+made-up page at a whatnot.com address whose content policy began
+`default-src 'none'`, behind a proxy that led nowhere. Beyond what
+the sections say: `cleanCapture` found nothing in any copy; the
+download came though the link's address was taken back at once; the
+scrubber gave the same lines in jsdom 31.3.0, which cannot make a
+blob's address. The page stood still for 0.1 s at 15,000 elements,
+for a file of 0.6 MB; 0.5 s and 3.4 MB at 90,000; 2.0 s and 11.7 MB
+at 300,000. Acceptance went from five draft lines to nine: the five
+are lines 7, 1, 2, 3 and 6. `depends` gained `fake-whatnot`, and the
+done-check the end-to-end tests. Six lines went to `docs/QUEUE.md`.
