@@ -243,7 +243,7 @@ undone later.
 | `ask` is this module's. It gives `unanswered` where Chrome fails, and never sends twice. Taken, and kept, as the owner answered on 22 December 2026. | `types` leaves the door's reasons to this module. Chrome fails in three ways, all tried, and one place knows them. Nothing is retried (L3). | Each asker calling Chrome itself. One retry: the ask may have been done already. |
 | It sets one listener, for single messages, in the call of `open`, and holds no port. Taken, and kept, as the owner answered on 22 December 2026. | Only a listener of the first turn is sure of the message that woke the background part (L2). | A port held open by the page's script: Chrome cuts it when the background part sleeps. |
 | Acceptance is proved by unit tests on a stand-in for Chrome's `runtime`, and the done-check stays. Taken, and kept, as the owner answered on 22 December 2026. | A unit test can name any sender, a stranger too. Loading the extension in a test is `shell`'s. | End-to-end tests of this module's own: a second build beside WXT's. |
-| The tells are left for the slice that names the first. Taken, for review. | The list has none: which tab a tell goes to, and who may tell, would be guesses today. | Designing `tell` and its listener now. |
+| The tells are left for the slice that names the first. Taken, and kept, as the owner answered on 22 December 2026. | The list has none: which tab a tell goes to, and who may tell, would be guesses today. | Designing `tell` and its listener now. |
 
 ## 6. Map
 
