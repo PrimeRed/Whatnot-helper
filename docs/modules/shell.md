@@ -1,6 +1,7 @@
 ---
 module: shell
-state: designed
+state: approved
+approved: 2026-12-22
 kind: extension
 phase: 1
 order: 6
@@ -250,6 +251,9 @@ be undone later.
 ## 7. Open questions
 
 ### What does Chrome's address bar show on the page you run a show from?
+
+Decided: `https://www.whatnot.com/dashboard/live/` and then the show's
+  own code, by the owner, 22 December 2026.
 
 - `https://www.whatnot.com/dashboard/live/` and then the show's own
   code (recommended): the builders' best guess from what is public,

@@ -13,7 +13,7 @@ again.
 | [`router`](modules/router.md) | background | approved | 1 | `types` | 1 of 2 |
 | [`store`](modules/store.md) | background | approved | 1 | `types`, `router` | 1 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | approved | 1 |  | 1 of 3 |
-| [`shell`](modules/shell.md) | extension | designed | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
+| [`shell`](modules/shell.md) | extension | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | designed | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 1 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | stub | 2 | `fake-whatnot`, `page-capture` | 0 of 2 |
