@@ -239,6 +239,9 @@ Decided: A conversation hands you a zip file, by the owner, 22 December
 
 ### How do your saved copies get into the project's `captures/` folder? The project is public: once a copy is in it, anyone can read it, and it cannot be taken back.
 
+Decided: You hand each file to a conversation, by the owner, 22 December
+  2026.
+
 - You hand each file to a conversation (recommended): you attach
   the file in a conversation of this project and say that it is a
   saved copy. The conversation runs the project's own check on it
