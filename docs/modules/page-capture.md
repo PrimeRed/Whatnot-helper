@@ -230,7 +230,7 @@ where the box sits, is not among them: those are open questions.
 | The file is handed to Chrome as a link to the browser's own memory, pressed outside the page, within the real press. Taken, and kept, as the owner answered on 22 December 2026. | No new permission (D14, L20) and no background part. Tried: one download, no request, and the page sees nothing of it. | Chrome's downloads: a permission, and a warning to every seller. The browser's save dialog: more presses (D1). The link put in the page: the page sees a second click (tried). |
 | A page is copied whole, however long, but for its frames and shadow roots, which are counted. Taken, and kept, as the owner answered on 22 December 2026. | A reader needs the rare line too, as a sale's notice among the chat (figures under Built). Whether Whatnot's page has a shadow root is not known: the first copy's count will say. | A long run of like lines cut short (`docs/QUEUE.md`). Reading open shadow roots now. |
 | Until `screen` is built, the button is in a box of this module's own. Taken, and kept, as the owner answered on 22 December 2026. | Phase 1 has no screen, and phase 2 is built on the copies. | No button before phase 2. |
-| Proved by unit tests and end to end, and the done-check runs both. `depends` gains `fake-whatnot`. Taken, for review. | A download, a real press and a form's stand-in fields are Chromium's alone (tried). | The unit tests alone, as the done-check stood. |
+| Proved by unit tests and end to end, and the done-check runs both. `depends` gains `fake-whatnot`. Taken, and kept, as the owner answered on 22 December 2026. | A download, a real press and a form's stand-in fields are Chromium's alone (tried). | The unit tests alone, as the done-check stood. |
 
 ## 6. Map
 
