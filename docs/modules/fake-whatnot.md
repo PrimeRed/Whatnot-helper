@@ -1,6 +1,7 @@
 ---
 module: fake-whatnot
-state: stub
+state: approved
+approved: 2026-12-22
 kind: fake
 phase: 1
 order: 5
@@ -11,7 +12,7 @@ connectors: []
 done_check: "pnpm -s e2e e2e/fake-whatnot/"
 review: false
 slices:
-  - {id: 1, kind: design, title: "the design of fake-whatnot", size: S, state: todo}
+  - {id: 1, kind: design, title: "the design of fake-whatnot", size: S, state: landed}
   - {id: 2, kind: build, title: "a hand-made seller page and its server for tests", size: M, state: todo}
   - {id: 3, kind: build, title: "the show's script: chat, joins and an auction on a clock", size: M, state: todo}
 ---
@@ -24,48 +25,252 @@ A stand-in for Whatnot's live seller page that tests can load, since no builder 
 
 ## 2. Behaviour
 
-Not designed yet. This section will say what the module does, as
-someone outside would see it: a state table for anything
-interactive, operations as input and output for a service or
-library.
+A tool for end-to-end tests. It is never part of the built
+extension, and shows a seller nothing. A test hands it a browser
+context of Playwright's, and from then on that context finds a
+made-up Whatnot at `https://www.whatnot.com` and nothing else. It
+opens no port, starts no browser and reads only its own files.
+
+**What it answers.** Every ask of that context passes it: a tab's,
+the page's script's and the background part's alike (tried). The
+first line that fits is the answer:
+
+| Asked for | Answer |
+|---|---|
+| one of the page's own files: its style, its script, a picture | that file |
+| `addresses.live`, opened by a tab | the fake's page, which draws the live screen |
+| any other address at `https://www.whatnot.com`, opened by a tab | the same page, which draws the other screen |
+| anything else at `https://www.whatnot.com` | 404 |
+| any other host, `whatnot.com` without `www` among them, or plain `http` | refused, and its address is kept for `refused` |
+
+The page itself asks for nothing outside its host: what `refused`
+holds was asked for by the helper or by the test. A route that a
+test sets after `attach` is asked before the fake: there the fake
+of a far side will stand. A socket passes no route, and only
+`nowhere` stops one (both tried).
+
+**The two screens.** It is one page. At `addresses.live` it draws
+the live screen, and at every other address the other screen, with
+no part of the show. A link in the page's top moves between the two
+without a reload, and so do Back and Forward. On leaving the live
+screen its parts are taken out of the page, and on the way back
+they are made anew: other elements, the same words. A reload draws
+the screen of the address it is at.
+
+**The live screen** has five parts:
+
+| Part | Holds |
+|---|---|
+| `head` | the show's title, the seller's name, how many are watching |
+| `video` | the picture: upright, 1080 by 1920, or 720 by 1280 where the test asks. It is drawn once and plays in a `video`, from no file |
+| `chat` | the lines, oldest first, and a box to type in, which does nothing yet |
+| `auction` | what is on sale: the item, the top bid and who made it, the time left. Or how the last one ended. Or that nothing is on sale |
+| `lineup` | the products waiting, in order |
+
+Its structure is made by hand and is a guess: no builder has seen
+Whatnot's page (L5). It has a role and a label where one belongs,
+and class names that mean nothing. No page reader is to be built on
+it: readers come after `fake-from-capture`. It also holds what a
+saved copy must not keep (D12): a script in the page and one in a
+file; addresses, in a link to the host, in a link to another host
+and in a picture; ids; attributes that hold the id of a viewer or
+a product; and what looks like an email address and what looks like
+a token, each once as words and once in an attribute, which the
+face gives as `planted`. Every word is put in as text, never as
+HTML.
+
+**A show** is data: a title, a seller's name, how many are
+watching before anything happens, the line-up, and a list of
+happenings, each at a time in milliseconds from the start. Two at
+one time happen in the list's order, and those at 0 are on the page
+as it opens.
+
+| Happening | On the page |
+|---|---|
+| `say` | a line in the chat: who, and their words. Its `asks` is a note for a test and is not shown: telling a question is `questions`' job |
+| `join` | a "joined" line: who, and the word "joined". One more is watching |
+| `notice` | a line in the chat that is neither: its words |
+| `start` | an auction begins: an item of the line-up, its opening bid in whole dollars, its length in seconds |
+| `bid` | the top bid, and who made it |
+
+The time left is in whole seconds, one less at each full second.
+When it is out and there was a bid, the item is sold to the top
+bidder: the auction part says so, a notice in the chat names the
+winner, and the item leaves the line-up. With no bid it ends unsold
+and stays. Five seconds on, the part says that nothing is on sale.
+An auction runs from its start up to its end, and the end comes
+before whatever else happens at that time: a bid then finds nothing
+on sale, the winner's notice stands above that time's lines, and a
+start then, or in the five seconds after, takes the end's place.
+`attach` refuses a show that cannot happen, and names the
+happening: times out of order, an item that does not wait, a start
+while an auction runs, a bid with nothing on sale, and a bid too
+low: under the opening bid, or no higher than the bid before.
+
+**The standard show**, `standard`, plays where a test gives none.
+Every name in it is made up: no real person, shop or brand.
+
+| At | What |
+|---|---|
+| 0:00 | three products wait, nothing is on sale, and three lines are in the chat: a message, a join, a notice |
+| through its two minutes | at least 20 joins, ten of them at one same time; at least 12 messages from four viewers or more |
+| among the messages | three that ask: one ends in a question mark, one has none, one asks in mid-line. One whose only word is "joined". One that would be markup and a script if it were put in as HTML (D15) |
+| 0:20 to 0:50 | the first product is on sale for 30 seconds from $1, gets three bids from two viewers, and sells |
+| 1:10 to 1:25 | the second is on sale for 15 seconds, gets no bid, and ends unsold |
+| 2:00 | the last happening. Two products wait |
+
+**The clock.** For each tab the fake keeps three things: its show,
+its time, which starts at 0, and its changes of structure. The live
+screen is made from these alone, so it is the same page whenever
+they are the same. Only `to` moves the time, and only forward. The
+page sets no timer and reads no time. While a tab is on the other
+screen, or not opened yet, `to` still moves its time, and the live
+screen is drawn as the show then stands. Playwright's own clock is
+left alone.
+
+**Changes of structure** are told to a tab, before it opens or
+while it is open, and change the page at once. They stay through a
+reload and a move: a part until its `restore`, new names for good.
+
+| Told | The page then |
+|---|---|
+| `rename` | Every class name and id is another, and what points to an id follows it. Nothing else differs. Each call gives a next set of names, the same in every run |
+| `remove` a part | The part is not in the page. The show goes on without it |
+| `remake` a part of words: `head`, `chat`, `auction` or `lineup` | Its words are there in the same order, in other elements: each a plain `div` or `span` with no role, no label and no attribute but its class, all one level deeper, and no box to type in. What the show adds comes in the same make |
+| `restore` a part | It is as the page first made it, with the show where it stands |
+
+**What it leaves to others.**
+
+- Starting the browser and loading the extension: the test's, and
+  `shell`'s. Running behind `nowhere` is each test's own, until
+  the runner's settings do it (`docs/QUEUE.md`).
+- What a seller presses: starting an auction, posting, a givvy.
+  The fake has no such control yet (`docs/QUEUE.md`).
+- The real structure: `fake-from-capture`. Show and structure are
+  kept apart here, so that a show can play into another make of
+  the page; what such a make must give is settled with that design.
+- That a reader then says what it cannot find: its own acceptance.
 
 ## 3. Interface
 
-Not designed yet. This section will give its public surface in prose
-and signatures. It links to the source and does not copy it.
+Its face is `fakes/whatnot/index.ts`, which the next slice writes,
+and the build links each name here to its source. An end-to-end
+test imports it by its path, and nothing in `src/` may.
+
+```ts
+const addresses: { live: string; elsewhere: string }   // made up: put right here alone
+const nowhere: { server: string }     // for the browser's `proxy` setting: it leads nowhere
+const planted: { email: string; token: string }
+const standard: Show
+
+function attach(context: BrowserContext, options?: { show?: Show; picture?: 1080 | 720 }): Promise<Fake>
+
+type Fake = {
+  tab(page: Page): Tab                // that tab's fake, opened yet or not
+  refused(): string[]                 // each address it refused, in order
+}
+type Tab = {
+  now(): number
+  to(ms: number): Promise<void>
+  rename(): Promise<void>
+  remove(part: Part): Promise<void>
+  remake(part: Exclude<Part, 'video'>): Promise<void>
+  restore(part: Part): Promise<void>
+}
+type Part = 'head' | 'video' | 'chat' | 'auction' | 'lineup'
+type Show = { title: string; seller: string; watching: number; lineup: string[]; happenings: Happening[] }
+type Happening = { at: number } & (
+  | { kind: 'say'; who: string; text: string; asks?: boolean }
+  | { kind: 'join'; who: string }
+  | { kind: 'notice'; text: string }
+  | { kind: 'start'; item: string; from: number; seconds: number }
+  | { kind: 'bid'; who: string; amount: number }
+)
+```
+
+- `BrowserContext` and `Page` are Playwright's. `attach` takes any
+  context, the one that holds the loaded extension among them, once,
+  before a tab of it opens a whatnot.com address.
+- A mistake of the test's throws, and the test fails: a show that
+  cannot happen, a `to` back in time, a second `attach`. It is no
+  part of the helper, and gives no result of `types`.
 
 ## 4. Acceptance
 
-Draft. The design makes each line observable and says how it is
-proved: a test, a trial, or by hand.
+Each line is proved by end-to-end tests in `e2e/fake-whatnot/`, run
+in Playwright's own Chromium with no extension loaded, behind
+`nowhere`; the build names each test's file. Lines 1 to 4 are the
+page's: slice 2 builds them, with the page as the show's start has
+it. Lines 5 to 8 are the show's, and slice 3's. What needs an
+extension was tried by hand (Built, entry 1), and is proved where
+`shell` first loads one in a test.
 
-1. A test can open it at a whatnot.com address without the network.
-2. It plays the same show every time, driven by the test's clock.
-3. Its show has chat lines, "joined" lines, questions and an auction that starts, counts down and sells.
-4. It can be told to change its structure, so that a test can see a page reader fail loudly (L1).
+1. A test can open it at a whatnot.com address without the network. In a browser whose only way out is `nowhere`, with the fake attached: a tab that opens `addresses.live` gets the fake's page at that address, as a secure page of `https://www.whatnot.com`, with its style, its script and its pictures. An ask for anything else at that host gets 404. An ask for another host, for `whatnot.com` without `www`, or by plain `http`, fails, and `refused` gives its address; with no such ask, `refused` is empty after the page has opened. A route set after `attach` answers in the fake's place. A second `attach` to the context throws. Without the fake, the same tab opens nothing. Proved by a test of each.
+2. It has the live screen and another, and moves between them without a reload. `addresses.live` draws the five parts. `addresses.elsewhere`, and any other address at the host that a tab opens, draws none of them. A press of the link in the page's top, Back and Forward each change the address and the screen while the fake is asked for nothing. The parts drawn on the way back are other elements, and those from before are in no page. A reload draws its address's screen. Proved by a test of each.
+3. The live screen is a page worth saving a copy of. Each of the five parts holds what its line of the table says, as the show's start has it, and the chat's box takes typing. The picture plays: its `video` is not paused, has not ended, and its time moves on, at 1080 by 1920, and at 720 by 1280 where `attach` was told so. Each thing that Behaviour says a saved copy must not keep is there at least once, both of `planted` as words and in an attribute. Proved by a test of each.
+4. It can be told to change its structure (L1). After `rename`, `remove`, `remake` and `restore` the page is as the table of changes says, and for the rest as it was: its roles, labels, words and nesting after a `rename`, with each label still finding its control, and its other parts after a `remove`. A second `rename` gives a third set of names, and two runs give the same sets. Each holds when told before the tab opens and when told while it is open, with no reload, and a reload keeps it. Proved by a test of each.
+5. It plays the same show every time, driven by the test's clock alone. After `to`, every happening up to and at that time is on the page, in order, and `now` gives that time. A tab moved to a time in one step and a tab moved there in many show the same page, element for element. Through a whole show the page calls for no timer, no frame and no time, counted by the test. With no `to`, the page is the show's start. A `to` back in time throws and changes nothing. A reload shows the page as it was, and so does a move to the other screen and back; a `to` while on the other screen, or before the tab opens, shows when the live screen is next drawn. Proved by a test of each.
+6. The standard show has chat lines, "joined" lines, questions and an auction that starts, counts down and sells. Moved through the times of its table, the page shows each row, and the line of markup shows as its own characters and adds no element. In the first auction the time left reads 30 at 0:20, one less at each second, and 1 at 0:49; each bid shows as the top bid with its bidder; at 0:50 the part says that the item sold, to whom and for how much, the chat names the winner, and two products wait; at 0:55 nothing is on sale. The second ends unsold at 1:25, and its product still waits. The number watching is the show's own and one more for each join so far. `standard` holds, as data, every name and every word the page shows of it, and each `say` that asks is marked. Proved by a test of each.
+7. A test can give a show of its own. With `attach` given one, the page shows that show's start and plays its happenings. 500 lines at one same time are all in the chat, in the list's order, after one `to`. `attach` refuses a show that cannot happen, and names the happening, for each of the five ways Behaviour lists, a bid at the very time its auction ends among them. A start at that time is taken, and the winner's notice stands above that time's lines. Proved by a test of each.
+8. The show goes on, whatever is done to the structure. In a remade chat, the lines the show adds come in that same make. A part that was removed while the show went on shows, once restored, where the show stands. A `rename` in mid-show loses no line. Of two tabs of one context, a `to` or a change told to one leaves the other as it was. Proved by a test of each.
 
 ## 5. Decisions
 
-Not designed yet. This section will be a table: the decision, why,
-and what else was considered. A decision that is replaced is marked
-superseded, never rewritten.
+Each was taken by the helper that designed the module, on
+2026-12-22. The module shows a seller nothing, and each can be
+undone later.
+
+| Decision | Why | What else was considered |
+|---|---|---|
+| It answers from inside the browser context, by Playwright's routes, and opens no port. Taken, for review. | Tried: the page sits at a real whatnot.com address, secure, with no certificate to make, in any context a test brings, and an extension's script runs in it. The same routes refuse and record every other ask. | A server on a local port with the host's name mapped to it: a certificate, a port and a process to look after. Pages opened as files: no whatnot.com address, so the extension would not start. |
+| The show has a clock of its own that only `to` moves, and the page sets no timer. Taken, for review. | A test never waits, and cannot forget to stop a clock. Playwright's clock moves the page's own timers and none of the helper's (tried), so it would join nothing together. | Timers in the page under Playwright's paused clock: left unpaused, the show plays by real time. |
+| The live screen is made from a tab's show, time and changes alone, and a reload keeps all three. Taken, for review. | "The same show every time" is then one rule a test can hold, element for element. A live show does not start again when the seller reloads. | A show that starts at 0 with each load: a reload in mid-auction would show nothing on sale. |
+| A show is data: one standard show, which holds the hard lines, and room for a test's own. A question is marked in the data and not on the page. Taken, for review. | A walkthrough looks for the show's words in a saved copy. The hard lines are draft lines of modules to come: `page-chat` 2 and 3, `questions` 1, `quiet-chat` 4. The mark lets a test hold `questions` to the show, and the fake does not decide what a question is (D4). | A show written as code: no words to read. A tame show: each walkthrough writes the hard lines again. |
+| The hand-made page is a guess and says so. It has roles, labels and class names that mean nothing, and plants each kind of thing a saved copy must drop. Taken, for review. | In phase 1 it is ground for `shell` to load on and for a capture to scrub: a page with nothing to scrub proves nothing (D12). Readers come after the real structure, and class names that mean nothing keep anyone from leaning on them (L1). | The structure as tools that read Whatnot's page have it: stale, and one of them may not be copied (L9). |
+| Three changes of structure, each for any part: `rename`, `remove`, `remake`. Taken, for review. | L1 both ways: a reader must live through new class names, and must say so when its part is gone or made another way. `remake` is the silent break: the words are there, and nothing to find them by. Being general, they will do for a captured page too. | A list of breaks for each reader: no reader is designed yet. `remove` alone: it never shows a reader that finds its part and misreads its lines. |
+| The picture is drawn once in the page and plays in a `video` from no file, in both sizes. Taken, for review. | Tried: the `video` is not paused and its time moves on, with no timer and no frame called for, also when moved within the page, as `page-video` will need. No file to keep, and no picture of anyone. | A video file: bytes in the repository. A picture that moves: a timer in the page. An `img`: `page-video` could not see it play. |
+| What the builders do not know is kept plain and not guessed at: both addresses are made up, in one place; an auction has a fixed length, and its end shows for five seconds; nothing is there for a seller to press; no other make of the page is taken yet. Taken, for review. | No builder has seen Whatnot's addresses, its rules for an auction's last seconds or its controls, and a saved copy drops addresses (D12). Which address is the seller live page is `shell`'s to say ([lifecycle.md](lifecycle.md)). | Guesses dressed as Whatnot's own: a reader proved against one, and each to undo. |
+| Proved end to end alone, and the done-check stays. The face gives `nowhere`. Taken, for review. | It lies outside `src/`, where alone unit tests are looked for. One proxy setting, said once, for every test that must reach nothing real (L5). | Unit tests of the show's data: the runner's settings would have to change, which are a coder's (D19). |
 
 ## 6. Map
 
-Not designed yet. This section will say where to look when the need
-arises, and what each place is good for: a document and section, a
-shelf file, a source file, the built module to take the pattern
-from. Paths are relative to this doc.
+- [ARCHITECTURE.md, "The contract every module meets"](../ARCHITECTURE.md#the-contract-every-module-meets):
+  where a fake lives and how a test may run.
+- [PLAN.md, Decisions](../PLAN.md#decisions): D7, D12 and D15.
+  [LESSONS.md, the lessons](../LESSONS.md#the-lessons): L1 and L5.
+- [eslint.config.js](../../eslint.config.js): what lint holds in
+  `fakes/` and `e2e/`: strict TypeScript, no text put in as HTML,
+  no wait for a fixed time. `fakes/captured/` is not this module's.
+- [tools/checks/rules.mjs](../../tools/checks/rules.mjs):
+  `cleanCapture` is what a saved copy may not hold, and so what the
+  page plants. [.gitleaks.toml](../../.gitleaks.toml): the secret
+  scan reads this module's files too, `planted` among them.
+- [shell.md](shell.md), [try-capture.md](try-capture.md) and
+  [page-capture.md](page-capture.md): the first to use it.
+  [fake-from-capture.md](fake-from-capture.md): gives it the real
+  structure.
+- The shelf holds nothing for this module.
 
 ## 7. Open questions
 
-Not designed yet. Each question here will be ready to tap: two to
-four answers with the recommended one first and its reason, whether
-it blocks the build, whether it can be undone later, and who
-answers.
+None.
 
 ## 8. Built
 
-Nothing yet. Each slice will leave one short entry: what landed,
-what the build settled that the design had not, the measured
-figures, and `affects:` any other module whose ground it changed.
+**1, the design of fake-whatnot (2026-12-22).** Every section
+written, from ARCHITECTURE.md, the rules, the lessons and the draft
+lines of the modules that will stand on it. No code landed. What the
+design leans on was first tried outside the repository, on Chromium
+159 with Playwright 1.63.0, behind a proxy that led nowhere. A page
+answered by a context's route at a whatnot.com address opened as a
+secure page of that host, and without the route nothing opened. A
+picture drawn once played in a `video` at both sizes, with no timer
+and no frame called for, and went on playing when moved. With a
+throwaway extension loaded: its script ran in that page and saw 500
+lines that one step added; an ask of the script and one of its
+background part both passed the route, refused and recorded;
+Playwright's paused clock held the page's own timer and not the
+script's. A socket passed no route and failed at the proxy, and of
+two routes the later answered. Acceptance went from four draft lines
+to eight: the four are lines 1, 5, 6 and 4. Seven lines went to
+`docs/QUEUE.md`, and two there were put right.
