@@ -196,6 +196,9 @@ the try is not among them: those are open questions.
 
 ### Is this the try you meant? First on a private show: you press Capture once, open the saved file, read its top, and search it for your shop's name, the show's title, a product's title and a word you typed in the chat yourself. If none of them is in it, the file is added to the project. Then on a real show, with chat and an auction running: one press and nothing more while live. After the show you look at that file the same way, search it for a buyer's name you remember as well, and it is added too.
 
+Decided: Yes, and a conversation looks through each copy with you before
+  it is added, by the owner, 22 December 2026.
+
 - Yes, this try (recommended): on the private show no names are at
   risk but your own, and your own search is what shows you that a
   copy is safe before anyone else can read it. While live it is one
