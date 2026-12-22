@@ -50,6 +50,24 @@ decision or a fix. Only open lines stay.
 - The kit writes designs one phase ahead and has no state for a line that waits on a person: once its test lands, `try-capture` reads `built` while its line 4, the owner's try, is still open, and the design of `fake-from-capture` can be handed out before a copy is in `captures/` (`docs/modules/try-capture.md`, Acceptance). That design needs the copies: the real page's structure, how large a copy is, whether the page has frames or walled-off parts. Until the kit can hold it, the keeper or the owner holds `fake-from-capture` back until the try is done.
 - A search of a saved copy for the fake show's words proves something only if no name or message of `standard` is, or is part of, a word that a copy holds by itself: an element's name, a word of the scrubber's lists as `button` or `hidden`, `Text`, `Number`, `Money`, `Time`, `unknown`, `id`. A message that reads `hi` is found in `hidden`. `page-capture`'s line 8 and `try-capture`'s line 3 both seek each one whole under the file's top, and `docs/modules/fake-whatnot.md` does not say it. For `fake-whatnot` 3, which writes the show.
 - When `try-quiet-chat` and `try-run-next` are designed: each ends with a try of the owner's on a show (PLAN.md, Phases), with a newer helper in the owner's Chrome in place of the last one. How the helper gets there is settled once, by the second open question of `docs/modules/try-capture.md`, and the steps of a try, where it stops and what putting a newer helper in the old one's place asks of the owner are there to take the pattern from. Should the owner's answer hold for every phase, PLAN.md could have it as a decision.
+- clear the domutils advisories on main in a slice of its own, and keep
+  the dependency audit out of the full check of slices that change docs
+  alone; six new advisories blocked a finished design, 18.39 dollars not
+  landed, and would block every slice to come. The analyst proposed it
+  at the close of run 2, and the owner said yes on 22 December 2026: a
+  change to the process, made through adapt.
+- have the brief of a design slice name the 24 KB doc cap, one finished
+  design as the pattern, what each linked module leaves to it, and one
+  shared Chromium trial runner; 5 of 9 helpers passed the 300000 peak,
+  median 320801, and one doc was cut eight times. The analyst proposed
+  it at the close of run 2, and the owner said yes on 22 December 2026:
+  a change to the process, made through adapt.
+- raise the per line ceiling for size S from 10000 to about 13000, since
+  the median is 10714 and 6 of 9 helpers passed it; a design lands one
+  doc of some 300 lines, so its reading and trials always weigh heavy
+  per line. The analyst proposed it at the close of run 2, and the owner
+  said yes on 22 December 2026: a change to the process, made through
+  adapt.
 
 ## Defects
 

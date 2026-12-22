@@ -159,12 +159,12 @@ the try is not among them: those are open questions.
 
 | Decision | Why | What else was considered |
 |---|---|---|
-| The walkthrough takes two copies in one test: at the show's start, and at 0:40 with chat and the auction on. Taken, for review. | It is the owner's try on the fake, private first. The second copy is of a page that changes under the press, and has to follow the show while it holds none of its words. | One copy, as the draft had it: `page-capture`'s line 8 again, at one moment. |
-| It comes to the show by a move from another page of Whatnot's. Taken, for review. | A seller comes to a show from Whatnot's other pages ([shell.md](shell.md#5-decisions)). On that path `lifecycle`, `shell` and `page-capture` have to work together, which no test of one of them shows. | A load of the show's address: what `page-capture`'s own tests do. |
-| It presses through `page-capture`'s `saved`, and holds no word of the box's. Taken, for review. | One home for the button's word and the lines, which the owner may still change ([page-capture.md](page-capture.md#7-open-questions)). They are proved there, and a press that saves a file shows that the button is there. | Finding the button by its word, and reading the line: the words in two places. |
-| It looks for the show's words under the top, each whole, and holds each file to being a copy. Taken, for review. | `standard` holds every name and word the page shows ([fake-whatnot.md](fake-whatnot.md#5-decisions)). The top is the helper's own words. A search that finds nothing proves nothing of an empty file. | The whole file. A show of its own, in words that could be nothing else. |
-| It moves no clock but the fake's, and waits only for the mark and for a download. Taken, for review. | Playwright's clock moves no timer of the page's script (`docs/QUEUE.md`), so a test waits for what the page shows. The helper has two timers in this phase: `lifecycle`'s look once a second, which may be what sees the move, and the ten seconds of the box's line, which the walkthrough does not read. Two presses in one second give one name and two files (tried). | Waiting out the ten seconds. Waiting for the next second, for two names: a wait for time. |
-| Line 4 stays by hand, and its steps are this doc's. Taken, for review. | No builder can sign in to Whatnot, and no session may reach it (L5). The owner asked for this try, in these two steps. | A trial that a session runs: it would reach the real Whatnot. |
+| The walkthrough takes two copies in one test: at the show's start, and at 0:40 with chat and the auction on. Taken, and kept, as the owner answered on 22 December 2026. | It is the owner's try on the fake, private first. The second copy is of a page that changes under the press, and has to follow the show while it holds none of its words. | One copy, as the draft had it: `page-capture`'s line 8 again, at one moment. |
+| It comes to the show by a move from another page of Whatnot's. Taken, and kept, as the owner answered on 22 December 2026. | A seller comes to a show from Whatnot's other pages ([shell.md](shell.md#5-decisions)). On that path `lifecycle`, `shell` and `page-capture` have to work together, which no test of one of them shows. | A load of the show's address: what `page-capture`'s own tests do. |
+| It presses through `page-capture`'s `saved`, and holds no word of the box's. Taken, and kept, as the owner answered on 22 December 2026. | One home for the button's word and the lines, which the owner may still change ([page-capture.md](page-capture.md#7-open-questions)). They are proved there, and a press that saves a file shows that the button is there. | Finding the button by its word, and reading the line: the words in two places. |
+| It looks for the show's words under the top, each whole, and holds each file to being a copy. Taken, and kept, as the owner answered on 22 December 2026. | `standard` holds every name and word the page shows ([fake-whatnot.md](fake-whatnot.md#5-decisions)). The top is the helper's own words. A search that finds nothing proves nothing of an empty file. | The whole file. A show of its own, in words that could be nothing else. |
+| It moves no clock but the fake's, and waits only for the mark and for a download. Taken, and kept, as the owner answered on 22 December 2026. | Playwright's clock moves no timer of the page's script (`docs/QUEUE.md`), so a test waits for what the page shows. The helper has two timers in this phase: `lifecycle`'s look once a second, which may be what sees the move, and the ten seconds of the box's line, which the walkthrough does not read. Two presses in one second give one name and two files (tried). | Waiting out the ten seconds. Waiting for the next second, for two names: a wait for time. |
+| Line 4 stays by hand, and its steps are this doc's. Taken, and kept, as the owner answered on 22 December 2026. | No builder can sign in to Whatnot, and no session may reach it (L5). The owner asked for this try, in these two steps. | A trial that a session runs: it would reach the real Whatnot. |
 
 ## 6. Map
 
@@ -196,6 +196,9 @@ the try is not among them: those are open questions.
 
 ### Is this the try you meant? First on a private show: you press Capture once, open the saved file, read its top, and search it for your shop's name, the show's title, a product's title and a word you typed in the chat yourself. If none of them is in it, the file is added to the project. Then on a real show, with chat and an auction running: one press and nothing more while live. After the show you look at that file the same way, search it for a buyer's name you remember as well, and it is added too.
 
+Decided: Yes, and a conversation looks through each copy with you before
+  it is added, by the owner, 22 December 2026.
+
 - Yes, this try (recommended): on the private show no names are at
   risk but your own, and your own search is what shows you that a
   copy is safe before anyone else can read it. While live it is one
@@ -209,6 +212,9 @@ the try is not among them: those are open questions.
 - Decides: the owner
 
 ### How do you get the helper into your own Chrome for the try, before it is in the Chrome Web Store?
+
+Decided: A conversation hands you a zip file, by the owner, 22 December
+  2026.
 
 - A conversation hands you a zip file (recommended): you ask a
   conversation of this project for the helper to try. You unpack
@@ -232,6 +238,9 @@ the try is not among them: those are open questions.
 - Decides: the owner
 
 ### How do your saved copies get into the project's `captures/` folder? The project is public: once a copy is in it, anyone can read it, and it cannot be taken back.
+
+Decided: You hand each file to a conversation, by the owner, 22 December
+  2026.
 
 - You hand each file to a conversation (recommended): you attach
   the file in a conversation of this project and say that it is a
