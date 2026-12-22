@@ -1,6 +1,6 @@
 ---
 module: fake-from-capture
-state: stub
+state: designed
 kind: library
 phase: 2
 order: 1
@@ -11,7 +11,7 @@ connectors: []
 done_check: "pnpm -s unit src/fake-from-capture/ && pnpm -s e2e e2e/fake-from-capture/"
 review: false
 slices:
-  - {id: 1, kind: design, title: "the design of fake-from-capture", size: S, state: todo}
+  - {id: 1, kind: design, title: "the design of fake-from-capture", size: S, state: landed}
   - {id: 2, kind: build, title: "the fake's pages made from the saved copies", size: M, state: todo}
 ---
 
@@ -36,11 +36,12 @@ its name, its attributes and its children in order, each made-up
 text with its kind and number. It goes by the lines' form alone:
 an opening, a text or a closing to a line, one space to a level. A
 file with another top, or a line out of form, is no copy, and the
-reason gives the line.
+reason gives the line that is out of form.
 
 **The latest copy** is the one whose top bears the latest day and
 time; of two made in one minute, the one whose name sorts last.
-`README.md` is no copy.
+`README.md` is not read. Every other file of `captures/` is, and
+one that is no copy stops the take-up, however old it looks.
 
 **The outline** of a copy is its tree with what is alike folded
 into one. Two children of one element are alike when they have the
@@ -70,7 +71,8 @@ or as `a text`; how many elements are inside it; the names from the
 root down to it; and its line in the outline, the earlier one for
 `gone`. Two copies of one page at two moments differ where the page
 did: an item on sale or none, a kind of line not seen before. It
-sees no change of order, nor which of several alike changed.
+sees no change of order, nor which of several alike changed: where
+parts changed places, the report's line of spots says so.
 
 **The map** says how each place that the fake's show needs is found
 in a copy, by what a copy keeps: names, attributes, kinds of text,
@@ -128,7 +130,7 @@ draws only in its own tests, to prove line 2.
 |---|---|---|
 | no copy in `captures/` | says so | 0 |
 | that `fakes/captured/` is what it would write | says so | 0 |
-| that the latest file is no copy | names the file and the line | 1 |
+| a file that is no copy | names the file and its reason, with the line that is out of form | 1 |
 | a place that the map does not find once | names the place, and how many elements fit | 1 |
 | otherwise | writes the two files, and prints the report | 0 |
 
@@ -151,6 +153,7 @@ Against whatnot-page-2026-12-20-101500.txt: 2 differences.
 Every place found.
 From an older copy: idle, from whatnot-page-2026-12-20-101500.txt.
 In no copy: sold, unsold.
+At another spot: seller, watching.
 Another kind of text: left, in selling: Time before, Text now.
 ```
 
@@ -158,8 +161,10 @@ The copy it is set against is the one the make was of before; the
 first take-up says `The first copy.` there, and one with no
 difference `The same structure.` A difference is `In` the part of
 the fake's five in which it lies, as the map finds that part, and
-`Elsewhere` outside them all. The last line names a word's spot
-whose made-up text is of another kind than in the make before.
+`Elsewhere` outside them all. The last two lines name each place
+whose spot in `page` is not the one of the make before, to be looked
+at and no fault, and a word's spot whose made-up text is of another
+kind than in the make before.
 
 **What it leaves to others.**
 
@@ -170,8 +175,8 @@ whose made-up text is of another kind than in the make before.
 - Which line of a copy is which, where the copies cannot tell: the
   owner's to say. Slice 2 asks, with what the copies show.
 - A state that no copy shows, as an item just sold; the words of
-  Whatnot's own, of which a copy has none; and who runs the command
-  when a copy lands: `docs/QUEUE.md`.
+  Whatnot's own, of which a copy has none: `docs/QUEUE.md`. Who runs
+  the command when a copy lands: the second open question.
 - Whether a copy is clean: `pnpm -s rules`.
 
 ## 3. Interface
@@ -218,13 +223,14 @@ tests in `src/fake-from-capture/`, in jsdom: on pages the tests
 make and copy with `page-capture`'s `scrub` and `fileOf`, with maps
 of the tests' own, and on folders the tests make. The build names
 each test's file. Line 5 needs the owner's copies in `captures/`
-([try-capture.md](try-capture.md#4-acceptance), line 4): a helper
-that finds none reports the slice blocked.
+([try-capture.md](try-capture.md#4-acceptance), line 4): the first
+open question holds the build until the owner says that they are in,
+and a helper that still finds none reports the slice blocked.
 
-1. The fake Whatnot serves a page with the structure of the owner's latest saved copy. With the project's own make handed to the fake, as its face then takes one, the live screen at the show's start, read in the browser, holds the make's `page` element for element: name, attributes, order and depth, with a piece of its kind for each line, each product and the auction's state. Beyond that the page holds only what a copy never keeps, as class names and the fake's own script and style, and what the fake draws for a kind that the make lacks. That the make's page is the latest copy's is lines 2 and 3. Proved by a test.
+1. The fake Whatnot serves a page with the structure of the owner's latest saved copy. With the project's own make handed to the fake, as its face then takes one, the live screen at the show's start, read in the browser, holds the make's `page` element for element: name, attributes, order and depth, with a piece of its kind for each line, each product and the auction's state. Beyond that the page holds only what a copy never keeps, as class names and the fake's own script and style, and what the fake draws for a kind that the make lacks. That the make's page is that of the copy it names is lines 2 and 3. That this copy is the latest in `captures/` holds from each run of the command, and no check holds it: the second open question. Proved by a test.
 2. A copy is read back whole, and the make is of the latest. `read` gives the tree of a page that `scrub` copied, element for element: names, attributes, order and depth, a `div` inside a `p` among them, and each made-up text with its kind and number. A file with no top, and one with a line out of form, is refused with its reason. Of three copies `make` takes its page from the one with the latest top, in whatever order they come, and of two of one minute from the one whose name sorts last. That page is the copy's tree without the children of `lines` and `waiting`. Drawn as Behaviour says, with a show's words, a piece of each kind of line and the auction in the state that the copy shows, and copied again by `scrub`, it compares with the copy it was made of: nothing new, changed, deeper or shallower, and nothing gone outside `lines` and `waiting`. A kind that the latest copy lacks comes from the newest older copy that shows it, named in `from`; one that none shows is in `lacks`. A place found in no element, and one found in two, fails the make with its name and that number. Proved by a test of each.
-3. A new saved copy is taken up by one command, with no hand work. In a folder with the make of one copy, and a later copy of the same page with other words and other numbers of lines: one run writes the make and the outline of the later copy and changes no other file; the outline names each place at its line; a second run changes nothing and says so. With no copy it writes nothing, and the exit code is 0. With a later file that is no copy, and with a later copy in which a place is not found, both files stay as they were, the exit code is 1, and what is printed names the file and the line, or the place. Given two names it writes nothing, and prints each difference between those two. The project's own `fakes/captured/` holds what the command writes from the copies that its make names, in `copy` and in `from`; with no make, it holds nothing. Proved by a test of each. The line of `package.json` is run once, by the slice that writes it.
-4. It says plainly what changed in structure between two saved copies, so that a break is seen before sellers see it (L1). Two copies of one page that differ in every word, class name and id, and in how many lines and products they hold, compare with no difference. One change gives one difference, of its kind and at its place: an element added, one taken out, a role given, an element put around a part, one taken from around it, a text gone from an element, a kind of line not seen before. Three changes give three. 300 lines of chat of four kinds are four elements in the outline, each with how many. The report has each line as Behaviour has it: a difference `In` its part or `Elsewhere`, with its line in the right outline; `Not read` only where the top's number is not 0; the kinds from an older copy and those in no copy; a spot whose text is of another kind. Proved by a test of each.
+3. A new saved copy is taken up by one command, with no hand work. In a folder with the make of one copy, and a later copy of the same page with other words and other numbers of lines: one run writes the make and the outline of the later copy and changes no other file; the outline names each place at its line; a second run changes nothing and says so. With no copy it writes nothing, and the exit code is 0. With a file beside them that is no copy, by its name older or later, and with a later copy in which a place is not found, both files stay as they were, the exit code is 1, and what is printed names the file and its reason, or the place. Given two names it writes nothing, and prints each difference between those two. The project's own `fakes/captured/` holds what the command writes from the copies that its make names, in `copy` and in `from`; with no make, it holds nothing. The line of `package.json` no test runs, since it writes into the project's own folders: the slice that writes it runs it once, and says under Built what it printed. All else is proved by a test of each.
+4. It says plainly what changed in structure between two saved copies, so that a break is seen before sellers see it (L1). Two copies of one page that differ in every word, class name and id, and in how many lines and products they hold, compare with no difference. One change gives one difference, of its kind and at its place: an element added, one taken out, a role given, an element put around a part, one taken from around it, a text gone from an element, a kind of line not seen before. Three changes give three. 300 lines of chat of four kinds are four elements in the outline, each with how many. The report has each line as Behaviour has it: a difference `In` its part or `Elsewhere`, with its line in the right outline; `Not read` only where the top's number is not 0; the kinds from an older copy and those in no copy; a place at another spot, as where two parts that are not alike changed places and compare the same; a spot whose text is of another kind. Proved by a test of each.
 5. The owner's copies are the fake's page. With the owner's copies in `captures/`, slice 2 writes the map of Whatnot's page and runs the command. Its entry under Built gives the copy that the make is of, that every place the map looks for was found, and the make's `lacks`. That the map's chat is Whatnot's chat no test can say: slice 2 goes by the copies and the owner's answers, and the try that ends phase 2 shows it. By hand.
 
 ## 5. Decisions
@@ -237,7 +243,7 @@ undone later.
 |---|---|---|
 | A place is found by a map, written over what a copy keeps. The map of Whatnot's page is written once, from the owner's copies. Taken, for review. | A copy holds no word, class name or id (D12), and no builder has seen the page (L5): nothing can find the chat in one by a rule known beforehand. A map by structure finds its places again in the next copy, with no hand work. Where it does not, that is the break, said by name (L1). | Places marked by a made-up text's number: hand work for every copy. Marks carried from one copy to the next by lining the two up: wrong without a word where the lining-up slips. |
 | A make is data in a file, and the fake draws it. Taken, for review. | The fake keeps show and structure apart for this ([fake-whatnot.md](fake-whatnot.md#2-behaviour)). A file needs no import between `src/` and `fakes/`: the rules check refuses one way, and `depends` would run in a ring the other. Drawn by script, a `div` stays inside its `p` (tried). | A function from where the show stands to a page: the show's rules in two modules. The copy served as HTML, which moves what HTML forbids. |
-| The make is kept in the repository, and the command alone changes it. Taken, for review. | The owner may add a copy with no builder there ([try-capture.md](try-capture.md#7-open-questions)). A take-up is then a change like any other, whose checks show what broke before a seller meets it (L1). | The make made anew from `captures/` at each run: a copy of a changed page would fail main as it lands, with nobody there to mend it. |
+| The make is kept in the repository, and the command alone changes it. Taken, for review. | A copy lands by a conversation that adds it for the owner and builds nothing ([try-capture.md](try-capture.md#7-open-questions)). A take-up is then a change like any other, whose checks show what broke before a seller meets it (L1). | The make made anew from `captures/` at each run: a copy of a changed page would fail main as it lands, with nobody there to mend it. |
 | The latest copy gives the page. A kind it does not show comes from the newest older copy that does, and the report says so. Taken, for review. | One press shows one moment: no copy has an item on sale and none on sale. The owner's two are a quiet show and a busy one. A later copy from a quiet moment must not take the `join` line from the fake. | The latest copy alone, with the owner to save again at a better moment (D1). |
 | Copies are compared by their outlines, where how many, which order and a text's kind count for nothing. Taken, for review. | Two copies of one page differ in nearly every line, by their numbers alone. Folded, two such copies came out the same, and each change of structure gave one line (tried). | The files compared line by line. Counts kept: every show has others. Order kept: lines of chat come in any order. |
 | A builder reads a copy by its outline, and copies stay whole. Taken, for review. | A busy show's copy is megabytes, more than a session reads; its outline was a few KB (tried). Nobody mends a copy, and git takes a file of that size. | Long runs cut short in the copy: `page-capture`'s to do, and the copy would no longer be the page. |
@@ -268,6 +274,41 @@ undone later.
 - The shelf holds nothing for this module.
 
 ## 7. Open questions
+
+### Are your saved copies of Whatnot's page in the project? This part makes the page that the builders test on from the copies of your try of the Capture button: one from a private show, and one from a real show with chat and an auction running. It cannot be built before a copy is in, so it waits for your answer.
+
+- Both copies are in (recommended): you answer this once your try
+  is done and a conversation has told you that both files are in
+  the project. The test page is then Whatnot's real page from the
+  start, with real chat and an auction in it, and all that reads
+  Whatnot's page is built on that.
+- Only the copy from the private show is in, and the builders start
+  with it: the building starts sooner. Until your copy from the
+  real show comes, the test page has no auction and hardly any chat
+  in it. That copy is brought in later, and whatever it shows
+  otherwise has to be mended then.
+- Blocks the build: yes
+- Can be undone: yes
+- Decides: the owner
+
+### When you hand a new saved copy to a conversation, who brings it into the page that the builders test on? A copy in the project changes nothing by itself: one command reads it, renews the test page from it, and says what Whatnot changed.
+
+- The conversation that adds the copy, right after (recommended):
+  you hand the file over and do nothing more. The copy goes in
+  first, exactly as it is. Then the same conversation runs the
+  command, as a change of its own, and tells you in plain words
+  what Whatnot changed. Where that breaks a part of the helper, the
+  copy is in all the same, and the builders mend the part on their
+  next run. If a conversation forgets the command, nothing warns
+  anyone, and the test page stays as it was.
+- The project's checks refuse a copy that has not been brought in:
+  the copy and the renewed test page go in together, so no copy is
+  ever forgotten. But a copy that shows a break cannot go in until
+  the helper is mended to fit it, and until then the builders do
+  not see it.
+- Blocks the build: no
+- Can be undone: yes
+- Decides: the owner
 
 ### After your first two copies, when will you save a new copy of Whatnot's page? A new copy is how the builders see that Whatnot has changed its page: it is compared with the copy before, and the helper is mended where it no longer fits. A copy is one press of Capture, and the file handed to a conversation after the show.
 
@@ -302,10 +343,15 @@ differences, all in the auction and the chat; each of seven changes
 of structure gave one line. A make of a copy with 300 lines of chat
 was 25 KB. Drawn by script in Chromium at a whatnot.com address and
 copied again, its page compared with the first copy as line 2 says.
+What answered that address the trial's record does not say. So the
+drawing was tried once more as the branch took main in, behind a
+proxy that led nowhere, the address answered by Playwright's route:
+1,212 elements came back as drawn, a `div` in its `p`, and the page
+asked for nothing else.
 Vite 8.4.4 ran a module's TypeScript from a plain command in 0.1 s.
 The three draft lines are lines 1, 3 and 4; lines 2 and 5 are new.
 The done-check gained the end-to-end test, and `depends` `types`.
-Two lines left `docs/QUEUE.md`, one there was put right, and five
+Two lines left `docs/QUEUE.md`, one there was put right, and four
 went there.
 
 affects: fake-whatnot
