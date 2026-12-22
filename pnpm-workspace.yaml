@@ -8,3 +8,8 @@ onlyBuiltDependencies:
 # with it is listed here, each one by its exact version.
 trustPolicyExclude:
   - undici-types@6.21.0
+# WXT 0.21.5 brings in linkedom, which asks for an htmlparser2 whose
+# domutils has six published flaws. htmlparser2 12 takes a domutils
+# without them. Take this out once linkedom asks for 12 by itself.
+overrides:
+  linkedom>htmlparser2: 12.0.0
