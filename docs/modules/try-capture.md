@@ -213,6 +213,9 @@ Decided: Yes, and a conversation looks through each copy with you before
 
 ### How do you get the helper into your own Chrome for the try, before it is in the Chrome Web Store?
 
+Decided: A conversation hands you a zip file, by the owner, 22 December
+  2026.
+
 - A conversation hands you a zip file (recommended): you ask a
   conversation of this project for the helper to try. You unpack
   the zip into a folder that stays where it is. In Chrome you open
