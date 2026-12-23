@@ -1,6 +1,7 @@
 ---
 module: page-health
-state: designed
+state: approved
+approved: 2026-12-23
 kind: page-reader
 phase: 2
 order: 2
@@ -243,6 +244,8 @@ when, is not among them: that is the open question.
 ## 7. Open questions
 
 ### Are these the right words for when the helper cannot find something on Whatnot's page? With one part off: "Off: the chat. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it." With several off: "Off: the chat, the auction, starting an auction. The helper cannot find what it needs for them on Whatnot's page. Use Whatnot's own screen for them." The line shows once a part has been missing for five seconds, and goes when it is found again.
+
+Decided: Yes, these words, by the owner, 23 December 2026.
 
 The names of the seven parts, the two lines and when they show are
 under "Presentation", and the answer covers them all.
