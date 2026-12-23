@@ -11,7 +11,7 @@ again.
 | [`types`](modules/types.md) | library | built | 1 |  | 2 of 2 |
 | [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
-| [`store`](modules/store.md) | background | built, to be looked over | 1 | `types`, `router` | 2 of 2 |
+| [`store`](modules/store.md) | background | building | 1 | `types`, `router` | 2 of 3 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | built | 1 |  | 4 of 4 |
 | [`shell`](modules/shell.md) | extension | built, to be looked over | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 2 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 3 of 3 |
@@ -76,8 +76,8 @@ again.
 
 ## Now
 
-`store` look: the look over its design, which another slice's work
-affected (design, S).
+`store` 3: the page's script gets the asks alone, not the code that
+opens the storage (build, S).
 
 ## Next
 
