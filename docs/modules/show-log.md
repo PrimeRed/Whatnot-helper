@@ -1,6 +1,7 @@
 ---
 module: show-log
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 3
 order: 12
@@ -414,6 +415,9 @@ and a page that did not open, are under "Presentation".
 - Decides: the owner
 
 ### Is it right that your past shows open in a tab of their own, and are these the right words there? They cannot be on the helper's screen, since that lies on Whatnot's page, and Whatnot's page must never be able to read your logs. The tab is headed "Past shows", and under that "Kept in Chrome on this computer until you delete them. Removing the helper from Chrome deletes them all." Each show reads like "23 December 2026 at 19:04, Vintage Seiko night. Last line at 21:40. 4,310 lines." with the buttons "Save as a file" and "Delete". "Delete" asks once: "Delete the log of this show? It cannot be brought back." with "Delete the log" and "Keep it". With none: "No shows yet. Turn on Show log on the helper's screen, and your next show is written down." When something fails: "The helper could not read your shows. Load this page again.", "Not saved: the helper could not read this show. Try again." or "Not deleted: something went wrong. Try again."
+
+Decided: Yes, a tab of its own and these words, by the owner, 23
+  December 2026.
 
 The few words left, as "No title" and "Saving", are under "Presentation".
 
