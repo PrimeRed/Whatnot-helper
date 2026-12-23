@@ -348,6 +348,8 @@ Decided: F2, by the owner, 23 December 2026.
 
 ### When you open a show's page, which screen should you see first?
 
+Decided: The one you used last, by the owner, 23 December 2026.
+
 - The one you used last (recommended): after a reload in the middle
   of a show you are back on the helper's screen without a press.
   After a show that you ended on Whatnot's own screen, the next
