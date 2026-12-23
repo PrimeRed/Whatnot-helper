@@ -288,6 +288,8 @@ them: that is the open questions'.
 
 ### When you write in your show's chat on your computer, how do you send the line? The helper will do the same for you, and finds a button by the words on it.
 
+Decided: Only with Enter, by the owner, 23 December 2026.
+
 - With a button beside the box (recommended): answer with the word on
   it, or what the picture on it looks like and the word that shows when
   the mouse rests on it. Choose this too if both the button and Enter
