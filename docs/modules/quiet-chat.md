@@ -288,6 +288,11 @@ Decided: By itself, two minutes after I last scrolled, by the owner, 23
 
 ### How far back should the chat let you scroll? Joins do not count in this, shown or not.
 
+Decided: The last 1,000 messages, as recommended. The owner also wants
+  the whole chat of each show kept, to search and play back later: that
+  is a module of its own, in phase 3, and not this list, which holds
+  what it held, by the owner, 23 December 2026.
+
 - The last 1,000 messages (recommended): far more than you scroll
   back in mid-show, and the screen stays quick however long the
   show is. While you are scrolled back, nothing you look at is
