@@ -1,6 +1,6 @@
 ---
 module: page-capture
-state: built
+state: building
 approved: 2026-12-22
 kind: page-reader
 phase: 1
@@ -10,11 +10,12 @@ files: [src/page-capture/**, e2e/page-capture/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-capture/ && pnpm -s e2e e2e/page-capture/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of page-capture", size: S, state: landed}
   - {id: 2, kind: build, title: "the scrubber: structure kept, every text replaced", size: M, state: landed}
   - {id: 3, kind: build, title: "the capture button and the saved file", size: S, state: landed}
+  - {id: 4, kind: build, title: "its tests hold under the helper's screen", size: S, state: todo}
 ---
 
 # page-capture: a copy of Whatnot's page, structure only
@@ -142,7 +143,10 @@ the screen on the list of the page's parts hands its seat to this
 part there, in the same landing: the box is then never under the
 lifted screen, and nothing in `src/page-capture/` changes. Where
 `screen` gives no place, the box stands as before. Whichever it is,
-the button and its line leave with the life.
+the button and its line leave with the life. On the helper's screen
+the line makes the video a little smaller for as long, as any line
+of the notice does: Whatnot's page can see that of its `video`, and
+it is `screen`'s doing, not the press's.
 
 **What it leaves to others.**
 
@@ -253,8 +257,28 @@ accessibility check measures no contrast outside the page's `body`
 (tried), so for that rule alone the test moves the box there and
 back. The end-to-end tests find the button and its
 line by their words, and in lines 7 and 9 "the box" is whatever
-element of the helper's holds them: the tests hold as they are once
-the button has `screen`'s seat.
+element of the helper's holds them.
+
+Slice 4 changes two tests alone, no line and no shipped code, so
+that the lines stay proved once [screen](screen.md#4-acceptance) is
+on the list of the page's parts. It lands before `screen` 3. Tried
+with a rough `screen` that lifts, places the video and hands over
+its seat: with the two changes every test passed, with it and
+without. The rest hold as they are.
+
+- Line 9's test of a move follows the fake's link by a script's
+  press, as [shell's](shell.md#3-interface) do: `follow` in
+  `e2e/page-capture/box.spec.ts`. The helper's screen lies over the
+  link, and a mouse does not reach it.
+- Line 7's test of what Whatnot's own world sees lets one thing by:
+  each of the helper's own marks being set, once, where there was
+  none. They are those that a copy leaves out: `shell`'s, and
+  `page-video`'s with its `popover`. The helper sets them as it
+  starts, whether anyone presses or not, and a slow start falls into
+  the test: with the rough screen's held back by up to 0.3 s, 3 of 16
+  runs failed so, and none of 20 with the change. An element added, a
+  mark changed or taken away, and all else is still counted (tried
+  with a mark taken away).
 
 1. The copy holds no text that was on the page: no name, no message, no price, no title. With words on the page as text, in each label of the table and typed into a field, no word of them is in the lines. Each text and each label has a made-up text in its place, numbered from 1 in the page's order, of the kind that the table of kinds gives each of its examples. Two texts side by side in one element are two lines, and white space alone is none. Proved by a test of each, in `src/page-capture/words.test.ts`.
 2. The copy holds no script, no address, no picture and no id from the page. With each of these on the page: a `script` with code and one with an address, an `on…` attribute, a `style` element and attribute, a comment, an address in a link, a picture, a form and a `data-` attribute, a drawn `svg`, a `data:` picture, an `id`, a class name, and what looks like an email address and like a token, as words and in an attribute: no word of any is in the lines. A link has `href="https://example.invalid/"`, and nothing else holds an address. Each picture of the table is there, with nothing inside. Proved by a test of each, in `src/page-capture/taken-out.test.ts`.
@@ -286,7 +310,7 @@ the owner settled, under Open questions.
 | A page is copied whole, however long, but for its frames and shadow roots, which are counted. Taken, and kept, as the owner answered on 22 December 2026. | A reader needs the rare line too, as a sale's notice among the chat. The page stands still for 0.1 s at 15,000 elements, for a file of 0.6 MB, and for 0.4 s and 3.4 MB at 90,000 (tried). Whether Whatnot's page has a shadow root is not known: the first copy's count will say. | A long run of like lines cut short (`docs/QUEUE.md`). Reading open shadow roots now. |
 | Until `screen` is built, the button is in a box of this module's own. Taken, and kept, as the owner answered on 22 December 2026. | Phase 1 has no screen, and phase 2 is built on the copies. | No button before phase 2. |
 | Proved by unit tests and end to end, and the done-check runs both. `depends` gains `fake-whatnot`. Taken, and kept, as the owner answered on 22 December 2026. | A download, a real press and a form's stand-in fields are Chromium's alone (tried). | The unit tests alone, as the done-check stood. |
-| The button takes its seat from outside. `screen` is not in `depends`, and no slice is added for the move. Taken, for review, on 2026-12-23. | `screen` stands on this module already, by way of `page-video` and `fake-from-capture`: naming it in `depends` closes a ring, in which the kit starts nothing (tried on its planner). Higher code hands in the place, as with `store`'s `shut` in [shell](shell.md#5-decisions). The move and the screen then land together, with no order to keep. | A slice of its own between `screen`'s 2 and 3, as `screen`'s design has it: with no `depends` to hold it, the kit hands it out as phase 2 starts, before there is a place to fill (tried). `screen` drawing the button: this module's words in two places. |
+| The button takes its seat from outside. `screen` is not in `depends`, and no slice is added for the move. Taken, for review, on 2026-12-23. | `screen` stands on this module already, by way of `page-video` and `fake-from-capture`: naming it in `depends` closes a ring, in which the kit starts nothing (tried on its planner). Higher code hands in the place, as with `store`'s `shut` in [shell](shell.md#5-decisions). The move and the screen then land together, with no order to keep. | A slice of its own between `screen`'s 2 and 3, as `screen`'s design first had it: with no `depends` to hold it, the kit hands it out as phase 2 starts, before there is a place to fill (tried). `screen` drawing the button: this module's words in two places. |
 | The counts take in what lies inside a part that is left out, by name alone, and a picture counts only where the copy has its place. Taken, for review, on 2026-12-23. | The file's top says what was taken out, and a drawing's inside was. A picture's line there says that its place is kept. | Counting a left-out part as one: the top would say less than was taken. |
 | The button and its line are white on near black, 13 px, 12 px from the corner, over all of Whatnot's page, and a failure's line looks as a copy's does. Taken, for review, on 2026-12-23. | It reads on whatever lies under it, as no builder has seen the page. The words tell the two lines apart. | A red ground for a failure: it is `screen`'s notice that gives a fault its colour, and the box is there only until then. |
 
@@ -390,3 +414,8 @@ Built on 2026-12-23, in two build slices after the design of
 2026-12-22 and a look at it. What they settled is in the sections
 above.
 affects: screen, shell
+
+**The look after screen's (2026-12-23).** The design holds with the
+helper's screen on the parts' list, and the button works in its seat
+there. What does not hold is two of the tests: slice 4, and what
+Acceptance says of it. Tried on Chromium 159.
