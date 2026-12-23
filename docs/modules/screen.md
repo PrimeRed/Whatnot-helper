@@ -366,6 +366,8 @@ Decided: The one you used last, by the owner, 23 December 2026.
 
 ### When the helper cannot find something on Whatnot's page, as the video or the chat, should it stay on its own screen or switch to Whatnot's by itself? As designed it stays, and the band across the top reads, for the video: "Off: the video. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it."
 
+Decided: Stay, and say so, by the owner, 23 December 2026.
+
 - Stay, and say so (recommended): the line names what is off, and
   you press "Whatnot's screen" when it suits you. Nothing changes
   under your hand in the middle of a sale, and the parts that still
