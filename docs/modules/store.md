@@ -1,6 +1,6 @@
 ---
 module: store
-state: approved
+state: built
 approved: 2026-12-17
 kind: background
 phase: 1
@@ -13,7 +13,7 @@ done_check: "pnpm -s unit src/store/"
 review: false
 slices:
   - {id: 1, kind: design, title: "the design of store", size: S, state: landed}
-  - {id: 2, kind: build, title: "saving and reading, closed to the page's script", size: M, state: todo}
+  - {id: 2, kind: build, title: "saving and reading, closed to the page's script", size: M, state: landed}
 ---
 
 # store: settings and state, behind the background part
@@ -27,8 +27,11 @@ Keeps what must outlive a reload, such as settings and the last-used auction set
 A service of the background part. It shows a person nothing: a
 failure is a reason, and the module that shows one chooses its
 words. Every read goes to the browser's storage, and one thing
-alone is held in memory: Chrome's answer to the closing, for as
-long as a waking lasts (L2).
+alone is held in memory: that Chrome agreed to the closing, for as
+long as a waking lasts (L2). "Tried" in this doc means on Chromium
+158, before the module was written; that the page's script is
+refused once `shut` was called, and what a save over the limit does,
+were tried again on 159 with the built module.
 
 **The list.** What is kept is a closed list of items, which is this
 module's face as the list of messages is that of `types`. An item is
@@ -40,8 +43,8 @@ on the list says:
 | Its value | Plain data, as `types` has it, and never nothing. It is one whole: a save replaces it all, and the later of two stands. |
 | `start` | What a read gives before anything was saved. |
 | `version` | A whole number from 1, raised in the slice that changes the value's shape. |
-| `renew` | From version 2: makes today's value of one that an older version kept, or gives nothing. |
-| Who reaches it | It is inside, the background part's alone, or open. An open item is read by the page's script and by the helper's own pages alike, and saved by those its line names: `page`, `own`, both or neither, with no default. |
+| `renew` | From version 2: is handed what an older version kept, and that version, and makes today's value of it or gives nothing. |
+| Who reaches it | It is inside, the background part's alone (`open: false`), or open. An open item is read by the page's script and by the helper's own pages alike, and saved by those its line names in `savedBy`: `page`, `own`, both or neither. Neither word has a default. |
 | `check` | Of an item that someone outside may save: the door's check of its value, made of `router`'s forms. |
 
 The list starts with one item, this module's own and inside:
@@ -62,18 +65,19 @@ type check refuses it.
 **Closed to the page's script.** `shut` asks Chrome to let only the
 extension's trusted parts, the background part and its own pages,
 reach the local area, where everything is kept. It is open to the
-page's script until that is asked, which was tried (Built,
-entry 1): once closed, every call of the page's script was refused,
-it could not open the area again, and it heard nothing of a change.
-The closing held when the background part was stopped, when the
-browser restarted and when a newer version started. `shell` calls
-`shut` in the background part's first turn, each time it starts.
-`read` and `save` do not lean on that: each first sees that the
-closing was asked in this waking, asks it where it was not, and
-goes on once Chrome agreed. Where Chrome does not agree, they give
-`failed`, and the area is neither read nor written. The synced area
-is never named, and so stays as Chrome has it: open to the page's
-script, and empty (`docs/QUEUE.md`).
+page's script until that is asked, which was tried: once closed,
+every call of the page's script was refused, it could not open the
+area again, and it heard nothing of a change. The closing held when
+the background part was stopped, when the browser restarted and when
+a newer version started. `shell` calls `shut` in the background
+part's first turn, each time it starts. `read` and `save` do not
+lean on that: each first sees that the closing was asked in this
+waking, asks it where it was not, and goes on once Chrome agreed.
+Where Chrome does not agree, they give `failed`, and the area is
+neither read nor written. A refusal is not held: the next call asks
+for the closing again. The synced area is never named, and so stays
+as Chrome has it: open to the page's script, and empty
+(`docs/QUEUE.md`).
 
 **A read** never writes. What it gives goes by what the area holds
 for the item:
@@ -82,13 +86,15 @@ for the item:
 |---|---|
 | nothing | `start` |
 | a value of today's version | that value |
-| a value of an older version | what `renew` makes of it. With no `renew`, or where it gives nothing: `start` |
+| a value of an older version | what `renew` makes of it. With no `renew`, or where it gives nothing or throws: `start` |
 | a value of a newer version, or what is no version and value | `start` |
 
 No shape is checked on the way back: the version says what a value
-is, and only this module writes its keys. An older value stays as
-it lies until the next save, so a `renew` takes every older version
-its module still honours.
+is, and only this module writes its keys. A `renew` that throws has
+a fault of its own, and the error is handed to the browser, as an
+uncaught one of the background part. A `start` is given as a copy.
+An older value stays as it lies until the next save, so a `renew`
+takes every older version its module still honours.
 
 **Tidying.** `shut` reads `store.tidied`. Where it is not the
 version of the helper that runs, older or newer, it removes each
@@ -100,7 +106,7 @@ is tried again at the next start.
 
 **From outside the background part.** The page's script and the
 helper's own pages reach an open item by two asks, which this
-module answers and puts on the list in `types` in its next slice:
+module answers and which are on the list in `types`:
 
 | Kind | From | Asks | Answers | Reasons |
 |---|---|---|---|---|
@@ -116,7 +122,9 @@ should the door and the list ever be out of step. `askRead` and
 `askSave` send those asks through `router`'s `ask`, one item to a
 call, and pass its answer on with the door's own reasons among
 them. Until an item is open there is nothing to ask for: the door
-refuses every `store.read` with `shape`.
+refuses every `store.read` with `shape`, and `store.save` asks
+nothing and keeps nothing. A save that names no item is answered
+without a call of the area.
 
 **What Chrome does with a value** was tried. Plain data came back
 as it went in. A date came back as an empty record, and a number
@@ -148,8 +156,8 @@ other refusal, and no text of Chrome's crosses.
 
 ## 3. Interface
 
-Its face is `src/store/index.ts`, which the next slice writes, and
-the build links each name here to its source.
+Its face is [src/store/index.ts](../../src/store/index.ts). It
+exports every name below, and no other; `Item` to `Denied` are types.
 
 ```ts
 type Item                         // the names on the list
@@ -172,9 +180,17 @@ function askSave<I extends SavedOutside>(item: I, value: Kept<I>): Promise<Resul
 
 - `Result` is `types`'; `Entry`, `Refusal` and the forms are
   `router`'s.
+- The list is [src/store/items.ts](../../src/store/items.ts): what
+  each item holds in `Values`, and its line in `ITEMS`. A line is
+  `{ version, start, renew?, open, savedBy, check }`: an inside item
+  has no `savedBy`, and one that nobody outside saves has
+  `savedBy: []` and no `check`.
 - An open item's shape is written twice, on its line here and in
-  the two kinds in `types`, by the slice that adds it. The type
-  check holds the two together (line 7).
+  the two kinds in `types`, by the slice that adds it: its name in
+  what `store.read` asks and its value in what that answers, and in
+  what `store.save` asks a field with its value or `null`, where
+  someone outside may save it. The type check holds the two together
+  at `entries` (line 7).
 - The module is made for any list of items, and what it exports is
   that for the project's list. Its tests use lists of their own, so
   an item that another module's slice adds changes no test here.
@@ -200,31 +216,31 @@ removed by Chrome with the helper.
 
 Nothing is kept in the synced area, in the area Chrome holds in
 memory, or in the page's own storage, which lint refuses
-everywhere. In a variable it holds Chrome's answer to the closing
-alone, which is asked anew in each waking.
+everywhere. In a variable it holds alone that Chrome agreed to the
+closing, which is asked anew in each waking.
 
 ## 4. Acceptance
 
 Each line is proved by unit tests in `src/store/`, on lists of
-their own; the build names each test's file. A test runs on WXT's
-in-memory stand-in for the local area, with stand-ins of its own
-for what that lacks, the closing and the list of keys, which record
-each call. What only Chrome can show was tried by hand before the
-design was written (Built, entry 1). It is proved end to end where
-the extension is first loaded in a test, which `docs/QUEUE.md` asks
-of `shell`'s design.
+their own, under a heading with the line's number. A test runs on
+WXT's in-memory stand-in for the local area, with stand-ins of its
+own for what that lacks, the closing and the list of keys, and each
+call is recorded. What only Chrome can show was tried by hand. It is
+proved end to end where the extension is first loaded in a test:
+[shell.md](shell.md), acceptance line 7.
 
-1. What is saved is there after the browser restarts. After a `save`, a `read` from a copy of the module loaded afresh, with nothing carried over but the area, gives the value: a restart and the background part's sleep (L2) both leave the module nothing but the area. An item never saved reads as its `start`, and one saved twice as the later value. Where the area's call fails, `read` and `save` each give `failed` with none of Chrome's text, nothing is thrown, and a save that failed leaves what was there. Proved by a test of each.
-2. The script in Whatnot's page cannot read the browser's storage itself (D13). `shut` asks Chrome to close the local area to all but trusted parts. A `read` or `save` with no `shut` before it asks the same first, and touches the area only once Chrome agreed; after a `shut` that Chrome agreed to, it does not ask again. Where Chrome refuses, `shut`, `read` and `save` each give `failed`, and the area is neither read nor written. `askRead` and `askSave` call nothing of the browser's storage: each sends one ask. Proved by a test of each; that Chrome then refuses the page's script was tried by hand.
-3. Nothing is synced to a Google account (D17). Through every operation of this module, the closing, a read, a save, a tidying and both answerers, the synced area and the area in memory get no call at all, and all that was saved is found in the local area. Proved by a test on stand-ins that record each call.
-4. A value saved by an older version is still read, or is put right, after an update. For an item at version 2: a value kept at version 1 reads as what `renew` makes of it, and the read writes nothing. It reads as `start` where `renew` gives nothing, where the item has no `renew`, where the version kept is newer than the list's, and where what is kept is no version and value. A save after any of these stands, at today's version. Proved by a test of each.
-5. What is no longer on the list is removed after an update, and nothing else. With `store.tidied` at another version than the helper's, or never saved, `shut` removes each `item:` key that names no item on the list, leaves the listed items and every key of another's as they were, and then holds the helper's version. With `store.tidied` at the helper's version it asks for no list of keys and removes nothing. Where the removing fails it gives `failed`, and `store.tidied` stays as it was. Proved by a test of each.
-6. From outside, an item is saved only by whom its line names, and all or nothing. `entries` names `page` and `own`, and no other, for each of the two kinds. The answerer of `store.save` keeps each value that came, and leaves an item whose field holds nothing as it was. For a save from `page` that names an item only `own` may save, it answers `denied` and keeps none of it, another item of the same save among it; the same save from `own` is kept. The answerer of `store.read` gives an open item's value as `read` does, and `denied` for an item that is inside. `askRead` and `askSave` give the answer as it came, the door's `refused` and `unanswered` among it, and never throw. Proved by a test of each.
-7. The type check holds the list. A list passes with an inside item and open ones, each fitting. It does not pass with a value that is no plain data, a function or a sealed secret among them, or that may be nothing; with a `start` or a `renew` of another shape than the value; with an item that someone outside may save and no `check`, or a `check` wider than its value; or with open items other than those the two kinds name. A `save` or `askSave` with a value of another item's shape does not pass, and nor does a `read` of a name that is not on the list, an `askRead` of an inside item, or an `askSave` of an item that nobody outside may save. Proved by a test of each that runs the type check on a small piece of code, as the tests of `types` do.
+1. What is saved is there after the browser restarts. After a `save`, a `read` from a copy of the module loaded afresh, with nothing carried over but the area, gives the value: a restart and the background part's sleep (L2) both leave the module nothing but the area. An item never saved reads as its `start`, and one saved twice as the later value. Where the area's call fails, `read` and `save` each give `failed` with none of Chrome's text, nothing is thrown, and a save that failed leaves what was there. Proved by a test of each, in `src/store/restart.test.ts`.
+2. The script in Whatnot's page cannot read the browser's storage itself (D13). `shut` asks Chrome to close the local area to all but trusted parts. A `read` or `save` with no `shut` before it asks the same first, and touches the area only once Chrome agreed; after a `shut` that Chrome agreed to, it does not ask again. Where Chrome refuses, `shut`, `read` and `save` each give `failed`, and the area is neither read nor written; the next call asks again. `askRead` and `askSave` call nothing of the browser's storage: each sends one ask. Proved by a test of each, in `src/store/closed.test.ts`; that Chrome then refuses the page's script was tried by hand.
+3. Nothing is synced to a Google account (D17). Through every operation of this module, the closing, a read, a save, a tidying and both answerers, the synced area and the area in memory get no call at all, and all that was saved is found in the local area. Proved by a test, in `src/store/closed.test.ts`, on stand-ins that record each call, and held after every test of lines 1 to 6.
+4. A value saved by an older version is still read, or is put right, after an update. For an item at version 2: a value kept at version 1 reads as what `renew` makes of it, and the read writes nothing. It reads as `start` where `renew` gives nothing or throws, the error then reaching the `error` event of the background part's own world, where the item has no `renew`, where the version kept is newer than the list's, and where what is kept is no version and value. A save after any of these stands, at today's version. Proved by a test of each, in `src/store/renew.test.ts`.
+5. What is no longer on the list is removed after an update, and nothing else. With `store.tidied` at another version than the helper's, or never saved, `shut` removes each `item:` key that names no item on the list, leaves the listed items and every key of another's as they were, and then holds the helper's version. With `store.tidied` at the helper's version it asks for no list of keys and removes nothing. Where the removing fails it gives `failed`, and `store.tidied` stays as it was. Proved by a test of each, in `src/store/tidy.test.ts`.
+6. From outside, an item is saved only by whom its line names, and all or nothing. `entries` names `page` and `own`, and no other, for each of the two kinds. The answerer of `store.save` keeps each value that came, and leaves an item whose field holds nothing as it was. For a save from `page` that names an item only `own` may save, it answers `denied` and keeps none of it, another item of the same save among it; the same save from `own` is kept. The answerer of `store.read` gives an open item's value as `read` does, and `denied` for an item that is inside. `askRead` and `askSave` give the answer as it came, the door's `refused` and `unanswered` among it, and never throw. Through the door that `router` opens, a value goes there and back, and one that its item's `check` does not let through is refused with `shape`. Proved by a test of each, in `src/store/outside.test.ts`.
+7. The type check holds the list. A list passes with an inside item and open ones, each fitting. It does not pass with a value that is no plain data, a function or a sealed secret among them, or that may be nothing; with a `start` or a `renew` of another shape than the value; with an item that someone outside may save and no `check`, or a `check` wider than its value; or with open items other than those the two kinds name. A `save` or `askSave` with a value of another item's shape does not pass, and nor does a `read` of a name that is not on the list, an `askRead` of an inside item, or an `askSave` of an item that nobody outside may save. Proved by a test of each, in `src/store/list.test.ts`, that runs the type check on the module's own face with a list and two kinds of the test's.
 
 ## 5. Decisions
 
-Each was taken by the helper that designed the module, on
+Each was taken by a helper: the last two by the one that built the
+module, on 2026-12-23, the others by the one that designed it, on
 2026-12-17. The module shows a person nothing, and each can be
 undone later.
 
@@ -240,14 +256,16 @@ undone later.
 | A save replaces the whole item, and the later of two stands. Taken, and kept, as the owner answered on 22 December 2026. | The items are small wholes, and no lock outlives the background part's sleep. | A change in place, read and written as one step: nothing needs it yet. |
 | One reason, `failed`, for all that Chrome refuses, a full area among it. Taken, and kept, as the owner answered on 22 December 2026. | No module would do anything else for one than for the other, and no text of Chrome's crosses (D13). Settings and small state stay far under 10 MB. | A reason of its own for a full area. |
 | Everything is kept for good, and nothing in memory alone. No word of a change is sent. Taken, and kept, as the owner answered on 22 December 2026. | Nothing asks for either yet. An item's line can later say where it lies, and a tell waits for `router`'s door for tells. | The area Chrome holds in memory, now, for what must not reach the disk (D17). A tell, now. |
+| Where Chrome refused the closing, the next call asks again. Taken, for review, on 2026-12-23. | Nothing is touched until Chrome agrees, so asking again risks nothing, and one refusal does not cost the seller every setting until the next waking. | Holding the refusal for as long as the waking lasts: one failed call, and nothing is read or kept for that long. |
+| A `renew` that throws counts as one that gives nothing, and its error goes to the browser. Taken, for review, on 2026-12-23. | A read never throws, and the item is usable at once. An error is never swallowed (ARCHITECTURE.md). | `failed`: it says that Chrome refused, and the item could not be read until something saved it anew. |
 
 ## 6. Map
 
 - [ARCHITECTURE.md, "The contract every module meets"](../ARCHITECTURE.md#the-contract-every-module-meets):
   how a failure is reported, and who may use the browser's storage.
 - [types.md](types.md): the result, plain data, the sealed secret
-  and the list of messages, which the next slice adds two kinds to;
-  also the pattern for a test that runs the type check.
+  and the list of messages, with this module's two kinds; also the
+  pattern for a test that runs the type check.
 - [router.md](router.md): the forms, `Entry`, `ask` and the door's
   own reasons; "What it leaves to others" on addresses and tells.
 - [PLAN.md, Decisions](../PLAN.md#decisions): D3, D13 and D17 for
@@ -262,12 +280,25 @@ undone later.
 - [secrets.md](secrets.md): keeps its own in the same area.
 - [shell.md](shell.md): calls `shut`, fills the door's table, owns
   the manifest, and is where this is proved on Chromium.
-- `wxt/testing`, in the installed WXT: its in-memory stand-in for
-  Chrome. Of the local area `get`, `set`, `remove` and `clear` work;
-  `setAccessLevel`, `getKeys` and `getBytesInUse` throw until a test
-  gives its own.
-- `src/store/index.ts`: the face and the list, once the next slice
-  has written them.
+- `wxt/testing/fake-browser`, in the installed WXT: its in-memory
+  stand-in for Chrome. Of the local area `get`, `set`, `remove` and
+  `clear` work, on the very value they were given, where Chrome
+  copies it; `setAccessLevel`, `getKeys` and `getBytesInUse` throw
+  until a test gives its own, and so does `runtime.getManifest`,
+  which `shut` calls.
+- [src/store/index.ts](../../src/store/index.ts): the face, which
+  ties the rest to the project's list.
+  [items.ts](../../src/store/items.ts): the list.
+  [list.ts](../../src/store/list.ts): what a line has to be.
+  [area.ts](../../src/store/area.ts): the closing, and the one place
+  that names the browser's storage.
+  [keep.ts](../../src/store/keep.ts): reading, saving and tidying.
+  [answers.ts](../../src/store/answers.ts): the two entries.
+  [asking.ts](../../src/store/asking.ts): the asker's side.
+- [src/store/stand-ins.testing.ts](../../src/store/stand-ins.testing.ts)
+  and [type-check.testing.ts](../../src/store/type-check.testing.ts):
+  the tests' stand-in for Chrome, their own list, and the type check.
+  They are this module's own: no other may import them.
 - The shelf holds nothing for this module.
 
 ## 7. Open questions
@@ -276,22 +307,6 @@ None.
 
 ## 8. Built
 
-**1, the design of store (2026-12-17).** Every section written, from
-ARCHITECTURE.md, the rules, lint's own list, the designs of `types`
-and `router` and lesson L19; the shelf holds nothing for this
-module. No code landed. What Behaviour calls tried was tried outside
-the repository, on Chromium 158, with a throwaway extension on a
-made-up page at a whatnot.com address, in a browser that could reach
-no network. Beyond what Behaviour says: Whatnot's own script had no
-storage of the extension's to call; an own page read and saved in
-the closed area; the area Chrome holds in memory was closed to the
-page's script from the start; the synced area was open to it
-whatever was done to the local one, until it was closed the same
-way. An update as the Chrome Web Store sends one could not be
-staged: a newer version found at the browser's next start kept every
-value and stayed closed. Lint let `chrome.storage.sync` through in
-this module's folder: the design does not lean on it
-(`docs/QUEUE.md`). Acceptance went from four draft lines to seven:
-the four were made observable, and lines 5 to 7 hold what the design
-added. The done-check stays as it was. Nine lines went to
-`docs/QUEUE.md`.
+Built on 2026-12-23, in one build slice after the design of
+2026-12-17. What both settled is in the sections above.
+affects: types

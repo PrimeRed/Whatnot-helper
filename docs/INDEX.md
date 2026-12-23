@@ -8,10 +8,10 @@ again.
 
 | Module | Kind | State | Phase | Depends on | Slices landed |
 |---|---|---|---|---|---|
-| [`types`](modules/types.md) | library | built | 1 |  | 2 of 2 |
+| [`types`](modules/types.md) | library | built, to be looked over | 1 |  | 2 of 2 |
 | [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
-| [`store`](modules/store.md) | background | approved | 1 | `types`, `router` | 1 of 2 |
+| [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 2 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | approved | 1 |  | 1 of 4 |
 | [`shell`](modules/shell.md) | extension | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | approved, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
@@ -76,12 +76,13 @@ again.
 
 ## Now
 
-`store` 2: saving and reading, closed to the page's script (build, M).
+`fake-whatnot` 2: a hand-made seller page and its server for tests
+(build, M).
 
 ## Next
 
-`fake-whatnot` 2: a hand-made seller page and its server for tests
-(build, M), once that has landed.
+`fake-whatnot` 3: the show's script: chat, joins and an auction on a
+clock (build, M), once that has landed.
 
 ## Parked
 

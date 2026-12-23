@@ -42,6 +42,12 @@ type TellList<List extends { [K in keyof List]: K extends Kind ? Fields | null :
 // adds its line.
 type Asks = AskList<{
   'shell.hello': { asks: null; answers: null; reasons: never };
+  // `item` is the name of an open item of `store`'s, and the answer is
+  // what one holds. A save has a field for each item that someone
+  // outside may save: its value, or `null` to leave it as it is. No
+  // item is open yet.
+  'store.read': { asks: { item: never }; answers: never; reasons: { kind: 'denied' } | { kind: 'failed' } };
+  'store.save': { asks: null; answers: null; reasons: { kind: 'denied' } | { kind: 'failed' } };
 }>;
 
 // The list of tells: from the background part to the page's script.
