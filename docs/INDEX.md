@@ -20,7 +20,7 @@ again.
 | [`page-health`](modules/page-health.md) | page-reader | designed | 2 | `types`, `lifecycle` | 1 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | designed | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`screen`](modules/screen.md) | screen | designed | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 3 |
-| [`page-chat`](modules/page-chat.md) | page-reader | stub | 2 | `types`, `lifecycle`, `page-health` | 0 of 2 |
+| [`page-chat`](modules/page-chat.md) | page-reader | designed | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | stub | 2 | `page-chat`, `screen` | 0 of 2 |
 | [`questions`](modules/questions.md) | feature | stub | 2 | `page-chat`, `screen`, `store` | 0 of 2 |
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | stub | 2 | `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 0 of 2 |
@@ -89,6 +89,6 @@ again.
 |---|---|
 | [`sources/ai-note.md`](sources/ai-note.md) | `ai-vision` |
 | [`sources/architecture-note.md`](sources/architecture-note.md) | nothing points to it |
-| [`sources/idea.md`](sources/idea.md) | `screen`, `quiet-chat`, `page-run`, `run-sheet`, `weight`, `givvy-loop`, `polls`, `quiz`, `spot-watch` |
+| [`sources/idea.md`](sources/idea.md) | `screen`, `page-chat`, `quiet-chat`, `page-run`, `run-sheet`, `weight`, `givvy-loop`, `polls`, `quiz`, `spot-watch` |
 | [`sources/obs-panel-note.md`](sources/obs-panel-note.md) | `obs-panel` |
 | [`sources/sketch-note.md`](sources/sketch-note.md) | `page-video`, `screen` |
