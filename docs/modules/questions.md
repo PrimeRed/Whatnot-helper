@@ -1,6 +1,7 @@
 ---
 module: questions
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 2
 order: 7
@@ -276,6 +277,9 @@ Decided: Yes, this look and these words, by the owner, 23 December 2026.
 - Decides: the owner
 
 ### What should count as a question? The helper tells one by fixed rules, with no AI. A question mark is the sure sign, and in a fast chat many questions are typed without one.
+
+Decided: A question mark, or a beginning as a question has it, by the
+  owner, 23 December 2026.
 
 - A question mark, or a beginning as a question has it
   (recommended): this also lists "how much is shipping", "what size
