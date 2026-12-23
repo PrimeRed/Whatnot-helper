@@ -261,6 +261,8 @@ questions'.
 
 ### On Whatnot's own screen, is the place where the item on sale stands there all the time, also when nothing is on sale and before you go live? The helper can read it only while it is there. When it is not, the helper's notice reads after five seconds: "Off: the auction. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it."
 
+Decided: All the time, by the owner, 23 December 2026.
+
 - All the time (recommended): between two auctions, and before the
   show, the place is there and shows that nothing is on sale, or how
   the last one ended. The line then shows only when something is
