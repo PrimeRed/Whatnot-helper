@@ -9,7 +9,7 @@ files: [src/log-store/**, e2e/log-store/**]
 sources: [docs/sources/show-log-note.md]
 connectors: []
 done_check: "pnpm -s unit src/log-store/ && pnpm -s e2e e2e/log-store/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of log-store", size: S, state: landed}
   - {id: 2, kind: build, title: "keeping a show, line by line, and giving it back", size: M, state: todo}
@@ -121,8 +121,6 @@ The next call opens the database anew.
   which has no `id` to know a line again by.
 - `buyers`, `live-labels` and `show-search`: what they need to ask is
   theirs to design (Interface, "Where it grows").
-- `shell`: asking Chrome for room without limit, by the first open
-  question.
 
 ## 3. Interface
 
@@ -163,6 +161,18 @@ const entries: { [K in LogKind]: Entry<K> }   // one for each kind above
   puts its three kinds on the list in `types` and its entries into
   `src/entrypoints/background.ts`; slice 3 does so with
   `log-store.remove`.
+- **Room without limit**, only after a yes to the open question: slice
+  2 asks for it, as
+  [shell.md](shell.md#3-interface) has every module do. That is
+  `unlimitedStorage` among the permissions in `wxt.config.ts`, the same
+  in what `pnpm -s manifest` lets through, with a test, and a line of
+  this module's on `added`. `shell`'s own test of the manifest then
+  holds with no edit, but would hold too if all of it were forgotten: a
+  test in `e2e/log-store/` sees that the built manifest has the
+  permission. D14 has to name it first, which is the owner's to write:
+  after a yes that D14 does not have yet, slice 2 stops as blocked and
+  does not land without the permission. After a no it leaves the
+  manifest as it is.
 - There is one face, as `store` has it: `entries` is marked for the
   build as a call that may be left out, and with it goes all that opens
   the database.
@@ -241,7 +251,7 @@ without limit is not among them: that is the open question.
 | A text over its cap is cut by `askAdd`. Taken, for review. | The door refuses a call whole, and one line would take the others with it. The caps are far over what a chat line or an item's name holds. | The call refused: a stranger's long line makes a gap. No cap: `router` has no such form. |
 | Nothing for `buyers`, `live-labels` or `show-search` is built yet. The tables can be added to. Taken, for review. | They are designed in phases 4 and 9, and what became of a label has no words before `print-link` has. Tables added later touch nothing kept. | Guessing their tables now: code that nobody uses, to be changed at the first design. |
 | Proved in a real browser beside the unit tests, and the done-check runs both. Taken, for review. | The promises are the database's own: a restart, two tabs, no more room. Tried: Chromium can be told to give little room. | A stand-in for the database: a dependency more (D19), and its idea of a full disk is not Chrome's. |
-| `depends` gains `shell`. Taken, for review. | Two of its tests hold the helper to what it is today, one permission and `store`'s entries alone: they stop this module's first kind. It also has `loaded`. | Changing `shell`'s tests from here: they are another module's. |
+| `depends` gains `shell`. Taken, for review. | It has `loaded`, by which the lines on the helper are proved, the door's table for `entries`, and `added` for a permission. | Loading the helper in tests of this module's own: a second way past `nowhere` to keep right (L5). |
 
 ## 6. Map
 
@@ -259,7 +269,12 @@ without limit is not among them: that is the open question.
 - [router.md](router.md): the forms, `Entry`, `ask`, who is `page` and
   who is `own`. [types.md](types.md): the list a kind goes on.
 - [shell.md](shell.md): the show's code in the address, `loaded` with
-  `sleep` and `again`, the door's table, the manifest.
+  `sleep` and `again`, the door's table, the manifest and `added`.
+- For a yes to the open question: [wxt.config.ts](../../wxt.config.ts),
+  [manifest.mjs](../../tools/checks/manifest.mjs) with its test in
+  `rules.test.mjs` beside it, and
+  [added.ts](../../e2e/shell/added.ts). The first two are sensitive
+  paths.
 - [page-chat.md](page-chat.md): `stood` and `came`, and the kinds of a
   line. [page-sales.md](page-sales.md): a sale and its `id`.
 - [show-log.md](show-log.md), [playback.md](playback.md),
@@ -309,14 +324,13 @@ nothing. That it keeps Chrome from clearing the logs is from search
 excerpts of Chrome's pages and its developers' forum, not tried. Not
 tried: the matching of what stood, and a disk that is really full.
 
-For `shell`: two of its tests hold for today's helper alone, and stop
-the first kind that this module puts on the list. The unit tests of line
-10 hand `startBackground` the entries of `store` and no other, which the
-type check then refuses. The test of line 2 has the manifest with
-`storage` as its one permission. It takes a slice there, before this
-module's slice 2, that lets the first stand whatever kinds are on the
-list, and that asks for `unlimitedStorage` if the owner says yes: in
-`wxt.config.ts`, in `PERMISSIONS` of `tools/checks/manifest.mjs`, in its
-own test and table.
+For `shell`: two of its tests held for the helper of that day alone, and
+would have stopped the first kind that this module puts on the list.
 
 affects: shell
+
+**The look after `shell`'s own (2026-12-23).** The design stands.
+`shell` 4 has landed: its tests now hold with any kind on the door's
+list, so nothing there stops slice 2. After a yes to the open question
+slice 2 itself asks for `unlimitedStorage`, and no slice of `shell`'s
+does (Interface).
