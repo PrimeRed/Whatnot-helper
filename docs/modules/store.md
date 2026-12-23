@@ -10,7 +10,7 @@ files: [src/store/**, e2e/store/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/store/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of store", size: S, state: landed}
   - {id: 2, kind: build, title: "saving and reading, closed to the page's script", size: M, state: landed}
