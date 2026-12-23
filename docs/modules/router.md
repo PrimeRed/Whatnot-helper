@@ -1,6 +1,6 @@
 ---
 module: router
-state: approved
+state: built
 approved: 2026-12-17
 kind: background
 phase: 1
@@ -13,7 +13,7 @@ done_check: "pnpm -s unit src/router/"
 review: false
 slices:
   - {id: 1, kind: design, title: "the design of router", size: S, state: landed}
-  - {id: 2, kind: build, title: "checking the sender and the shape, and handing on", size: S, state: todo}
+  - {id: 2, kind: build, title: "checking the sender and the shape, and handing on", size: S, state: landed}
 ---
 
 # router: the door of the background part
@@ -49,12 +49,12 @@ why } }`, and no answerer is called. With the sender judged first,
 a stranger learns nothing of the list.
 
 **Who may ask.** What counts is what Chrome says of a sender, as it
-was tried on Chromium (Built, entry 1).
+was tried on Chromium 158. "Tried" means that throughout this doc.
 
 | Sender | Chrome says |
 |---|---|
-| `page`: the page's script | The extension's own id. The top frame of a tab. The tab's address now is a seller page, by the function `open` was given, and the frame's origin is that address's. |
-| `own`: one of the helper's own pages | The extension's own id and its own origin. Where Chrome names a tab, the top frame of it. |
+| `page`: the page's script | The extension's own id. The top frame of a tab, whose frame id is 0. The tab's address now is a seller page, by the function `open` was given, and the frame's origin is that address's. |
+| `own`: one of the helper's own pages | The extension's own id and its own origin. Where Chrome names a tab, the top frame of it. In no tab, it comes with neither tab nor frame id. |
 
 Everyone else is refused: the helper's script on another of
 Whatnot's pages or in an inner frame, and an own page set inside
@@ -79,7 +79,7 @@ nothing else:
 | `whole(least, most)` | a whole number from `least` to `most` |
 | `amount(least, most)` | a number from `least` to `most` |
 | `oneOf(...names)` | one of those names |
-| `name(most)` | a text of 1 to `most` letters, digits, `-` and `_`: what code goes by, such as an id |
+| `name(most)` | a text of 1 to `most` of the letters a to z, large or small, digits, `-` and `_`: what code goes by, such as an id |
 | `words(most)` | any text of up to `most` characters: what a person wrote or will read |
 | `orNothing(check)` | what `check` lets through, or nothing |
 | `list(each, most)` | a list of up to `most`, each let through by `each` |
@@ -88,8 +88,10 @@ nothing else:
 Every text and list has its cap, and every number its range. No
 field may be left out: one that may hold nothing holds `null`. What
 arrives is what Chrome carried, which was tried: text, numbers, yes
-or no, nothing, lists and records. A date arrives as text, and a
-number that is not one as nothing.
+or no, nothing, lists and records. A date arrives as text, a number
+that is not one as nothing, and `__proto__` as a field of its own. A
+cap counts as JavaScript does: most signs are one, an emoji is two
+or more.
 
 **An address.** The door calls nothing on the network, and a field
 more than a kind asks is a refusal, so nothing rides in beside. A
@@ -101,7 +103,11 @@ address, as the text it is, and the door cannot follow it further.
 fails, the door answers `{ kind: 'unanswered' }` itself and hands
 the error to the browser, as an uncaught one of the background part.
 Left to Chrome, the error's text goes to the sender, which was
-tried: text of the background part in the page's script (D13).
+tried: text of the background part in the page's script (D13). The
+door does the same where the function that knows a seller page
+throws. An answer that is no plain data, which the type check
+refuses, is one Chrome cannot carry: it fails the asker's promise in
+words of its own, which was tried, and `ask` gives `unanswered`.
 
 **The way to the door.** `ask` sends one ask, from the page's script
 or an own page, and gives a promise of its answer: the answering
@@ -145,8 +151,9 @@ own script has no way to send.
 
 ## 3. Interface
 
-Its face is `src/router/index.ts`, which the next slice writes, and
-the build links each name here to its source.
+Its face is [src/router/index.ts](../../src/router/index.ts). It
+exports `open`, `ask` and the nine forms and, as types, `Table`,
+`Entry`, `Asker`, `Close`, `Asked`, `Refusal` and `Check`.
 
 ```ts
 // In the background part.
@@ -157,7 +164,7 @@ type Table = { [K in AskKind]: Entry<K> }
 type Entry<K extends AskKind> = {
   from: readonly Asker[]
   asks: Check<Omit<Ask<K>, 'kind'>>
-  answer(ask: Ask<K>, from: Asker): Promise<Answer<K>>
+  answer: (ask: Ask<K>, from: Asker) => Promise<Answer<K>>
 }
 type Asker = 'page' | 'own'
 
@@ -184,7 +191,8 @@ function record<F>(fields: { [K in keyof F]: Check<F[K]> }): Check<F>
 
 - The type check holds a table to the list (line 8). A check that
   asks for more than its kind passes it, and then refuses every
-  honest ask, which that kind's first test shows.
+  honest ask, which that kind's first test shows. A kind that asks
+  nothing has the check `record({})`.
 - The door is made for any list of kinds, and `open` and `ask` are
   that door for the list in `types`. The module's tests use lists
   of their own, so a kind that another module's slice adds changes
@@ -204,10 +212,11 @@ function record<F>(fields: { [K in keyof F]: Check<F[K]> }): Check<F>
 ## 4. Acceptance
 
 Each line is proved by unit tests in `src/router/`, on lists of
-their own; the build names each test's file. A test gives a stand-in
+their own, under a heading with the line's number.
+A test gives a stand-in
 for Chrome's `runtime`, which records each listener set and hands
 the door a message with the sender the test names, as Chrome gave
-them in the trial (Built, entry 1). It carries an answer as Chrome
+them in the trial. It carries an answer as Chrome
 did there: one given after the listener returned is dropped, unless
 the listener said that one would come. What only Chrome can show was
 tried by hand before the design was written: the sender it names,
@@ -216,18 +225,19 @@ message wakes the background part. It is proved end to end where the
 extension is first loaded in a test: `shell`'s draft line 3 holds
 the waking, and `docs/QUEUE.md` asks `shell`'s design for the rest.
 
-1. A message from anywhere but the extension's own script on Whatnot's seller page, or its own pages, is refused. The door answers `refused` with `sender`, and calls no answerer, for a sender with another id or none; in a tab whose address now is no seller page, though the page was loaded at one; in an inner frame; whose origin is not that of its tab's address; with no tab's address to go by; of the helper's own origin but set inside another page; and for a kind whose entry does not name it, the page's script and an own page each on a kind that is the other's alone. The sender is judged first: a stranger's message of a kind that is not listed, and a listed kind with a wrong field from a sender its entry does not name, are each refused with `sender`. It hands on a message from the top frame of a tab that shows a seller page, though the page was loaded elsewhere, and one from an own page, in a tab of its own or in none. Proved by a test of each.
-2. A message that is not one of the closed list in `types` is refused, with a reason. From a sender that may ask, the door answers `refused` with `kind` for a message that is no record, has no `kind`, or has one that is no text or not on the list: a word every record knows, such as `constructor` or `__proto__`, among them. It answers `refused` with `shape` for a listed kind with a field missing, a field more, one named `__proto__` among them, or a field its check does not let through. No answerer is called. Each form lets through what Behaviour says and refuses the rest: a number out of its range, or not whole where it must be; a text or a list over its cap; a `name` that is empty or has another character; a name not among `oneOf`'s; nothing where something is asked. A message that fits is handed to its answerer once, as it came and with who sent it, and the answerer's result is the answer. Proved by a test of each.
-3. No message can make the background part fetch an address that the message names. The door's part is proved by tests: with stand-ins for `fetch`, `XMLHttpRequest`, `WebSocket` and `EventSource`, it calls none of them for any message of these tests, handed on or refused; a message that fits its kind but for one field more, which holds an address, is refused; and where a kind asks for a `name`, each of these is refused: an address with its scheme, one that begins `//`, a host with a dot, a path with `/`, `..`, and a text with `?`, `#`, `%`, `:`, `@`, `\` or a space. What an answerer does with `words` is not the door's to hold (Behaviour, "What it leaves to others").
-4. It listens to nothing from other extensions or from web pages. After `open`, one listener is set, on `runtime.onMessage`, and none on `onMessageExternal`, `onConnect` or `onConnectExternal`; `ask` sets none; and after the function that `open` gave back was called, none is left. Proved by a test of each.
-5. Every message gets one answer, and nothing of an error crosses. When an answerer throws, and when its promise fails, the door answers `unanswered` once, the answer holds none of the error's text, and the error reaches the `error` event of the background part's own world, uncaught. A refusal is answered once too. Proved by a test of each.
-6. The door stands when `open` returns, and there is one. A message handed over right after the call, with nothing waited for, is answered. After `open` was called while a door stood, one listener is set, and a message is answered once, by the later table. Proved by a test of each.
-7. `ask` always gives a result. It gives the door's answer as it came: an answer, the answering module's reason, or a refusal. It gives `unanswered`, and neither throws nor fails, when Chrome throws at the call, when Chrome's promise fails, when what came back is no result, and where there is no extension at all. It sends each ask once. Proved by a test of each, on a stand-in for `runtime.sendMessage` that does as Chrome did in the trial.
-8. The type check holds a table to the list. A table with an entry for every kind, each fitting its kind, passes. One does not pass with a kind left out or not listed; with a check that misses a field, takes a wider form than its kind's, or lets nothing through where the kind asks for something; with an answerer that gives another kind's answer or reason; or with a check the forms did not make. An `ask` does not pass with a kind not listed or a field its kind does not have, nor does a `switch` over an `ask`'s reasons with a `Refusal` left out. The `open` and `ask` that the module exports take every kind on the list in `types` and no other: a test reads the kinds from the list, as the tests of `types` do. Proved by a test of each that runs the type check on a small piece of code.
+1. A message from anywhere but the extension's own script on Whatnot's seller page, or its own pages, is refused. The door answers `refused` with `sender`, and calls no answerer, for a sender with another id or none; in a tab whose address now is no seller page, though the page was loaded at one; in an inner frame; whose origin is not that of its tab's address; with no tab's address to go by; of the helper's own origin but set inside another page; and for a kind whose entry does not name it, the page's script and an own page each on a kind that is the other's alone. The sender is judged first: a stranger's message of a kind that is not listed, and a listed kind with a wrong field from a sender its entry does not name, are each refused with `sender`. It hands on a message from the top frame of a tab that shows a seller page, though the page was loaded elsewhere, and one from an own page, in a tab of its own or in none. Proved by a test of each, in `src/router/sender.test.ts`.
+2. A message that is not one of the closed list in `types` is refused, with a reason. From a sender that may ask, the door answers `refused` with `kind` for a message that is no record, has no `kind`, or has one that is no text or not on the list: a word every record knows, such as `constructor` or `__proto__`, among them. It answers `refused` with `shape` for a listed kind with a field missing, a field more, one named `__proto__` among them, or a field its check does not let through. No answerer is called. Each form lets through what Behaviour says and refuses the rest: a number out of its range, or not whole where it must be; a text or a list over its cap; a `name` that is empty or has another character; a name not among `oneOf`'s; nothing where something is asked. A message that fits is handed to its answerer once, as it came and with who sent it, and the answerer's result is the answer. Proved by a test of each, in `src/router/shape.test.ts`.
+3. No message can make the background part fetch an address that the message names. The door's part is proved by tests: with stand-ins for `fetch`, `XMLHttpRequest`, `WebSocket` and `EventSource`, it calls none of them for any message of these tests, handed on or refused; a message that fits its kind but for one field more, which holds an address, is refused; and where a kind asks for a `name`, each of these is refused: an address with its scheme, one that begins `//`, a host with a dot, a path with `/`, `..`, and a text with `?`, `#`, `%`, `:`, `@`, `\` or a space. What an answerer does with `words` is not the door's to hold (Behaviour, "What it leaves to others"). Proved by a test of each, in `src/router/address.test.ts`.
+4. It listens to nothing from other extensions or from web pages. After `open`, one listener is set, on `runtime.onMessage`, and none on `onMessageExternal`, `onConnect` or `onConnectExternal`; `ask` sets none; and after the function that `open` gave back was called, none is left. Proved by a test of each, in `src/router/door.test.ts`.
+5. Every message gets one answer, and nothing of an error crosses. When an answerer throws, and when its promise fails, the door answers `unanswered` once, the answer holds none of the error's text, and the error reaches the `error` event of the background part's own world, uncaught. A refusal is answered once too. Proved by a test of each, in `src/router/door.test.ts`.
+6. The door stands when `open` returns, and there is one. A message handed over right after the call, with nothing waited for, is answered. After `open` was called while a door stood, one listener is set, and a message is answered once, by the later table. Proved by a test of each, in `src/router/door.test.ts`.
+7. `ask` always gives a result. It gives the door's answer as it came: an answer, the answering module's reason, or a refusal. It gives `unanswered`, and neither throws nor fails, when Chrome throws at the call, when Chrome's promise fails, when what came back is no result, and where there is no extension at all. It sends each ask once. Proved by a test of each, in `src/router/way.test.ts`, on a stand-in for `runtime.sendMessage` that does as Chrome did in the trial.
+8. The type check holds a table to the list. A table with an entry for every kind, each fitting its kind, passes. One does not pass with a kind left out or not listed; with a check that misses a field, takes a wider form than its kind's, or lets nothing through where the kind asks for something; with an answerer that gives another kind's answer or reason; or with a check the forms did not make. An `ask` does not pass with a kind not listed or a field its kind does not have, nor does a `switch` over an `ask`'s reasons with a `Refusal` left out. The `open` and `ask` that the module exports take every kind on the list in `types` and no other: a test reads the kinds from the list, as the tests of `types` do. Proved by a test of each, in `src/router/table.test.ts`, that runs the type check on a small piece of code.
 
 ## 5. Decisions
 
-Each was taken by the helper that designed the module, on
+Each was taken by a helper: the last two by the one that built the
+module, on 2026-12-23, the others by the one that designed it, on
 2026-12-17. The module shows a person nothing, and each can be
 undone later.
 
@@ -244,6 +254,8 @@ undone later.
 | It sets one listener, for single messages, in the call of `open`, and holds no port. Taken, and kept, as the owner answered on 22 December 2026. | Only a listener of the first turn is sure of the message that woke the background part (L2). | A port held open by the page's script: Chrome cuts it when the background part sleeps. |
 | Acceptance is proved by unit tests on a stand-in for Chrome's `runtime`, and the done-check stays. Taken, and kept, as the owner answered on 22 December 2026. | A unit test can name any sender, a stranger too. Loading the extension in a test is `shell`'s. | End-to-end tests of this module's own: a second build beside WXT's. |
 | The tells are left for the slice that names the first. Taken, and kept, as the owner answered on 22 December 2026. | The list has none: which tab a tell goes to, and who may tell, would be guesses today. | Designing `tell` and its listener now. |
+| The letters of a `name` are a to z, large and small. Taken, for review, on 2026-12-23. | An address takes other letters in a second spelling, and an id made by code needs none. | The letters of every language: two names that look the same could differ. |
+| A check cannot be run outside the door. Taken, for review, on 2026-12-23. | Nobody needs it yet, and the narrower face can be widened later. `store`'s wish for it is a line in `docs/QUEUE.md`. | Giving out the function that runs one. |
 
 ## 6. Map
 
@@ -265,11 +277,21 @@ undone later.
   refuses a manifest that lets another page or extension connect.
 - [shell.md](shell.md): calls `open`, says which addresses are a
   seller page, and is where the door is proved on Chromium.
-- `wxt/testing`, in the installed WXT: its in-memory stand-in for
-  Chrome, to read before building. Its `sendMessage` names an empty
-  sender; its `onMessage` can be triggered with one.
-- `src/router/index.ts`: the face, once the next slice has written
-  it.
+- [src/router/index.ts](../../src/router/index.ts): the face, which
+  ties the door and the way to it to the list in `types`.
+  [door.ts](../../src/router/door.ts): the four questions and the
+  answer. [sender.ts](../../src/router/sender.ts): who may ask.
+  [checks.ts](../../src/router/checks.ts): the forms. A tenth would
+  be a function there.
+  [way.ts](../../src/router/way.ts): the asker's side.
+  [list.ts](../../src/router/list.ts): the types that any list of
+  kinds shares, and the door's own reasons.
+- [src/router/stand-ins.testing.ts](../../src/router/stand-ins.testing.ts):
+  the stand-in for Chrome's `runtime`, the senders and the tests'
+  own list. It is this module's own, as
+  [type-check.testing.ts](../../src/router/type-check.testing.ts)
+  is: no other may import them. WXT's own stand-in names an empty
+  sender, so it is not used.
 - The shelf holds nothing for this module.
 
 ## 7. Open questions
@@ -278,20 +300,9 @@ None.
 
 ## 8. Built
 
-**1, the design of router (2026-12-17).** Every section written,
-from ARCHITECTURE.md, the rules, lint's own list, the design of
-`types` and lesson L23; the shelf holds nothing for this module. No
-code landed. What Behaviour calls tried was tried outside the
-repository, on Chromium 158, with throwaway extensions on a made-up
-page at a whatnot.com address, in a browser that could reach no
-network. Beyond what Behaviour says of it: a script in an inner
-frame, and an own page set inside Whatnot's page, had frame ids
-that were not 0; an own page in no tab came with neither tab nor
-frame id; `__proto__` arrived as a field of its own; and the error
-a door handed on reached the background part's `error` event
-through `reportError`.
-On TypeScript 6.0.3 with the project's strict settings, a fitting
-table passed and each wrong one of line 8 did not. Acceptance went
-from four draft lines to eight: the four were made observable, and
-lines 5 to 8 hold what the design added. The done-check stays as it
-was. Eight lines went to `docs/QUEUE.md`.
+Built on 2026-12-23, in one build slice after the design of
+2026-12-17. What both settled is in the sections above. The built
+door was also tried by hand on Chromium 159, on a made-up page at a
+whatnot.com address: a page that moved to a seller page, an inner
+frame, an own page and an answerer that failed each got the answer
+that Behaviour says.

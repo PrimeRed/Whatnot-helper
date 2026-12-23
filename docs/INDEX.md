@@ -10,7 +10,7 @@ again.
 |---|---|---|---|---|---|
 | [`types`](modules/types.md) | library | built | 1 |  | 2 of 2 |
 | [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
-| [`router`](modules/router.md) | background | approved | 1 | `types` | 1 of 2 |
+| [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | approved | 1 | `types`, `router` | 1 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | approved | 1 |  | 1 of 4 |
 | [`shell`](modules/shell.md) | extension | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
@@ -76,13 +76,12 @@ again.
 
 ## Now
 
-`router` 2: checking the sender and the shape, and handing on (build,
-S).
+`store` 2: saving and reading, closed to the page's script (build, M).
 
 ## Next
 
-`store` 2: saving and reading, closed to the page's script (build, M),
-once that has landed.
+`fake-whatnot` 2: a hand-made seller page and its server for tests
+(build, M), once that has landed.
 
 ## Parked
 
