@@ -9,7 +9,7 @@ files: [src/run-sheet/**, e2e/run-sheet/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/run-sheet/ && pnpm -s e2e e2e/run-sheet/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of run-sheet", size: S, state: landed}
   - {id: 2, kind: build, title: "the sheet, and Run next with the last settings", size: M, state: todo}
