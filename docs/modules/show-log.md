@@ -427,6 +427,9 @@ The few words left, as "No title" and "Saving", are under "Presentation".
 
 ### What kind of file should "Save as a file" give you? It holds the whole show, one line for each thing that happened, with your viewers' names in it.
 
+Decided: A table that opens in Excel or Google Sheets, by the owner, 23
+  December 2026.
+
 - A table that opens in Excel or Google Sheets (recommended): the columns
   are "Time", "What", "Name", "Words", "Item", "Number", "Price", "How"
   and "Payment failed", and "What" reads "Message", "Joined", "Notice",
