@@ -1,6 +1,6 @@
 ---
 module: page-capture
-state: building
+state: built
 approved: 2026-12-22
 kind: page-reader
 phase: 1
@@ -15,7 +15,7 @@ slices:
   - {id: 1, kind: design, title: "the design of page-capture", size: S, state: landed}
   - {id: 2, kind: build, title: "the scrubber: structure kept, every text replaced", size: M, state: landed}
   - {id: 3, kind: build, title: "the capture button and the saved file", size: S, state: landed}
-  - {id: 4, kind: build, title: "its tests hold under the helper's screen", size: S, state: todo}
+  - {id: 4, kind: build, title: "its tests hold under the helper's screen", size: S, state: landed}
 ---
 
 # page-capture: a copy of Whatnot's page, structure only
@@ -259,12 +259,9 @@ back. The end-to-end tests find the button and its
 line by their words, and in lines 7 and 9 "the box" is whatever
 element of the helper's holds them.
 
-Slice 4 changes two tests alone, no line and no shipped code, so
-that the lines stay proved once [screen](screen.md#4-acceptance) is
-on the list of the page's parts. It lands before `screen` 3. Tried
-with a rough `screen` that lifts, places the video and hands over
-its seat: with the two changes every test passed, with it and
-without. The rest hold as they are.
+The tests hold as well once [screen](screen.md#4-acceptance) is on
+the list of the page's parts (tried with a rough `screen` that hands
+over its seat, and without it):
 
 - Line 9's test of a move follows the fake's link by a script's
   press, as [shell's](shell.md#3-interface) do: `follow` in
@@ -275,10 +272,8 @@ without. The rest hold as they are.
   none. They are those that a copy leaves out: `shell`'s, and
   `page-video`'s with its `popover`. The helper sets them as it
   starts, whether anyone presses or not, and a slow start falls into
-  the test: with the rough screen's held back by up to 0.3 s, 3 of 16
-  runs failed so, and none of 20 with the change. An element added, a
-  mark changed or taken away, and all else is still counted (tried
-  with a mark taken away).
+  the test. An element added, a mark changed or taken away, and all
+  else is still counted (tried with each).
 
 1. The copy holds no text that was on the page: no name, no message, no price, no title. With words on the page as text, in each label of the table and typed into a field, no word of them is in the lines. Each text and each label has a made-up text in its place, numbered from 1 in the page's order, of the kind that the table of kinds gives each of its examples. Two texts side by side in one element are two lines, and white space alone is none. Proved by a test of each, in `src/page-capture/words.test.ts`.
 2. The copy holds no script, no address, no picture and no id from the page. With each of these on the page: a `script` with code and one with an address, an `on…` attribute, a `style` element and attribute, a comment, an address in a link, a picture, a form and a `data-` attribute, a drawn `svg`, a `data:` picture, an `id`, a class name, and what looks like an email address and like a token, as words and in an attribute: no word of any is in the lines. A link has `href="https://example.invalid/"`, and nothing else holds an address. Each picture of the table is there, with nothing inside. Proved by a test of each, in `src/page-capture/taken-out.test.ts`.
@@ -410,12 +405,8 @@ Decided: Yes, in the corner's row on both screens, with its messages
 
 ## 8. Built
 
-Built on 2026-12-23, in two build slices after the design of
-2026-12-22 and a look at it. What they settled is in the sections
-above.
+Built on 2026-12-23, in three build slices after the design of
+2026-12-22 and two looks at it, the second set off by `screen`'s
+design. The third build slice, `page-capture` 4, changed two tests
+alone. What they settled is in the sections above.
 affects: screen, shell
-
-**The look after screen's (2026-12-23).** The design holds with the
-helper's screen on the parts' list, and the button works in its seat
-there. What does not hold is two of the tests: slice 4, and what
-Acceptance says of it. Tried on Chromium 159.
