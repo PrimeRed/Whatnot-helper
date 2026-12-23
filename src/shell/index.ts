@@ -3,4 +3,4 @@
 // each does and why: docs/modules/shell.md.
 export { startBackground } from './background';
 export { type PagePart, startPage } from './page';
-export { sellerPage } from './seller-page';
+export { sellerPage, showOf } from './seller-page';
