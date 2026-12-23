@@ -251,6 +251,9 @@ the try is not among them: that is the open question.
 
 ### Is this the try you want for the new screen and the quiet chat? You get the newer helper as you got the first: a conversation hands you a zip. First on a private show, with OBS sending your picture: you look at the helper's screen, go to Whatnot's own screen with the first button in the bottom left corner, type a question into Whatnot's chat yourself, come back with the same button, see your line in the chat and among the questions, and tick it off. Then on a real show: you run the show from the helper's screen, see that no "joined" line shows while viewers come in, tick questions off as you answer them, and go to Whatnot's own screen whenever you want to write in the chat, and to end the show. Should the helper say that it cannot find something, you press Capture once. Afterwards you tell a conversation what you saw. No viewer's name and no viewer's message is written into the project.
 
+Decided: Yes, a private show first, then a real one, by the owner, 23
+  December 2026.
+
 - Yes, a private show first, then a real one (recommended): on the
   private show you see with nobody watching that the video, the
   chat and the way back work on Whatnot's real page, which the
