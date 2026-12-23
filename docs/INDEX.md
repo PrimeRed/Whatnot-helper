@@ -14,7 +14,7 @@ again.
 | [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 2 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | built | 1 |  | 4 of 4 |
 | [`shell`](modules/shell.md) | extension | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 2 of 2 |
-| [`page-capture`](modules/page-capture.md) | page-reader | approved, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
+| [`page-capture`](modules/page-capture.md) | page-reader | approved | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 1 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed, to be looked over | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
 | [`page-health`](modules/page-health.md) | page-reader | approved | 2 | `types`, `lifecycle` | 1 of 2 |
@@ -76,13 +76,13 @@ again.
 
 ## Now
 
-`page-capture` look: the look over its design, which another slice's
-work affected (design, S).
+`page-capture` 2: the scrubber: structure kept, every text replaced
+(build, M).
 
 ## Next
 
-`page-capture` 2: the scrubber: structure kept, every text replaced
-(build, M), once that has landed.
+`page-capture` 3: the capture button and the saved file (build, S), once
+that has landed.
 
 ## Parked
 
