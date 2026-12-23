@@ -1,6 +1,6 @@
 ---
 module: page-capture
-state: approved
+state: parked
 approved: 2026-12-22
 kind: page-reader
 phase: 1
@@ -288,6 +288,25 @@ Decided: Bottom left, by the owner, 22 December 2026.
 - Bottom right
 - Top right
 - Top left
+- Blocks the build: yes
+- Can be undone: yes
+- Decides: the owner
+
+### Once the helper has a screen of its own, should Capture sit in the bottom left corner's row of buttons, beside the button that switches screens, and its two messages show where the helper's other messages show? That is a band across the top of the helper's screen, with the video a little smaller for as long, and just above the corner's buttons on Whatnot's own screen. "Copy made: whatnot-page-2026-12-22-184530.txt. Look for it in Chrome's downloads. Nothing was sent anywhere." would show there on grey for ten seconds, and "No copy was made. The helper could not make a clean copy of this page, so it kept nothing. Nothing was sent anywhere." on red until the next press. Until that screen is built, Capture stays in its own small box, bottom left, as you settled.
+
+- Yes, in the corner's row on both screens, with its messages where the
+  helper's other messages show (recommended): a copy at a given moment,
+  as when an item has just sold, is one press away on either screen.
+  Every button of the helper's is in one corner and every message in one
+  spot, as the layout of the helper's screen has it, which its own
+  question asks you about, and nothing lies over the video.
+- On Whatnot's own screen alone, in the corner's row there, with its
+  messages just above it: the helper's screen has one button fewer in
+  mid-sale, and its video never changes size for a Capture. To make a
+  copy you first press the button that goes to Whatnot's screen, so a
+  copy takes two presses from the helper's screen.
+- Somewhere else: answer in your own words with where the button and its
+  two messages should be.
 - Blocks the build: yes
 - Can be undone: yes
 - Decides: the owner
