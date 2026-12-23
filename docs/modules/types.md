@@ -10,7 +10,7 @@ files: [src/types/**, e2e/types/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/types/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of types", size: S, state: landed}
   - {id: 2, kind: build, title: "the result, the messages and the events", size: S, state: landed}
@@ -34,22 +34,30 @@ refuses code that breaks one of the project's promises.
 |---|---|---|
 | Result | What anything that can fail gives back (ARCHITECTURE.md, "How it reports a failure"): the answer, or a reason. Never both, never neither. Each result names the reasons it can fail with. | Reading the answer before checking that it is one. Reading the reason of a success. |
 | Reason | Why it failed: a `kind` from the closed list its module names and, where the kind needs them, facts: a number, a yes or no, a name from a closed list. A kind and a name begin with a small letter. It does not repeat what was asked, which the asker has. | A reason made with free text in it (D13, D15). A sealed secret in one. |
-| Plain data | What may cross between the parts: text, numbers, yes or no, nothing, and lists and records of these. It is what Chrome carries whole between the page's script and the background part. | A function, a piece of a page or a sealed secret, wherever plain data is asked for. |
+| Plain data | What may cross between the parts: text, numbers, yes or no, nothing, and lists and records of these. It is what Chrome carries whole between the page's script and the background part, and what an item of `store` holds, which is never nothing. | A function, a piece of a page or a sealed secret, wherever plain data is asked for. |
 | Sealed secret | The one form in which a token, a key or a password is handed around the background part (D13). It is neither text nor plain data. `secrets` alone seals one and opens one. | A sealed secret in a message, an answer, a reason or an event, or where text is asked for. |
 | Message | One of a closed list, in two halves. An ask goes from the page's script, or from one of the helper's own pages, to the background part, and always gets an answer, which is a result. A tell goes from the background part to the page's script and gets none: the page may be gone, and the background part asleep before an answer came (L2). | A message of a kind that is not on the list. A `switch` that must give a value back for each kind, and leaves one out. A kind put on the list with something in it that is not plain data. |
 | Event | What a page reader gives out: a `kind` from that reader's own closed list, and plain data. | An event with a piece of Whatnot's page in it, or a function (L1). A kind that is any text. |
 
 **The list of messages.** A kind is named `<module>.<what>`, after
 the module that answers the ask or sends the tell: `shell.hello`.
-The list starts with that one ask, which asks nothing and answers
-nothing, and with no tell. A module whose design names a new kind
-puts it on the list in the slice that builds its answer: what it
-asks, what it answers, and the reasons it can give. The list is this
-module's face, so that slice changes `src/types/`, and CI then runs
-this module's done-check as well. A kind keeps its meaning for good:
-one that is no longer sent is taken off in the slice that takes its
-answer out. On the list, `null` stands for nothing asked, answered or
-told.
+The kinds that stand on it are in the code alone (Map): asks of
+`shell` and of `store`, and no tell yet. A module whose design names
+a new kind puts it on the list in the slice that builds its answer:
+what it asks, what it answers, and the reasons it can give. The list
+is this module's face, so that slice changes `src/types/`, and CI
+then runs this module's done-check as well. A kind keeps its meaning
+for good: one that is no longer sent is taken off in the slice that
+takes its answer out. On the list, `null` stands for nothing asked,
+answered or told.
+
+**A kind may grow.** `store` answers for every module that keeps
+something, by two kinds: `store.read` and `store.save`. The slice
+that opens an item of `store` to the outside adds to those two lines
+and puts no new kind on the list; what it adds is in
+[store.md](store.md#3-interface). Until the first item is open,
+`store.read` asks for a name of which there is none, written
+`never`: the type check then lets nobody write that ask.
 
 **The events.** This module gives the shape alone. Which events a
 page reader gives out is that reader's own design, written once
@@ -72,6 +80,17 @@ Whatnot's page has been seen (D12).
   arrives. For an answer, a reason or a tell nothing does, and
   `docs/QUEUE.md` asks the design of `secrets` for a seal that holds
   nothing when it is copied.
+- A number that is none, or one without end, is a number to the type
+  check, and so passes as plain data. Chrome carries it as nothing.
+  For an ask, `router` refuses it when it arrives, unless the field
+  may also hold nothing: it then reads as that. For an answer or a
+  tell nothing refuses it, and nor does a `save` of `store`'s in the
+  background part: a number that is none is then lost
+  ([store.md](store.md#2-behaviour)).
+- An answer goes by its kind, not by what was asked. Where
+  `store.read` can be asked for two items, its answer is typed as
+  the value of either. `askRead` of `store` gives the asked item's
+  own, and is the way to ask.
 - A text built with `as const` around a free text, and beginning
   with a small letter, passes as a name in a reason of no named kind
   and in the declaration of one. Nobody writes that by accident: a
@@ -147,7 +166,7 @@ be undone later.
 | A result is told apart by `ok`, and holds `value` or `reason`. Taken, and kept, as the owner answered on 22 December 2026. | The type check then refuses a read before the check. It is plain data, so the same shape is the answer to an ask. A class with methods would not cross between the parts. | A failure that is thrown: ARCHITECTURE.md forbids a throw into Whatnot's page, and the type check cannot see one. |
 | A reason is a kind and facts, with no free text and no words for the seller, and each result names the reasons it can fail with. Taken, and kept, as the owner answered on 22 December 2026. | A free text is where the far side's error message, a stranger's words or a secret would ride along (D13, D15), and no log exists to read it in (D17). The words a seller reads are the showing module's and the owner's. With its reasons named, a `switch` over what can go wrong is checked as one over the messages is. One list of reasons for the whole project would be too coarse: "OBS is closed" and "the password is wrong" are told apart by those who know OBS. | A text on every reason that says what went wrong: handy in a test, and the very leak D13 names. |
 | The messages are one closed list, kept here, in two halves: asks, which are answered, and tells, which are not. A kind is named for its module, and that module's slice adds it. Taken, and kept, as the owner answered on 22 December 2026. | `router` refuses what is not on "the closed list in `types`", so the list has one home and can be read whole. The halves let each door refuse the other's kind. A tell has no answer, since nobody may be awake to take it (L2). | Each module keeping its own messages, merged into one type: any file could then add to the list, and it would be closed nowhere. |
-| The list starts with one ask, `shell.hello`, and no tell. Taken, and kept, as the owner answered on 22 December 2026. | The list, the door and the background part's waking can then be built and proved before any part has something to ask (`router` line 2, `shell` line 3). The design of `shell` may keep the kind or take it off. | A list that starts empty, until the design of `store` names the first kind: nothing real for line 2 to be proved on until then. |
+| The list starts with one ask, `shell.hello`, and no tell. Taken, and kept, as the owner answered on 22 December 2026. | The list, the door and the background part's waking can then be built and proved before any part has something to ask (`router` line 2, `shell` line 3). `shell`'s design keeps the kind. | A list that starts empty, until the design of `store` names the first kind: nothing real for line 2 to be proved on until then. |
 | What crosses between the parts is plain data, and a secret is sealed: a type that is neither text nor plain data. Taken, and kept, as the owner answered on 22 December 2026. | D13 becomes something the type check holds, for a message, an answer, a reason and an event alike, where RULES.md has prose only. | A secret as marked text, with the prose rule to guard it: still text, so it fits any text a message holds, and nothing catches a slip. |
 | Of the events this module gives the shape, and each page reader names its own. An event is plain data. Taken, and kept, as the owner answered on 22 December 2026. | The readers are not designed, and Whatnot's page is not seen before the first capture (D12). An element handed to a feature could be pressed there, past `page-*` and `action-guard`, where lint's rule (L1) no longer sees it. | Every page reader's events listed here, as the messages are: guesses today. |
 | A line that says "does not pass the type check" is proved by a unit test that runs the type check itself. Taken, and kept, as the owner answered on 22 December 2026. | The done-check then proves the whole module alone. The comment that expects a type error is one lint bans (D19), and rightly. | Vitest's own type tests: the test runner's settings would change (D19), and the done-check would not run them. |
@@ -168,6 +187,8 @@ be undone later.
 - [router.md](router.md): checks at run time what these types only
   promise, says who may send each ask, and names the door's own
   reasons.
+- [store.md](store.md): answers two of the asks, says what a slice
+  that opens an item adds to them, and keeps plain data alone.
 - [secrets.md](secrets.md): seals and opens a `Secret`.
 - [RULES.md](../RULES.md) and
   [eslint.config.js](../../eslint.config.js): the lint rules that
@@ -192,4 +213,5 @@ None.
 ## 8. Built
 
 Built on 2026-12-23, in one build slice after the design of
-2026-12-16. What both settled is in the sections above.
+2026-12-16. What both settled is in the sections above. Looked over
+on 2026-12-23, after `store` put its two kinds on the list.
