@@ -260,6 +260,9 @@ Decided: The line reads: joined 👋 (the word joined and a waving hand),
 
 ### Before your show is live, is the chat already on Whatnot's page? If it is not there yet, the helper as designed cannot find it, and after five seconds its notice reads: "Off: the chat. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it." The line goes by itself once the chat is there.
 
+Decided: The chat is there before I go live, by the owner, 23 December
+  2026.
+
 - The chat is there before I go live (recommended): then the line
   shows only when something is wrong, and nothing needs to change.
 - The chat comes only once I am live, and the line may show until
