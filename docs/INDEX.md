@@ -23,7 +23,7 @@ again.
 | [`page-chat`](modules/page-chat.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved, to be looked over | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
+| [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | approved | 3 | `types`, `lifecycle` | 1 of 2 |
 | [`page-lineup`](modules/page-lineup.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-auction`](modules/page-auction.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
@@ -76,13 +76,11 @@ again.
 
 ## Now
 
-`try-quiet-chat` look: the look over its design, which another slice's
-work affected (design, S).
+`page-post` 1: the design of page-post (design, S).
 
 ## Next
 
-`page-post` 1: the design of page-post (design, S), once that has
-landed.
+`chat-box` 1: the design of chat-box (design, S), once that has landed.
 
 ## Parked
 
