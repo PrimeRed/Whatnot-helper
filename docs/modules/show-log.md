@@ -392,6 +392,9 @@ of file are not among them: those are the open questions'.
 
 ### Is this the right switch for the show log on the helper's screen, and are these the right words? It is a row above the chat: a switch that reads "Show log: off", or in green "Show log: on", and beside it a button "Past shows". When you turn it on, this opens under it first: "From now on the helper writes down each show: every chat line and who wrote it, who joined, what was on sale, who bought it and for how much. The chat and the sales that are on the page now are kept too. It is all kept in Chrome on this computer, and sent nowhere. Each show stays until you delete it under Past shows. Removing the helper from Chrome deletes them all." with the buttons "Turn on" and "Not now". Turning it off takes one press. With the same show open in two tabs, the second reads "Show log: on, in another tab". When something could not be written down, the switch reads "Show log: on, not writing", and a red line across the top says "The show log has no room left, so this show is not being written down. Press Past shows and delete a show you no longer need." or "The show log could not write something down. It tries again with what comes next, and the log shows where something is missing."
 
+Decided: Yes, this switch and these words, by the owner, 23 December
+  2026.
+
 The four other red lines, for a choice that could not be read or saved
 and a page that did not open, are under "Presentation".
 
