@@ -114,6 +114,7 @@ decision or a fix. Only open lines stay.
 - The architecture was reviewed on 23 December 2026 by a fresh conversation, as the owner asked (`docs/sources/architecture-note.md`). What it found is in D22 to D24, in the stubs of phases 3 and 4, in RULES.md and below.
 - When `print-link` is built: `tools/checks/manifest.mjs` refuses every optional permission, and has to let `nativeMessaging` alone through (D22). When `print-helper` is designed: `vitest.config.ts` looks for tests in `src/` and `tools/checks/` alone, so its done-check finds none until its design names one and a CI job on Windows. Whether printing works right after the seller's yes, without a reload of the extension, is to be tried on real Chrome.
 - `log-store`, `print-link` and the other background modules need two faces when they are designed: what a feature may import, which asks by message, and what the background part alone imports, which opens storage or a link. A database opened from the page's script lands in Whatnot's own storage (tried on Chromium 158). Lint holds this for `secrets` alone; once the faces have names, a lint rule can hold the row in RULES.md.
+- When `secrets` is designed: a sealed secret inside a value of a wider type passes the type check as an answer, a reason or a tell, and so does a copy made with `{ ...secret }` (tried on TypeScript 6.0.3; `docs/modules/types.md`, "What the type check cannot hold"). So a seal should hold nothing when it is copied or sent, its value kept where `secrets` alone can look it up.
 
 ## Defects
 
