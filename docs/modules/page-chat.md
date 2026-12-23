@@ -1,17 +1,17 @@
 ---
 module: page-chat
-state: stub
+state: designed
 kind: page-reader
 phase: 2
 order: 5
-depends: [types, lifecycle, page-health]
+depends: [types, lifecycle, page-health, fake-whatnot, fake-from-capture]
 files: [src/page-chat/**, e2e/page-chat/**]
-sources: []
+sources: [docs/sources/idea.md]
 connectors: []
-done_check: "pnpm -s unit src/page-chat/"
+done_check: "pnpm -s unit src/page-chat/ && pnpm -s e2e e2e/page-chat/"
 review: false
 slices:
-  - {id: 1, kind: design, title: "the design of page-chat", size: S, state: todo}
+  - {id: 1, kind: design, title: "the design of page-chat", size: S, state: landed}
   - {id: 2, kind: build, title: "reading the lines and telling their kinds", size: M, state: todo}
 ---
 
@@ -23,48 +23,266 @@ Reads Whatnot's live chat in the page and gives out each line as an event: who, 
 
 ## 2. Behaviour
 
-Not designed yet. This section will say what the module does, as
-someone outside would see it: a state table for anything
-interactive, operations as input and output for a service or
-library.
+A library in the page's script, which the features call:
+`quiet-chat` and `questions`, later `polls` and `quiz`. It has no
+words of its own, changes nothing in Whatnot's page, and sends
+nothing.
+
+**The chat** is one place, `lines`: the element of Whatnot's page
+whose children are the chat's lines. The reader knows it by what a
+saved copy keeps of it, a role, a label, names and nesting, and
+never by a class name (L1). No builder has seen the page (L5), so
+slice 2 writes the finder from `fakes/captured/outline.txt`
+(line 6). The reader sets a need for the part `chat` with
+[page-health](page-health.md#2-behaviour), which looks for the
+place, and says when it is lost and when it is back.
+
+**What it tells.** `read` hands a listener the chat's lines, as
+plain data ([types.md](types.md#2-behaviour)):
+
+| When | `hear` is told |
+|---|---|
+| the chat is found: within `read` where it is there, and each time it is found again | `stood`: every line that stands in it then, in the page's order. With none, an empty list |
+| lines come | `came`: the new lines of one word of the page, together and in order |
+| lines were given out, and none of them stands in the chat any more | `stood` again, with what stands then: it begins anew |
+| the chat is not found | nothing. After five seconds `page-health`'s line names the chat (Presentation) |
+
+**New** is a line that stands after every line given out: the
+reader takes Whatnot to add a line at the chat's end, as the fake
+does. No copy shows which end it is, so the owner's try does
+(line 6). Whatnot may take lines out, old ones at the top or the
+very last: nothing is told, and the next lines still come, once. A line that
+Whatnot puts in above a line given out, or between two, is an older
+one come back: it comes to nobody as new, and is in each later
+`stood`. A line is read as it comes, and words that change in it
+afterwards are not told. Where the chat is found again as another
+element, or every line in it was made anew, the reader cannot know
+a line again: `stood` says so, and what to do with lines that it
+held before is the listener's.
+
+**A line** is its number and its kind, with that kind's words:
+
+| Kind | The line | Holds |
+|---|---|---|
+| `say` | has the shape of a message | `who` and `text` |
+| `join` | has the shape of a "joined" line, and the word in it is one of Whatnot's own for a join | `who` |
+| `notice` | is anything else: another notice, a join's shape with another word, a shape that the reader does not know | `text`: all the line's words |
+
+- A shape is what a copy keeps of a line: names, nesting, the
+  attributes on [page-capture's lists](page-capture.md#2-behaviour),
+  and where its words stand. Slice 2 writes the shapes from the
+  outline, and a test holds them to the make (line 1).
+- The word alone never makes a join: a message that reads `joined`
+  has a message's shape, and is a `say`. The shape alone does not
+  either: another notice may be made as a join is, and a copy shows
+  no word to tell them by (D12). The words are a closed list in
+  this module, which starts with the owner's answer to the first
+  open question.
+- A line of a shape that the reader does not know is never dropped
+  and never guessed at: it is a `notice` with all its words, so the
+  seller still reads it (D10).
+- Words are the characters of the line's texts, with the white
+  space at their ends gone and each run of it one space. What
+  stands inside a message's text, as a link, counts for nothing in
+  its shape, and a picture gives no characters.
+- `n` is a line's own number: counted up from 1 as lines are first
+  read, the same for every listener, and kept for as long as its
+  element stands in Whatnot's page.
+
+**One reading serves every listener.** It starts with the first
+and stops with the last: no line in `shell`'s list. A listener set
+later is told `stood` at once, each line with the number it bears,
+and from then on what the others are told. A listener that throws
+keeps no other from hearing, and the chat stays whole: its error is
+handed to the browser as an uncaught one of the script's own world.
+
+**It ends** for a listener when that listener's life does, or at
+the function that `read` gave back. On a life that is over, `read`
+sets nothing. When the chat is lost, all that the reader set goes
+with the life that `page-health` gave it.
+
+**What it never does.** It keeps no word of the chat (D17): of a
+line given out it remembers the number alone, for as long as the
+line stands in the page. It uses no AI (D4). `who` and `text` are a
+stranger's words: whoever hears them shows them as text, and sends
+them nowhere (D15).
+
+**What it leaves to others.**
+
+- Which lines show, and how; leaving the joins out; telling a
+  question, a vote or an answer: the features'. So is what a
+  feature's place shows while the chat is off, which it hears from
+  `health`.
+- Posting, and the box to type in: `page-post`.
+- A chat inside a frame or a shadow root, a page where two elements
+  fit, and a join that is made as a message is: nothing is built on
+  a guess (line 6), and it is a design's to mend.
+- Whose line it is, the seller's own or a moderator's; a seller
+  whose Whatnot is not in English; a chat that takes lines out and
+  puts them back as it is scrolled: `docs/QUEUE.md`.
 
 ## 3. Interface
 
-Not designed yet. This section will give its public surface in prose
-and signatures. It links to the source and does not copy it.
+Its face is `src/page-chat/index.ts`, which the next slice writes,
+and the build links each name here to its source.
+
+```ts
+function read(life: Life, hear: (event: Chat) => void): Stop
+
+type Chat = PageEvent<'stood' | 'came', { lines: readonly Line[] }>
+type Line = { n: number } & (
+  | { kind: 'say'; who: string; text: string }
+  | { kind: 'join'; who: string }
+  | { kind: 'notice'; text: string }
+)
+```
+
+- `Life` and `Stop` are `lifecycle`'s, and `PageEvent` is `types`'.
+  A feature calls `read` with the life that `shell` started it
+  with, or a part of it.
+- Its part with `page-health` is `chat`, which that list has. The
+  finder gives, under the name `lines`, every element that fits.
+- The kinds are the fake's own for a line of chat
+  ([fake-whatnot.md](fake-whatnot.md#2-behaviour)), and the pieces
+  of a make.
+- A unit test of a module that hears the chat gives a stand-in for
+  `read`, which hands it events of the test's own: an event is
+  plain data, and the shapes of Whatnot's lines stay in this module
+  alone. That a feature reads the real chat is proved end to end,
+  in its own tests and in the walkthrough.
+
+## Presentation
+
+A person reads no word of this module's. While the chat is off
+they read `page-health`'s line, in `screen`'s notice, as
+[its doc](page-health.md#presentation) has it and asks it of the
+owner: `Off: the chat. The helper cannot find what it needs for it
+on Whatnot's page. Use Whatnot's own screen for it.` The second
+open question asks whether that is right before a show is live.
 
 ## 4. Acceptance
 
-Draft. The design makes each line observable and says how it is
-proved: a test, a trial, or by hand.
+Lines 1 to 5 and 7 are proved by unit tests in `src/page-chat/`, in
+jsdom under Vitest's fake clock, on the real `lifecycle` and
+`page-health`, on pages that the tests make with lines in the
+shapes that the outline shows. Where a line says so, it is proved
+too end to end in `e2e/page-chat/`: in Playwright's own Chromium
+with no extension loaded, behind `nowhere`, with the project's own
+make handed to the fake. No feature calls `read` yet, so the test
+does, from a bundle of its own in a world of its own, as
+[page-video's](page-video.md#4-acceptance) does. There it asks
+`whole` and waits out no timer. The build names each test's file.
 
-1. Each line in Whatnot's chat is given out once, in order, with its kind.
-2. A "joined" line is told from a message that only holds the word.
-3. A burst of many lines at once loses none and does not slow the page.
-4. When Whatnot's chat cannot be found, it says so through `page-health` and gives out nothing.
+1. Each line in Whatnot's chat is given out once, in order, with its kind. With three lines standing, `hear` is called within `read`: `stood`, with the three in the page's order, numbered 1 to 3. Lines added after that come a turn later as one `came`, in order, with the next numbers: a `say` with its `who` and `text`, a `join` with its `who`, a `notice` with its `text`, the white space at the ends gone and each run one space. A listener set later is told `stood` at once, with the same numbers, and then what the first is told. What `hear` is handed comes back the same from a structured clone. End to end, with the standard show moved through its two minutes in steps: the lines given, `stood` and `came` together, are the show's `say`, `join` and `notice` happenings and each sale's notice, in order, each once, with its kind: a `say` and a `join` with their words to the letter, a `notice` with its words in its `text`. The message that would be markup has its own characters as its `text`, and adds no element. Proved by a test of each.
+2. A "joined" line is told from a message that only holds the word. A message whose only word is `joined` is a `say` with that text. A line of a join's shape with a word of the list is a `join`; with another word it is a `notice` that holds its name and that word. A line of a shape that the reader does not know is a `notice` with all its words. A message with a link in its text is a `say`, with the link's characters in the text. End to end: the standard show's message whose only word is "joined" is a `say`, and each of its joins a `join`. Proved by a test of each.
+3. A burst of many lines at once loses none and does not slow the page. 500 lines added in one turn come as one `came`, all 500 in order, and so do 500 added one by one in a turn. Through a minute in which a test adds 600 lines in 60 turns, `hear` is called 60 times, with 600 lines in all, each once. By a count of the test's own, the observers set through that minute are two: `page-health`'s, and one on the chat's own element, for its children alone. End to end: with a show of 500 lines at one time, the 500 come, in order, each once. Slice 2 measures on Chromium what the reader spends on such a burst with 2,000 lines standing, and says so under Built: no more than 10 ms, which is less than a frame. Proved by a test of each, and the measure by hand.
+4. When Whatnot's chat cannot be found, it says so through `page-health` and gives out nothing. With no element that fits, and with two: `hear` is not called, `whole` says no for `chat`, and at five seconds of the clock `health` hears `chat` off, with its line as Presentation has it, word for word. After the chat's element is taken out of the page, lines added to it are given to nobody. Put back as another element, within a second of the clock `hear` is told `stood` with the lines that stand, under new numbers, and no part was called off. End to end: after the fake's `remove` of the chat, and after its `remake`, `whole` says no and the show's next lines are given to nobody; after `restore`, `hear` is told `stood` with the chat as the show stands, and the fake was asked for no page; after `rename`, the show's next lines come, each once. Proved by a test of each.
+5. It keeps its place in a chat that Whatnot changes. After 50 lines are taken out at the top, nothing is told. After the last line given is taken out and three are added, those three come. Lines put in above the first, and between two that were given, come to nobody, and are in the `stood` of a listener set after. A line whose words change after it was given is not told again. Where every line is put in anew in one turn, `hear` is told `stood`, with what stands, under new numbers. Where the chat is emptied, `stood` with no line; the next lines `came`. Proved by a test of each.
+6. It reads the chat of Whatnot's real page. Slice 2 first reads `fakes/captured/outline.txt` and `make.json`, and its entry under Built says by what it knows `lines`, which shapes of line the outline shows, and which of them is a message and which a join. It builds where the make has `lines` and a piece each for `say` and `join`, the two are not alike, and the answer to the first open question gives a join's line word for word. Where those words are not the one word `joined`, which is all that the fake's join reads, it also needs the fake to word its join so: a slice of `fake-whatnot`, by `affects:`. Otherwise it builds nothing and reports the slice blocked. That it is so on a real show, and that Whatnot adds a new line at the chat's end, is the owner's try that ends phase 2. By hand.
+7. It leaves with its life, leaves nothing, and changes nothing. After the function that `read` gave back is called, and after the listener's life has ended, `hear` is not called again though lines come. Of two listeners with a life each, the second goes on hearing after the first one's life has ended. With the last one gone, `whole` says no for `chat`, and the module has no observer set. On a life that is over `read` sets nothing and calls nothing. Where one listener throws, the other is told the same lines, the next lines still come to both, `whole` says yes, and the error reaches the `error` event of the script's own world, once for each throw. Through a round of found, read, lost and back, an observer of the test's own on the page's root, for elements, attributes and texts, sees no change but the test's. Proved by a test of each.
 
 ## 5. Decisions
 
-Not designed yet. This section will be a table: the decision, why,
-and what else was considered. A decision that is replaced is marked
-superseded, never rewritten.
+Each was taken by the helper that designed the module, on
+2026-12-23, and each can be undone later. What a join's line reads,
+and what is said before a show is live, are not among them: those
+are the open questions.
+
+| Decision | Why | What else was considered |
+|---|---|---|
+| A line's kind is told by its shape, and a join by its shape and its word together. All else is a `notice` with its words. Taken, for review. | Line 2 then holds whatever a viewer types. The word guards the other way: should Whatnot make another notice as it makes a join, a reader by shape alone would call it a join, and `quiet-chat` would leave it out unseen. A join that is not known shows as a notice, which is the chat as Whatnot has it: the safe side to fail on (D10). | The word alone, found anywhere in a line: a viewer who types it is hidden. The shape alone: no word to ask for, and right in any language, but the wrong side to fail on. A list of every kind of notice: no copy shows them all (L5). |
+| A line of a shape that the reader does not know is a `notice`, and the chat stays whole. Taken, for review. | Whatnot's chat has kinds of line that no copy has shown yet, and one of them must not take the chat from the seller mid-show (D10, L4). The break that would be silent, the chat made another way, is lost at the finder and said by `page-health` (L1); a new shape is seen in the owner's next copy. | Calling the chat off at the first line not known: one rare notice, and the seller is sent to Whatnot's own screen. Dropping such a line: a loss that nobody sees. |
+| The chat is one place, found by a finder that slice 2 writes from the outline; the shapes are kept in this module, and held to the make by an end-to-end test. Taken, for review. | Nothing of the page is seen before the owner's copies (D12), so a finder written today would be a guess, as the hand-made fake is. `fake-from-capture`'s map finds the same place in a copy, for tests alone: the test on its make fails when the two part, or when a later copy changes a shape (L1). | A finder guessed now, as a `log` role: built on nothing. The reader using that map at run time: a tool for tests, over a copy's tree and not the page. |
+| New is what stands after every line given out. Where none of those stands any more, it begins anew and says so. Taken, for review. | Tried: it held with lines taken out at the top, the last one taken out, older ones put back above, and the whole list made anew, with no line twice. It needs no id of Whatnot's, of which a copy keeps none, and no word remembered (D17). Whether Whatnot's chat drops old lines then counts for nothing. | Every element added taken as new: older lines that come back are given twice. Lines known again by their name and words: a guess, a viewer may say a thing twice, and the chat would be kept. |
+| Lines are handed over a word of the page at a time, as `stood` or `came`, each with a number, from one reading for every listener. Taken, for review. | A burst is then one call, and a feature draws once for it (D1). Tried on a page of 40,000 elements with 2,000 lines standing: 500 lines in one turn were one call and under 2 ms; 600 over 60 frames were 60 calls and under 5 ms in all; the first 2,000 took 10 ms. The number lets two features speak of one line with no element handed on ([types.md](types.md#2-behaviour)). `stood` is what a feature needs after a loss, and what one set later needs. | A call for each line: 500 draws for a burst. A reading for each listener: every line read four times once the host is built. A `lost` event of its own: `health` says it already, for every part. |
+| A line's words are the characters of its texts, with white space folded; a picture gives none. Taken, for review. | It is what the seller would read on Whatnot's page, and plain text (D15). How Whatnot's page holds a picture in a line is not seen, and a label of one may be a stranger's words as well. | A picture's label taken as words: to be weighed once the outline shows one in a line. |
+| Proved by unit tests, and end to end on the project's own make; the done-check runs both, and `depends` gains `fake-whatnot` and `fake-from-capture`. Taken, for review. | The rules of reading are a tree and a turn, which jsdom gives. That the shapes are Whatnot's can only be held on the page that the fake draws from the owner's copies, so the build waits for the make (line 6). | Unit tests alone: the shapes proved against the tests' own copy of them. The hand-made fake: a guess, on which no reader is built. |
 
 ## 6. Map
 
-Not designed yet. This section will say where to look when the need
-arises, and what each place is good for: a document and section, a
-shelf file, a source file, the built module to take the pattern
-from. Paths are relative to this doc.
+- [PLAN.md, Decisions](../PLAN.md#decisions): D12 for what a copy
+  keeps, D15 and D17 for a stranger's words, D10 for why the chat
+  stays, D4.
+  [LESSONS.md, the lessons](../LESSONS.md#the-lessons): L1, L4, L5.
+- [ARCHITECTURE.md, "The contract every module meets"](../ARCHITECTURE.md#the-contract-every-module-meets):
+  what a `page-*` module may use, and how it treats text.
+- [page-health.md](page-health.md): `need`, `whole`, `health`, the
+  life that `each` gets, the rule of exactly one, and
+  Presentation's line. [lifecycle.md](lifecycle.md): a life,
+  `watch`. [types.md](types.md): the shape of an event.
+- [fake-from-capture.md](fake-from-capture.md): "The outline",
+  which slice 2 reads before it builds; "The map" for `lines` and
+  the pieces `say`, `join` and `notice`; when two are alike.
+  [page-capture.md](page-capture.md): what a copy keeps of an
+  element.
+- [fake-whatnot.md](fake-whatnot.md): the standard show and its
+  hard lines, a show of a test's own, `remove`, `remake`, `restore`
+  and `rename`, a make, `nowhere`.
+- [page-video.md](page-video.md): the pattern of a reader's doc,
+  and of an end-to-end test with no extension.
+- [quiet-chat.md](quiet-chat.md), [questions.md](questions.md),
+  [polls.md](polls.md), [quiz.md](quiz.md): the listeners.
+- [idea.md](../sources/idea.md): the owner's own words on the
+  "join" messages.
+- [eslint.config.js](../../eslint.config.js): what a `page-*`
+  module may name.
+- `src/page-chat/index.ts`: the face, once the next slice has
+  written it.
 
 ## 7. Open questions
 
-Not designed yet. Each question here will be ready to tap: two to
-four answers with the recommended one first and its reason, whether
-it blocks the build, whether it can be undone later, and who
-answers.
+### When a viewer comes into your show, what does the line in Whatnot's chat say, word for word? The helper tells these lines from real messages by how the line is made and by its words together, and your saved copies of Whatnot's page hold no words, so the builders cannot see them.
+
+- The viewer's name, and then the one word "joined" (recommended):
+  as in "watchfan22 joined", with nothing after it. It is what the
+  builders took from your own words, and one tap if it is right.
+- The viewer's name, "joined", and something after it, as a waving
+  hand or more words: answer with a line exactly as it reads, with
+  everything that comes after the name.
+- Something else: answer in your own words, with a line exactly as
+  it reads in the chat. If there is more than one way such a line
+  reads, give each.
+- Blocks the build: yes
+- Can be undone: yes
+- Decides: the owner
+
+### Before your show is live, is the chat already on Whatnot's page? If it is not there yet, the helper as designed cannot find it, and after five seconds its notice reads: "Off: the chat. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it." The line goes by itself once the chat is there.
+
+- The chat is there before I go live (recommended): then the line
+  shows only when something is wrong, and nothing needs to change.
+- The chat comes only once I am live, and the line may show until
+  then: the helper cannot tell "not there yet" from "Whatnot
+  changed its page", so it says the same for both and never stays
+  silent about a break. Before you go live you read the line for a
+  while with nothing wrong.
+- The chat comes only once I am live, and the helper should say
+  nothing until the chat has been there once: no line before the
+  show. Should Whatnot change its page so that the helper never
+  finds the chat, you see an empty chat and no word why.
+- Blocks the build: no
+- Can be undone: yes
+- Decides: the owner
 
 ## 8. Built
 
-Nothing yet. Each slice will leave one short entry: what landed,
-what the build settled that the design had not, the measured
-figures, and `affects:` any other module whose ground it changed.
+**1, the design of page-chat (2026-12-23).** Every section written,
+from the owner's words on the shelf, D12 and D15, the designs of
+`page-health`, `lifecycle`, `types`, `fake-whatnot`,
+`fake-from-capture`, `page-capture` and `page-video`, and the stubs
+of the four listeners. No copy is in `captures/` yet, so nothing of
+Whatnot's chat was seen: the finder and the shapes are slice 2's,
+from the outline (line 6). No code landed. The rules of reading
+were first tried outside the repository, in Chromium 159 with
+Playwright 1.63.0, by a throwaway reader on a made-up page of
+40,674 elements whose chat held 2,000 lines. Beyond the figures
+under Decisions: 500 lines added one by one in a turn were one word
+of the page, and under 5 ms; a message that read `joined` was a `say`,
+the join beside it a `join`, and a join's shape with the word
+`followed` a `notice`; a message of markup came as its own
+characters and added no element; each case of line 5 came out as
+that line has it. Acceptance went from four draft lines to seven:
+the four are lines 1 to 4, made observable, and lines 5 to 7 hold
+what the design added. `depends` gained `fake-whatnot` and
+`fake-from-capture`, the done-check the end-to-end tests, and
+`sources` the owner's idea. Five lines of `docs/QUEUE.md` were
+put right, and four went there.
