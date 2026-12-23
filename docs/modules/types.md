@@ -10,7 +10,7 @@ files: [src/types/**, e2e/types/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/types/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of types", size: S, state: landed}
   - {id: 2, kind: build, title: "the result, the messages and the events", size: S, state: landed}
