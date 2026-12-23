@@ -9,7 +9,7 @@ files: [src/page-post/**, e2e/page-post/**]
 sources: [docs/sources/chat-box-note.md]
 connectors: []
 done_check: "pnpm -s unit src/page-post/ && pnpm -s e2e e2e/page-post/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of page-post", size: S, state: landed}
   - {id: 2, kind: build, title: "posting a line and seeing it land", size: M, state: todo}
@@ -175,18 +175,27 @@ type NotPosted =
 - A unit test of a feature gives a stand-in for `poster`, which answers
   with each reason, those of the guard among them.
 
-**What it asks of others,** before slice 2 can start; each is given by
-a look of that module:
+**What it asks of others,** before slice 2 can start. A look of each has
+taken it up, as a slice of its own in phase 3:
 
-- Of `fake-from-capture`: on the page, beside `box`, a spot `send` for
-  the send button and `send-word` for its word, where a copy shows them,
-  if need be from a copy with words in the box.
-- Of `fake-whatnot`: a box that takes a line, and its button. A press of
-  the button, or Enter where there is none, puts the line in the chat as
-  a `say` of the seller's and empties the box. The box is a field or an
-  editable element, as the make has it. A test can hold the line back or
-  have it refused, have the box not take the words, take the button
-  away, and ask which lines were posted.
+- Of `fake-from-capture`, its slice 5 ("The send button"): in the make
+  and the outline, beside `box`, a spot `send` for the send button and
+  `send-word` for its word. They come from the latest copy alone, those with
+  a menu or form open left out, and it has to show all else that the map
+  has too, the list of sales among it: the second open question asks for
+  such a copy. That slice lands also with no button in the make. Where
+  the owner sends with Enter alone, that is as it should be. Where the
+  owner says that there is a button, slice 2 waits for one more slice
+  there (line 8, `docs/QUEUE.md`).
+- Of `fake-whatnot`, its slice 7 ("Posting a line"): a box that takes a
+  line, and its button. That is switched off while the box is blank on
+  the hand-made page, and in a make only where the copy has it switched
+  off, which one with words in the box may not. A whole
+  press of it, or Enter where the make has no `send`, puts the line in
+  the chat as a `say` of the seller's and empties the box. A test holds
+  the line back or has it refused with `posting`, has the box not take
+  the words with `ignore`, takes the button away with `remove`, and asks
+  with `posts` which lines were posted.
 
 ## Presentation
 
@@ -207,7 +216,8 @@ tests make in the shapes that the outline shows. jsdom lacks
 the two classes that a `paste` is made of (`ClipboardEvent` and
 `DataTransfer`): should the box be editable, the tests bring small
 stand-ins for them, and each case is proved on a box that takes the
-`paste` and on one that does not. Where a line
+`paste` and on one that does not. The fake's box takes none, so end to
+end the words go in by the second way. Where a line
 says so, it is proved too end to end in `e2e/page-post/`, set up as
 [page-run's](page-run.md#4-acceptance) tests are: no extension, behind
 `nowhere`, the project's own make in the fake, a bundle in a world of
@@ -223,7 +233,7 @@ button is not among line 5's cases. The build names each test's file.
 5. Where it cannot post, it does nothing and says why. With no box, and with two: `off`. With the chat not whole: `unread`. With other words in the box: `filled`, and they stand as they were. With a line one character longer than the field's `maxLength`: `long`, with that number; one just as long goes. With a box that changes the words or does not take them, and with no button, two, one of another word, or one that stays switched off: `stuck` at one second. In each nothing was pressed. Where the box's part or the chat is lost between the words and the last press, `off` or `unread`; where the words in the box change or the button goes, `stuck`; and the last press is not made. End to end: with the fake's button taken away, `stuck`, and the fake says that nothing was posted. Proved by a test of each.
 6. Before the last press it leaves Whatnot's page as it was. Ended after the words were put in, by `stuck`, by the guard's `slow` and by "Stop everything", the box is empty a turn later; words that someone else put there meanwhile stay. After the last press, with an answer or without one, it touches nothing. Words of its own that stand there after a `notConfirmed` are replaced by the next line, which goes alone, also when another poster sends it and the first one's life has ended. When the life ends, the promise settles, and the module has no observer and no timer set. Proved by a test of each; the stop end to end too.
 7. The seller hears when posting is off, and only then. With no box on the page, `health` hears `post` off at five seconds of the clock, with its line as Presentation has it, word for word, and hears it back within a second of the box being there. With a box and no button it never does. After the life has ended no line names it. Proved by a test of each.
-8. It drives Whatnot's real page. Slice 2 first reads `fakes/captured/outline.txt`, `make.json` and the owner's answers, and its entry under Built says by what it knows the box and the button, which kind the box is, and whether an emoji is a picture in the chat. It builds where `page-chat` is built, the two fakes give what is asked of them, and the box, and the button where the owner says there is one, can be told by shape and word. Otherwise it builds nothing and reports the slice blocked. That Whatnot takes the words and the press, no test can show: it is the owner's try that ends phase 3. By hand.
+8. It drives Whatnot's real page. Slice 2 first reads `fakes/captured/outline.txt`, which names `box`, `send` and `send-word` at their lines, `make.json` and the owner's answers, and its entry under Built says by what it knows the box and the button, which kind the box is, and whether an emoji is a picture in the chat. It builds where `page-chat` is built, the two fakes' slices are in, the make has `box`, and where the owner says there is a button `send` and `send-word` too, and the box and that button can be told by shape and word. Otherwise it builds nothing and reports the slice blocked. That Whatnot takes the words and the press, no test can show: it is the owner's try that ends phase 3. By hand.
 
 ## 5. Decisions
 
@@ -263,8 +273,9 @@ them: that is the open questions'.
 - [screen.md](screen.md): "The two screens", for what lies over
   Whatnot's page.
 - [fake-from-capture.md](fake-from-capture.md): "The outline", which
-  slice 2 reads first, and `box` in "The map".
-  [fake-whatnot.md](fake-whatnot.md): what the fake answers a press.
+  slice 2 reads first, `box` in "The map", and "The send button".
+  [fake-whatnot.md](fake-whatnot.md): "Posting a line", for what the
+  fake answers a press.
 - [chat-box.md](chat-box.md): the first to send a line, and words each
   reason. [spot-watch.md](spot-watch.md): sends a confirmed blurb.
   [approved-words.md](approved-words.md): brings the second kind of line.
@@ -289,13 +300,16 @@ them: that is the open questions'.
 - Can be undone: yes
 - Decides: the owner
 
-### Is there a saved copy of Whatnot's page in the project that was made while a few words stood in the chat box, not yet sent? The button that sends may show only then, and the builders know Whatnot's page only from your copies. The copy does not keep the words themselves.
+### Is the newest saved copy of Whatnot's page in the project one that you made late in a show, with a few words in the chat box, not yet sent, and your sales on the screen? Copies with a menu or form open do not count here. The button that sends may show only while words stand there. The builders' test page is made from the newest copy that counts, so that one has to show all of it. It does not keep the words themselves.
 
-- Yes, it is in (recommended): type a few words in the chat box, press
-  Capture, and add the file as you did the others. Answer this once a
-  conversation has told you that the file is in the project.
+- Yes, it is in (recommended): late in a show, with no menu or form
+  open, type a few words in the chat box, press Capture, and hand the
+  file over as you did the others. Where Whatnot lists your sales, have
+  the list in sight: the same copy then serves for reading them. Answer
+  this once a conversation has told you that the file is in the project.
 - It is not needed, the button is there all the time, or there is none:
-  the copies you have saved then show all there is to see.
+  the newest copy with no menu or form open then shows all there is to
+  see.
 - Not yet: this part waits, and with it the box to type in on the
   helper's screen. Without it the helper would press a button on your
   live show by a guess.
@@ -335,3 +349,12 @@ to eight: the four are lines 1 to 4, made observable, and lines 5 to 8
 hold what the design added.
 
 affects: fake-from-capture, fake-whatnot
+
+**A look (2026-12-23),** after `fake-from-capture`'s looks and
+`fake-whatnot`'s, with no trial. Both took up what this design asks, as
+slices 5 and 7, and Interface says what each gives. New to this design:
+the copy with words in the box has to be the newest, but for those with
+a menu or form open, and to show the rest too, which the second open
+question now asks for; the make may come without the button, and where
+the owner says there is one, slice 2 then reports itself blocked (line
+8); and the fake's box takes no `paste`.

@@ -32,7 +32,7 @@ again.
 | [`run-sheet`](modules/run-sheet.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`status-block`](modules/status-block.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`stop-all`](modules/stop-all.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `screen`, `run-sheet`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`page-post`](modules/page-post.md) | page-actor | designed, to be looked over | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`page-post`](modules/page-post.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`chat-box`](modules/chat-box.md) | feature | stub | 3 | `page-post`, `screen` | 0 of 2 |
 | [`log-store`](modules/log-store.md) | background | stub, to be looked over | 3 | `types`, `router` | 0 of 3 |
 | [`show-log`](modules/show-log.md) | feature | stub, to be looked over | 3 | `log-store`, `page-chat`, `page-lineup`, `page-auction`, `page-sales`, `store`, `screen` | 0 of 3 |
@@ -76,12 +76,12 @@ again.
 
 ## Now
 
-`page-post` look: the look over its design, which another slice's work
-affected (design, S).
+`chat-box` 1: the design of chat-box (design, S).
 
 ## Next
 
-`chat-box` 1: the design of chat-box (design, S), once that has landed.
+`log-store` 1: the design of log-store (design, S), once that has
+landed.
 
 ## Parked
 
