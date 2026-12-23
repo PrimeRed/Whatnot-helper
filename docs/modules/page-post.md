@@ -288,6 +288,8 @@ them: that is the open questions'.
 
 ### When you write in your show's chat on your computer, how do you send the line? The helper will do the same for you, and finds a button by the words on it.
 
+Decided: Only with Enter, by the owner, 23 December 2026.
+
 - With a button beside the box (recommended): answer with the word on
   it, or what the picture on it looks like and the word that shows when
   the mouse rests on it. Choose this too if both the button and Enter
@@ -318,6 +320,9 @@ them: that is the open questions'.
 - Decides: the owner
 
 ### Before your show is live, can you already type in Whatnot's chat box? If the box is not there yet, the helper's notice reads after five seconds: "Off: posting in the chat. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it." The line goes by itself once the box is there.
+
+Decided: Yes, the box is there before I go live, by the owner, 23
+  December 2026.
 
 - Yes, the box is there before I go live (recommended): the line then
   shows only when something is wrong, and nothing needs to change. You

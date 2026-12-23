@@ -352,6 +352,8 @@ among them: that is the open questions'.
 
 ### When nothing is on sale, is the button that starts an auction there on your products all the time, also before you go live? When the helper cannot find it for five seconds, its notice reads: "Off: starting an auction. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it."
 
+Decided: All the time, by the owner, 23 December 2026.
+
 - All the time (recommended): the line then shows only when something
   is wrong, and nothing needs to change.
 - Only once I am live: before that you read the line for a while with
