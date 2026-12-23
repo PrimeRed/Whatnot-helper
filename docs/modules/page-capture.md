@@ -1,6 +1,6 @@
 ---
 module: page-capture
-state: building
+state: built
 approved: 2026-12-22
 kind: page-reader
 phase: 1
@@ -16,7 +16,7 @@ slices:
   - {id: 2, kind: build, title: "the scrubber: structure kept, every text replaced", size: M, state: landed}
   - {id: 3, kind: build, title: "the capture button and the saved file", size: S, state: landed}
   - {id: 4, kind: build, title: "its tests hold under the helper's screen", size: S, state: landed}
-  - {id: 5, kind: build, title: "a menu open at the press is in the copy", size: S, state: todo, phase: 2}
+  - {id: 5, kind: build, title: "a menu open at the press is in the copy", size: S, state: landed, phase: 2}
 ---
 
 # page-capture: a copy of Whatnot's page, structure only
@@ -112,14 +112,14 @@ Chrome, all within the press, and the box says what happened
 nothing (D16): tried without that, each one started a download.
 
 By mouse the copy is of the page as the button goes down, and is
-handed to Chrome at the click (slice 5; until then both are at the
-click). The helper hears it at the window, before any listener of
-Whatnot's but one set there, to hear first, before the helper
-started. So a menu that closes at a press elsewhere is in the copy,
-open. A press let go elsewhere saves nothing, and what it made is
-dropped at the next press or with the life. A press by key makes the copy at
-the click, and so never takes an earlier one's. Nothing the
-seller sees or does changes.
+handed to Chrome at the click. The helper hears it at the window,
+before any listener of Whatnot's but one set there, to hear first,
+before the helper started. So a menu that closes at a press
+elsewhere is in the copy, open. A press let go elsewhere saves
+nothing, and what it made is dropped at the next press or with the
+life. A press by key makes the copy at the click, and so never takes
+an earlier one's. The box says what happened at the click, and not
+before: also where the making failed as the button went down.
 
 It has failed where the answer is `unclean`, and where anything
 threw on the way. What was thrown is handed to the browser as an
@@ -299,7 +299,7 @@ over its seat, and without it):
 8. The saved copy of the fake's show holds nothing of the show. With the standard show at 0:40, under the file's top: no `who`, no `text`, no item, no title and no seller's name of `standard`, and neither of `planted`. `cleanCapture`, the project's own check, finds nothing in the file. Read back as XML it has one `video` and no element of the helper's. With a form added whose fields are named `attributes`, `childNodes`, `localName` and `id`, which Chromium lets stand in for the form's own and jsdom does not (tried), and a `label` that points to one: the copy has the form, its four fields, and the label with its pointer. Proved by a test of each, in `e2e/page-capture/nothing-real.spec.ts`.
 9. The box says what happened, and leaves with the show's page. While it waits, the button is in the bottom left corner: whole within the left half and the lowest tenth of the window. It is reached by Tab, and the accessibility check finds nothing in the box (D18). After a move to the other screen no element of the helper's is in the page, and back on the live screen there is one `Capture` button. The line after a copy goes after ten seconds, and at the next press: by a unit test. When the making throws, as when the test takes the blob away from the script's own world: the fault's line shows until the next press, nothing is saved, the error reaches the `error` event of the script's own world, uncaught, and Whatnot's own world sees none. Where the answer is `unclean`, the same line shows and Chrome is handed nothing: by a unit test. Proved by a test of each, in `e2e/page-capture/box.spec.ts` and `src/page-capture/button.test.ts`.
 10. The button stands where it is told to. Handed a seat that the test made, the part puts its button into the seat's place, and no box is in the page; `FindSeat` was called once, with the part's life and the button's styles. After a press the line of a copy was said once, as `news`, and is taken back after ten seconds or at the next press; a failure's was said as a `fault`, and is taken back at the next press. `scrub` is given what the seat's `own` gives at the press. With no way to a seat, and with one that gives none, the box stands, and shows the same lines under its button. When the life ends, the seat's place is empty again. Proved by a test of each, in `src/page-capture/button.test.ts`.
-11. A menu open at a mouse's press is in the copy (slice 5). On the fake's live screen the test opens a menu of its own by a script, so that the line can hold beneath the helper's screen too, once for each way of closing it: at the pointer's going down, heard first at the window by a listener set as the menu opened; and at the mouse's going down, heard at the document. After a press of `Capture` by mouse the menu is gone from the page, and the one file saved has it, with its lines. The file is named after the time the button went down. A button that goes down on `Capture` and up elsewhere saves nothing; after it, with a text added to the page, Enter on the button saves a copy that has that text. The right button and a script's own events save nothing. Lines 7 to 10 hold as before. Proved by a test of each, in `e2e/page-capture/menu.spec.ts`.
+11. A menu open at a mouse's press is in the copy. On the fake's live screen the test opens a menu of its own by a script, so that the line can hold beneath the helper's screen too, once for each way of closing it: at the pointer's going down, heard first at the window by a listener set as the menu opened; and at the mouse's going down, heard at the document. After a press of `Capture` by mouse the menu is gone from the page, and the one file saved has it, with its lines. The file is named after the time the button went down. A button that goes down on `Capture` and up elsewhere saves nothing; after it, with a text added to the page, Enter on the button saves a copy that has that text. The right button and a script's own events save nothing. Lines 7 to 10 hold as before. Proved by a test of each, in `e2e/page-capture/menu.spec.ts`.
 
 ## 5. Decisions
 
@@ -423,9 +423,7 @@ Decided: Yes, in the corner's row on both screens, with its messages
 
 ## 8. Built
 
-Built on 2026-12-23, in three build slices after the design of
-2026-12-22 and two looks at it, the second set off by `screen`'s
-design. The third build slice, `page-capture` 4, changed two tests
-alone. What they settled is in the sections above. A third look that
-day, after `page-run` 1, added slice 5, which is not built yet.
-affects: screen, shell
+Built on 2026-12-23, in four build slices after the design of
+2026-12-22 and three looks at it. The last, `page-capture` 5, has a
+menu that is open at a mouse's press in the copy, as `page-run` asked.
+What they settled is in the sections above.

@@ -34,32 +34,52 @@ export function standInForChrome(version = '0.1.0'): Saved[] {
 
 export type Started = {
   life: Life;
-  /** Calls what a real press of the button calls. */
+  /** Calls what a real press of the button by key calls. */
   press: () => void;
+  /** Calls what a mouse's button calls as it goes down on the button, and gives what its click calls. */
+  down: () => () => void;
   /** Ends the life. */
   stop: Stop;
 };
 
 /** Starts the part, on the real `lifecycle`. */
 export function started(seat?: FindSeat): Started {
-  const heard: ((event: Event) => void)[] = [];
+  const heard: { type: string; handler: (event: Event) => void }[] = [];
+  const on: EventTarget[] = [];
   let life: Life | undefined;
   const stop = start((real, address) => {
     // A listener is set as ever, and kept for `press`.
     life = Object.assign(Object.create(real) as Life, {
       listen(target: EventTarget, type: string, handler: (event: Event) => void) {
-        if (type === 'click') heard.push(handler);
+        heard.push({ type, handler });
+        // The button is what hears the click.
+        if (type === 'click') on.push(target);
         return real.listen(target, type, handler);
       },
     });
     capture(seat)(life, address);
   });
   if (!life) throw new Error('no life was started');
+  /** Calls each listener of a type with an event that is real, as far as the part can tell. */
+  const happen = (type: string, detail: number) => {
+    const real = Object.create(new MouseEvent(type, { detail }), {
+      isTrusted: { value: true },
+      button: { value: 0 },
+      detail: { value: detail },
+      composedPath: { value: () => on },
+    }) as MouseEvent;
+    for (const one of heard) if (one.type === type) one.handler(real);
+  };
   return {
     life,
     press() {
-      const real = Object.create(new MouseEvent('click'), { isTrusted: { value: true } }) as MouseEvent;
-      for (const handler of heard) handler(real);
+      happen('click', 0);
+    },
+    down() {
+      happen('pointerdown', 0);
+      return () => {
+        happen('click', 1);
+      };
     },
     stop,
   };

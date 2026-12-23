@@ -1,5 +1,7 @@
 // The Capture button: one real press of it makes one copy and hands
-// one file to Chrome (D12).
+// one file to Chrome (D12). By mouse the copy is made as the button
+// goes down, before a menu that is open on the page hears the press
+// and closes.
 import type { Stop } from '@/lifecycle';
 import type { PagePart } from '@/shell';
 import type { Result } from '@/types';
@@ -51,12 +53,24 @@ export function capture(findSeat?: FindSeat): PagePart {
       button.remove();
     });
 
+    // What the last press made as it went down, until its click.
+    let atDown: Made | undefined;
+    // At the window, to hear it before the page does.
+    life.listen(window, 'pointerdown', (event) => {
+      if (!event.isTrusted) return;
+      const onButton = event.button === 0 && event.composedPath().includes(button);
+      atDown = onButton ? copyPage(seat) : undefined;
+    }, { capture: true });
+
     let takeBack: Stop = () => undefined;
     life.listen(button, 'click', (event) => {
       // One that the page's own script makes is no press (D16).
       if (!event.isTrusted) return;
       takeBack();
-      const made = copyPage(seat);
+      // A press by key counts no clicks, and nothing went down for it.
+      const byKey = event.detail === 0;
+      const made = handOver((byKey ? undefined : atDown) ?? copyPage(seat));
+      atDown = undefined;
       if (!made.ok) {
         takeBack = seat.say('fault', FAILED);
         return;
@@ -71,12 +85,22 @@ export function capture(findSeat?: FindSeat): PagePart {
   };
 }
 
-/** Copies the page and saves the file, or nothing of it. It never throws. */
-function copyPage(seat: Seat): Result<CaptureFile, { kind: 'unclean' } | { kind: 'threw' }> {
+type Made = Result<CaptureFile, { kind: 'unclean' } | { kind: 'threw' }>;
+
+/** Copies the page as it stands, and makes the file. It never throws. */
+const copyPage = (seat: Seat): Made =>
+  caught(() => fileOf(scrub(document.documentElement, seat.own()), new Date(), chrome.runtime.getManifest().version));
+
+/** Hands Chrome the file, where there is one. It never throws. */
+const handOver = (made: Made): Made =>
+  caught(() => {
+    if (made.ok) save(made.value);
+    return made;
+  });
+
+function caught(make: () => Made): Made {
   try {
-    const file = fileOf(scrub(document.documentElement, seat.own()), new Date(), chrome.runtime.getManifest().version);
-    if (file.ok) save(file.value);
-    return file;
+    return make();
   } catch (fault) {
     // For the browser to show, in the script's own world.
     reportError(fault);
