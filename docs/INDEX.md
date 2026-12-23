@@ -17,7 +17,7 @@ again.
 | [`page-capture`](modules/page-capture.md) | page-reader | built | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 3 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 2 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed, to be looked over | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
-| [`page-health`](modules/page-health.md) | page-reader | approved | 2 | `types`, `lifecycle` | 1 of 2 |
+| [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`screen`](modules/screen.md) | screen | approved, to be looked over | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 3 |
 | [`page-chat`](modules/page-chat.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
@@ -76,12 +76,13 @@ again.
 
 ## Now
 
-`page-health` 2: the checks and their plain report (build, S).
+`fake-from-capture` look: the look over its design, which another
+slice's work affected (design, S).
 
 ## Next
 
-`fake-from-capture` look: the look over its design, which another
-slice's work affected (design, S), once that has landed.
+`fake-from-capture` 2: the fake's pages made from the saved copies
+(build, M), once that has landed.
 
 ## Parked
 
