@@ -1,6 +1,6 @@
 ---
 module: page-capture
-state: built
+state: building
 approved: 2026-12-22
 kind: page-reader
 phase: 1
@@ -10,12 +10,13 @@ files: [src/page-capture/**, e2e/page-capture/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-capture/ && pnpm -s e2e e2e/page-capture/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of page-capture", size: S, state: landed}
   - {id: 2, kind: build, title: "the scrubber: structure kept, every text replaced", size: M, state: landed}
   - {id: 3, kind: build, title: "the capture button and the saved file", size: S, state: landed}
   - {id: 4, kind: build, title: "its tests hold under the helper's screen", size: S, state: landed}
+  - {id: 5, kind: build, title: "a menu open at the press is in the copy", size: S, state: todo, phase: 2}
 ---
 
 # page-capture: a copy of Whatnot's page, structure only
@@ -110,6 +111,16 @@ Chrome, all within the press, and the box says what happened
 (Presentation). A press that the page's own script makes does
 nothing (D16): tried without that, each one started a download.
 
+By mouse the copy is of the page as the button goes down, and is
+handed to Chrome at the click (slice 5; until then both are at the
+click). The helper hears it at the window, before any listener of
+Whatnot's but one set there, to hear first, before the helper
+started. So a menu that closes at a press elsewhere is in the copy,
+open. A press let go elsewhere saves nothing, and what it made is
+dropped at the next press or with the life. A press by key makes the copy at
+the click, and so never takes an earlier one's. Nothing the
+seller sees or does changes.
+
 It has failed where the answer is `unclean`, and where anything
 threw on the way. What was thrown is handed to the browser as an
 uncaught error of the script's own world, which Whatnot's page does
@@ -140,13 +151,12 @@ Once the helper has a screen, the button stands in that screen's
 the notice, as the owner answered the third open question
 ([screen](screen.md#2-behaviour)). The slice of `screen` that puts
 the screen on the list of the page's parts hands its seat to this
-part there, in the same landing: the box is then never under the
-lifted screen, and nothing in `src/page-capture/` changes. Where
+part in the same landing: the box is never under the lifted screen,
+and nothing in `src/page-capture/` changes. Where
 `screen` gives no place, the box stands as before. Whichever it is,
 the button and its line leave with the life. On the helper's screen
 the line makes the video a little smaller for as long, as any line
-of the notice does: Whatnot's page can see that of its `video`, and
-it is `screen`'s doing, not the press's.
+of the notice does, which Whatnot's page can see.
 
 **What it leaves to others.**
 
@@ -156,6 +166,10 @@ it is `screen`'s doing, not the press's.
   `fake-from-capture`.
 - The words on Whatnot's page, of which a copy has none (D12):
   `docs/QUEUE.md`.
+- A menu that closes as the mouse leaves it is gone before the press,
+  and one closed by such an early listener may be (not tried).
+  Where Whatnot's page has lifted a dialog of Chrome's own, no press
+  reaches the button (tried, as the first): `docs/QUEUE.md`.
 - Handing over the seat in `screen`'s `tools` and notice: `screen`'s,
   in the slice that starts it.
 
@@ -246,7 +260,7 @@ seat has it, the first as `news` and the second as a `fault`.
 
 Lines 1 to 6 are proved by unit tests in `src/page-capture/`, in
 jsdom, on pages the tests make, and so are line 10 and what line 9
-leaves to a unit test. Lines 7 to 9 are proved by end-to-end tests
+leaves to a unit test. Lines 7 to 9 and 11 are proved by end-to-end tests
 in `e2e/page-capture/`, on the built extension through `shell`'s
 `loaded`, on the fake's live screen, to which a test adds what its
 line needs. jsdom makes no real press and saves nothing (tried): the
@@ -285,13 +299,14 @@ over its seat, and without it):
 8. The saved copy of the fake's show holds nothing of the show. With the standard show at 0:40, under the file's top: no `who`, no `text`, no item, no title and no seller's name of `standard`, and neither of `planted`. `cleanCapture`, the project's own check, finds nothing in the file. Read back as XML it has one `video` and no element of the helper's. With a form added whose fields are named `attributes`, `childNodes`, `localName` and `id`, which Chromium lets stand in for the form's own and jsdom does not (tried), and a `label` that points to one: the copy has the form, its four fields, and the label with its pointer. Proved by a test of each, in `e2e/page-capture/nothing-real.spec.ts`.
 9. The box says what happened, and leaves with the show's page. While it waits, the button is in the bottom left corner: whole within the left half and the lowest tenth of the window. It is reached by Tab, and the accessibility check finds nothing in the box (D18). After a move to the other screen no element of the helper's is in the page, and back on the live screen there is one `Capture` button. The line after a copy goes after ten seconds, and at the next press: by a unit test. When the making throws, as when the test takes the blob away from the script's own world: the fault's line shows until the next press, nothing is saved, the error reaches the `error` event of the script's own world, uncaught, and Whatnot's own world sees none. Where the answer is `unclean`, the same line shows and Chrome is handed nothing: by a unit test. Proved by a test of each, in `e2e/page-capture/box.spec.ts` and `src/page-capture/button.test.ts`.
 10. The button stands where it is told to. Handed a seat that the test made, the part puts its button into the seat's place, and no box is in the page; `FindSeat` was called once, with the part's life and the button's styles. After a press the line of a copy was said once, as `news`, and is taken back after ten seconds or at the next press; a failure's was said as a `fault`, and is taken back at the next press. `scrub` is given what the seat's `own` gives at the press. With no way to a seat, and with one that gives none, the box stands, and shows the same lines under its button. When the life ends, the seat's place is empty again. Proved by a test of each, in `src/page-capture/button.test.ts`.
+11. A menu open at a mouse's press is in the copy (slice 5). On the fake's live screen the test opens a menu of its own by a script, so that the line can hold beneath the helper's screen too, once for each way of closing it: at the pointer's going down, heard first at the window by a listener set as the menu opened; and at the mouse's going down, heard at the document. After a press of `Capture` by mouse the menu is gone from the page, and the one file saved has it, with its lines. The file is named after the time the button went down. A button that goes down on `Capture` and up elsewhere saves nothing; after it, with a text added to the page, Enter on the button saves a copy that has that text. The right button and a script's own events save nothing. Lines 7 to 10 hold as before. Proved by a test of each, in `e2e/page-capture/menu.spec.ts`.
 
 ## 5. Decisions
 
 Each was taken by a helper, and each can be undone later: at the
-design on 2026-12-22 but for the last three, on 2026-12-23: that of
-the button's seat at a look, and those of the counts and of the
-box's look at the build. What a
+design on 2026-12-22 but for the last four, on 2026-12-23: those of
+the button's seat and of the mouse's press each at a look, and those
+of the counts and of the box's look at the build. What a
 person reads, and where the button sits, is not among them: those
 the owner settled, under Open questions.
 
@@ -308,6 +323,7 @@ the owner settled, under Open questions.
 | The button takes its seat from outside. `screen` is not in `depends`, and no slice is added for the move. Taken, for review, on 2026-12-23. | `screen` stands on this module already, by way of `page-video` and `fake-from-capture`: naming it in `depends` closes a ring, in which the kit starts nothing (tried on its planner). Higher code hands in the place, as with `store`'s `shut` in [shell](shell.md#5-decisions). The move and the screen then land together, with no order to keep. | A slice of its own between `screen`'s 2 and 3, as `screen`'s design first had it: with no `depends` to hold it, the kit hands it out as phase 2 starts, before there is a place to fill (tried). `screen` drawing the button: this module's words in two places. |
 | The counts take in what lies inside a part that is left out, by name alone, and a picture counts only where the copy has its place. Taken, for review, on 2026-12-23. | The file's top says what was taken out, and a drawing's inside was. A picture's line there says that its place is kept. | Counting a left-out part as one: the top would say less than was taken. |
 | The button and its line are white on near black, 13 px, 12 px from the corner, over all of Whatnot's page, and a failure's line looks as a copy's does. Taken, for review, on 2026-12-23. | It reads on whatever lies under it, as no builder has seen the page. The words tell the two lines apart. | A red ground for a failure: it is `screen`'s notice that gives a fault its colour, and the box is there only until then. |
+| By mouse the copy is made as the button goes down, heard first at the window, and saved at the click. Taken, for review, on 2026-12-23. | `page-run` needs a copy with a product's menu open. Tried on the built helper with 13 menus and forms, those of Radix and Headless UI among them: made at the click, four were in the copy open; made so, eleven. The button's own listener came too late for one that closes at the window. | A key for it: one to learn, which Whatnot's page hears too. A copy some seconds after the press: a new line to read. Saving at once: a press let go elsewhere saves a file. |
 
 ## 6. Map
 
@@ -336,6 +352,8 @@ the owner settled, under Open questions.
 - [screen.md](screen.md#3-interface): `fill`, `notice` and `own`,
   which a seat is made of. [page-video.md](page-video.md#2-behaviour):
   the mark and the `popover` it sets on the `video`.
+- [page-run.md](page-run.md#3-interface): "What it asks of others",
+  why a menu must be in a copy.
 - [try-capture.md](try-capture.md) presses the button first, and
   [fake-from-capture.md](fake-from-capture.md) reads a copy first.
 - [eslint.config.js](../../eslint.config.js): what a `page-*`
@@ -408,5 +426,6 @@ Decided: Yes, in the corner's row on both screens, with its messages
 Built on 2026-12-23, in three build slices after the design of
 2026-12-22 and two looks at it, the second set off by `screen`'s
 design. The third build slice, `page-capture` 4, changed two tests
-alone. What they settled is in the sections above.
+alone. What they settled is in the sections above. A third look that
+day, after `page-run` 1, added slice 5, which is not built yet.
 affects: screen, shell
