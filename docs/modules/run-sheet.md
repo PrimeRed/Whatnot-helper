@@ -1,6 +1,7 @@
 ---
 module: run-sheet
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 3
 order: 6
@@ -430,6 +431,8 @@ Decided: All that you have filled in, the starting bid too, by the
 - Decides: the owner
 
 ### When nobody bids on a product, what should "Run next" run after it? On Whatnot such a product stays on top of your list.
+
+Decided: The same one again, by the owner, 23 December 2026.
 
 - The one after it (recommended): the show moves on, and the product
   stays in your list. When all the others have had their turn, it
