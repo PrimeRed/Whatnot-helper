@@ -112,6 +112,21 @@ describe('9. the box says what happened', () => {
     expect(line()).toMatch(/^Copy made: /);
   });
 
+  it('when the making throws as the mouse goes down, says so at the click', () => {
+    const faults = uncaught();
+    const { find, seat, said } = aSeat();
+    const { down } = run(find);
+    const fault = new Error('no element is given');
+    vi.spyOn(seat, 'own').mockImplementationOnce(() => {
+      throw fault;
+    });
+    const click = down();
+    expect([said, saved]).toEqual([[], []]);
+    click();
+    expect(said).toEqual([{ tone: 'fault', line: FAILED, back: 0 }]);
+    expect([saved, faults]).toEqual([[], [fault]]);
+  });
+
   it("does nothing at a press that the page's script makes", () => {
     run();
     (inBox('button') as HTMLButtonElement).click();
