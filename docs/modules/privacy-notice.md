@@ -2,8 +2,8 @@
 module: privacy-notice
 state: stub
 kind: page
-phase: 7
-order: 2
+phase: 8
+order: 3
 depends: [settings]
 files: [src/privacy-notice/**, e2e/privacy-notice/**]
 sources: []
@@ -39,7 +39,7 @@ Draft. The design makes each line observable and says how it is
 proved: a test, a trial, or by hand.
 
 1. It lists each thing that leaves the computer, and where it goes: Whatnot, the seller's OBS, the AI provider.
-2. It says what is kept, where, and how to delete it, the show log and the viewers' names in it among it (D20).
+2. It says what is kept, where, and how to delete it, the show log and the viewers' names in it among it (D20), and each show's buyers where labels are on (D22).
 3. It is reached from the settings page and from first run.
 
 ## 5. Decisions

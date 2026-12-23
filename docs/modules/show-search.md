@@ -2,7 +2,7 @@
 module: show-search
 state: stub
 kind: feature
-phase: 8
+phase: 9
 order: 2
 depends: [log-store, playback]
 files: [src/show-search/**, e2e/show-search/**]

@@ -7,10 +7,10 @@ phase: 2
 order: 4
 depends: [types, shell, lifecycle, store, page-video, page-health, fake-whatnot]
 files: [src/screen/**, e2e/screen/**]
-sources: [docs/sources/idea.md, docs/sources/sketch-note.md]
+sources: [docs/sources/idea.md, docs/sources/sketch-note.md, docs/sources/video-drag-note.md]
 connectors: []
 done_check: "pnpm -s unit src/screen/ && pnpm -s e2e e2e/screen/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of screen", size: S, state: landed}
   - {id: 2, kind: build, title: "the layout round the vertical video, with its places", size: M, state: todo}
@@ -251,7 +251,7 @@ presses is not among them: those are the open questions.
 | One box, in the bottom left corner of both screens, holds the switch, `stop` and `tools`. Taken, and kept, as the owner answered on 23 December 2026. | "Stop everything" is in sight at all times (D16), and the way back is in one spot. The owner chose that corner for Capture, as free of Whatnot's. | The box at the actions' foot: it moves with a swap, and may cover a control of Whatnot's. |
 | The notice takes room at the top only while it has a line. Taken, and kept, as the owner answered on 23 December 2026. | Nothing covers the video (D8), and a show without faults gives the line no room. | A row kept free all show long. A line over the picture. |
 | The places are a closed list, each with one filler, which brings its own styles. `run` is the half of the actions' side nearest the video. Taken, and kept, as the owner answered on 23 December 2026. | One module lays out (D8), and the type check refuses a name not listed. D8's "nearest the video" then holds by the layout, on either side. | Features that place themselves. A shadow root for each place: the shared look many times over. |
-| The side and the screen last shown are one item of `store`, saved at each change, and the side is swapped by a button on the screen. Taken, and kept, as the owner answered on 23 December 2026. | Line 5 is phase 2's, and `settings` comes in phase 4. A reload in mid-show comes back to the same screen (D1). | The side on the settings page alone. Nothing kept. |
+| The side and the screen last shown are one item of `store`, saved at each change, and the side is swapped by a button on the screen. Taken, and kept, as the owner answered on 23 December 2026. | Line 5 is phase 2's, and `settings` comes in phase 5. A reload in mid-show comes back to the same screen (D1). | The side on the settings page alone. Nothing kept. |
 | Keys pressed in the helper's screen are stopped at its element, and the switch's key is heard at the window. Taken, and kept, as the owner answered on 23 December 2026. | Tried: a listener of the page's on its document then hears none, one set at the window to hear first still does, and the key is heard on both screens. A shortcut of Whatnot's must not fire from a box of the helper's. | Letting them through. |
 | Proved end to end and by unit tests; the done-check runs both; `depends` gains `types`, `store` and `fake-whatnot`. Slice 2 builds `notice` too, and the screen is first started by slice 3. Taken, and kept, as the owner answered on 23 December 2026. | Layout, focus and the lift are Chromium's alone (tried). `page-capture` needs `fill` and `notice` to move, and its box must have moved before the screen is lifted over it. D10 holds at every landing. | The end-to-end tests alone. A screen landed with no way back, or over the Capture button. |
 | `e2e/screen/hands.ts` gives any module's test the helper's screen and the switch. Taken, and kept, as the owner answered on 23 December 2026. | [try-quiet-chat](try-quiet-chat.md#5-decisions) presses the switch, and the owner may yet change its words: held in another module's test, a word would keep a slice of this one from landing. This module's tests use the hands, so one that finds nothing fails here first. | Each test finding them by role and name: the words in two places. |

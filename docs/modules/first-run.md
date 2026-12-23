@@ -2,7 +2,7 @@
 module: first-run
 state: stub
 kind: page
-phase: 7
+phase: 8
 order: 1
 depends: [settings, shell, screen]
 files: [src/first-run/**, e2e/first-run/**]

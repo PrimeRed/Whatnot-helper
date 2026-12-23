@@ -2,7 +2,7 @@
 module: try-host
 state: stub
 kind: walkthrough
-phase: 5
+phase: 6
 order: 9
 depends: [risk-switches, schedules, approved-words, page-post, page-givvy, givvy-loop, polls, quiz]
 files: [e2e/try-host/**]
@@ -15,7 +15,7 @@ slices:
   - {id: 2, kind: build, title: "the walkthrough test", size: S, state: todo}
 ---
 
-# try-host: the fifth phase, walked through
+# try-host: the sixth phase, walked through
 
 ## 1. Purpose
 

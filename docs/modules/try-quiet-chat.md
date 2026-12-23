@@ -117,7 +117,7 @@ try the owner wants.
 | 8 | goes to Whatnot's own screen to write in the chat, and to end the show (D10) | one press each way, and nothing lost on the way back |
 | 9 | after the show, tells a conversation what they saw | the try written down, as line 5 has it |
 
-The helper's screen has no box to type in before phase 5: steps 4
+The helper's screen has no box to type in before phase 3: steps 4
 and 8 are how a seller writes until then. A page that was open
 before the newer helper came is loaded again
 ([shell.md](shell.md#2-behaviour)).
@@ -141,7 +141,7 @@ shows the builders what Whatnot's page has there (D12).
 | a line twice | Whatnot's chat takes lines out and puts them back | whether it was after a visit to Whatnot's own screen |
 | a question that was not listed, or a line listed that asks nothing | `questions`' rule, tried on no real chat before | what kind of line it was, and how often |
 | two questions gone at one press; a line so long that it fills the chat; a scrollbar of Whatnot's beside the helper's screen | each was to be watched for here | that it happened |
-| that they went to Whatnot's own screen often, to write | typing may be wanted before phase 5 | how often, and whether it was in the way |
+| that they went to Whatnot's own screen often, to write | typing may be wanted before phase 3 | how often, and whether it was in the way |
 | Whatnot's page not as ever on its own screen | the helper is in its way (D10). The owner switches the helper off in Chrome's list and loads the page again | what was missing, slow or stuck |
 
 A fault is put right by a change to the helper, and the try goes on

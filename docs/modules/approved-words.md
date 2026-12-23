@@ -2,7 +2,7 @@
 module: approved-words
 state: stub
 kind: feature
-phase: 5
+phase: 6
 order: 3
 depends: [store, settings, page-post]
 files: [src/approved-words/**, e2e/approved-words/**]

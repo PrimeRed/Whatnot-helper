@@ -23,10 +23,11 @@ Whatnot's seller live page, a Chrome tab
 │    router      checks who sent a message, and its shape
 │    store       settings and state, closed to the page's script
 │    secrets     the token, the AI key, OBS's password
-│    log-store   each show's log, until the seller deletes it
+│    log-store   what holds viewers' names: the show logs, the buyers
 │    schedules   alarms that wake it
 │    seller-api  HTTPS to Whatnot's official Seller API
 │    obs-link    a local socket to OBS on the same computer
+│    print-link  to print-helper, a small program of ours that prints
 │    ai-vision   HTTPS to the AI provider, with the seller's key
 │
 └─ the extension's own pages: settings, where secrets go in, and
@@ -41,9 +42,10 @@ Whatnot's seller live page, a Chrome tab
 | Features | Each is one thing the seller sees or presses. A feature never touches Whatnot's page: it asks a `page-*` part. | from `page-*` parts as events; from `store`, by message |
 | `router` | The one door of the background part: it checks the sender and the shape of each message, and refuses the rest (L23). | typed messages from the page's script |
 | `store`, `secrets` | Keep what must outlive a reload, in the seller's browser only (D3). A secret never leaves the background part (D13). | from the router; from the settings page |
-| `log-store` | Keeps each show's log, chat and sales with their times, in the seller's browser only, where the seller has turned it on (D20). | from `show-log`, by message; read by `playback` |
+| `log-store` | Keeps all that holds viewers' names, in the seller's browser only: each show's log (D20) and its buyers (D22). | from `show-log` and `buyers`; read by `playback` |
 | `schedules` | Keeps each timed job as its next time to fire, and wakes on an alarm (L14). | from features, by message |
 | `seller-api`, `obs-link`, `ai-vision` | The three links out, each alone in knowing its far side (L15, L16). | requests from features, by way of the router |
+| `print-helper` | The one part outside Chrome: a small program the seller installs, which prints a picture on a printer that Windows knows (D22). Only `print-link` talks to it. | pictures, from `print-link` |
 
 Nothing of the seller's leaves their computer but to Whatnot, to
 their own OBS and, for the parts that need AI, to the AI provider
@@ -57,7 +59,7 @@ with their own key (D3, D9, D17).
   `e2e/<module>/`, as `*.spec.ts`. A module with a screen also has
   `e2e/<module>/shots.spec.ts`, which saves a picture of each of
   its screens into the folder that `SHOTS_DIR` names. A walkthrough
-  has only `e2e/<module>/`. `shell`
+  has only `e2e/<module>/`. The print helper is in `native/`. `shell`
   alone also owns `src/entrypoints/`, where WXT looks. The fake
   Whatnot page is in `fakes/`. The copies of Whatnot's page that
   the owner saved are in `captures/`: they are the owner's, no

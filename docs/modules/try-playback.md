@@ -2,7 +2,7 @@
 module: try-playback
 state: stub
 kind: walkthrough
-phase: 8
+phase: 9
 order: 4
 depends: [log-store, show-log, playback, show-search, playback-video]
 files: [e2e/try-playback/**]
@@ -15,7 +15,7 @@ slices:
   - {id: 2, kind: build, title: "the walkthrough test", size: S, state: todo}
 ---
 
-# try-playback: the eighth phase, walked through
+# try-playback: the ninth phase, walked through
 
 ## 1. Purpose
 

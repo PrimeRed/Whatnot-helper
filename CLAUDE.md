@@ -58,6 +58,7 @@ A check is quiet when it passes. One part of a check alone:
 - `e2e/<module>/`: a module's end-to-end tests, the walkthroughs
   among them.
 - `fakes/`: the fake Whatnot page that tests run against.
+- `native/`: the print helper, the one part outside Chrome.
 - `captures/`: copies of Whatnot's page that the owner saved on a
   show. The owner's: never change them.
 - `tools/checks/`: the checks of the project's own rules.

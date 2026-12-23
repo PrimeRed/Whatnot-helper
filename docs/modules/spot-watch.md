@@ -2,7 +2,7 @@
 module: spot-watch
 state: stub
 kind: feature
-phase: 6
+phase: 7
 order: 5
 depends: [obs-link, ai-vision, video-cards, page-post, screen]
 files: [src/spot-watch/**, e2e/spot-watch/**]

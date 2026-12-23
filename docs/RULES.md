@@ -17,6 +17,8 @@ how to put things right.
 | Whatnot's page is read or acted on only in a `page-*` module (L1) | `pnpm -s lint` |
 | The network is called only in `seller-api`, `obs-link` and `ai-vision`, and no beacon is sent (D3, D17) | `pnpm -s lint` |
 | The browser's storage is used only in `store` and `secrets`, and in `log-store` for the show log (D20), never synced; `secrets` is imported only by the background part's modules and the settings page (D13, D17) | `pnpm -s lint` |
+| The print program is reached only from `print-link` (D22) | `pnpm -s lint` |
+| The page's script imports of a background module only what asks it by message. What opens storage or a link out is imported by the background part alone (D13) | prose only |
 | A message listener is set only in `router` (L23) | `pnpm -s lint` |
 | A listener, an observer or a timer is set only through `lifecycle` (L23) | `pnpm -s lint` |
 | No text is put into the page as HTML; no `eval` or its kin; no `javascript:` address (D15) | `pnpm -s lint` |

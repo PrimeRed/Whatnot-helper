@@ -2,7 +2,7 @@
 module: ai-vision
 state: stub
 kind: link
-phase: 6
+phase: 7
 order: 3
 depends: [secrets, router, types]
 files: [src/ai-vision/**, e2e/ai-vision/**]

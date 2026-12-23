@@ -2,7 +2,7 @@
 module: obs-panel
 state: stub
 kind: feature
-phase: 6
+phase: 7
 order: 2
 depends: [obs-link, screen, settings, store]
 files: [src/obs-panel/**, e2e/obs-panel/**]

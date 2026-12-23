@@ -3,7 +3,7 @@ module: status-block
 state: stub
 kind: feature
 phase: 3
-order: 6
+order: 7
 depends: [page-auction, screen]
 files: [src/status-block/**, e2e/status-block/**]
 sources: []

@@ -2,7 +2,7 @@
 module: secrets
 state: stub
 kind: background
-phase: 4
+phase: 5
 order: 1
 depends: [store, router]
 files: [src/secrets/**, e2e/secrets/**]

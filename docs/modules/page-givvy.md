@@ -2,7 +2,7 @@
 module: page-givvy
 state: stub
 kind: page-actor
-phase: 5
+phase: 6
 order: 5
 depends: [action-guard, page-health]
 files: [src/page-givvy/**, e2e/page-givvy/**]

@@ -1,11 +1,42 @@
 // @vitest-environment node
 // The checks of the rules, each tried against something that breaks
 // its rule and something that keeps it.
+import { Linter } from 'eslint';
 import { describe, expect, it } from 'vitest';
+import { restrictions } from '../../eslint.config.js';
 import { manifestFindings, remoteCode } from './manifest.mjs';
 import { all, cleanCapture, importsStayHome, listedDependencies, pinnedWorkflow, pnpmGuards, remSizes } from './rules.mjs';
 
+const refused = (code, allowed = {}) =>
+  new Linter().verify(code, [{ languageOptions: { globals: { chrome: 'readonly', browser: 'readonly' } }, rules: restrictions(allowed) }]).length > 0;
+
 describe('the checks of the rules', () => {
+  it.each([
+    'window.fetch(a);',
+    'globalThis.fetch(a);',
+    'new window.WebSocket(a);',
+    'new Image();',
+    'window.localStorage.a = 1;',
+    'window.indexedDB.open(a);',
+    'window.document.body;',
+    'const { storage } = chrome;',
+    'const w = window;',
+    "chrome['storage'];",
+    "window['fetch'](a);",
+    'chrome.runtime.connectNative(a);',
+    'browser.runtime.sendNativeMessage(a, b);',
+  ])('refuses a detour in a feature: %s', (code) => {
+    expect(refused(code)).toBe(true);
+  });
+
+  it('takes what a module is allowed, and what no rule is about', () => {
+    expect(refused('chrome.runtime.connectNative(a);', { print: true })).toBe(false);
+    expect(refused('window.fetch(a);', { network: true })).toBe(false);
+    expect(refused('window.document.body;', { page: true })).toBe(false);
+    expect(refused('chrome.storage.local.get(a);', { storage: true })).toBe(false);
+    expect(refused('browser.runtime.getURL(a); window.innerWidth;')).toBe(false);
+  });
+
   it('refuses a size in rem and takes one in px', () => {
     expect(remSizes('src/screen/screen.css', '.a { margin: 1.5rem; }')).toHaveLength(1);
     expect(remSizes('src/screen/screen.css', '.a { margin: 24px; }')).toHaveLength(0);

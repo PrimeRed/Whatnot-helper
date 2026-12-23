@@ -2,7 +2,7 @@
 module: try-spot-watch
 state: stub
 kind: walkthrough
-phase: 6
+phase: 7
 order: 6
 depends: [obs-link, obs-panel, ai-vision, video-cards, spot-watch]
 files: [e2e/try-spot-watch/**]
@@ -15,7 +15,7 @@ slices:
   - {id: 2, kind: build, title: "the walkthrough test", size: S, state: todo}
 ---
 
-# try-spot-watch: the sixth phase, walked through
+# try-spot-watch: the seventh phase, walked through
 
 ## 1. Purpose
 

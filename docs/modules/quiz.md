@@ -2,7 +2,7 @@
 module: quiz
 state: stub
 kind: feature
-phase: 5
+phase: 6
 order: 8
 depends: [page-post, page-chat, approved-words, risk-switches, screen]
 files: [src/quiz/**, e2e/quiz/**]

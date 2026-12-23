@@ -3,8 +3,8 @@ module: try-run-next
 state: stub
 kind: walkthrough
 phase: 3
-order: 12
-depends: [action-guard, page-lineup, page-auction, page-run, run-sheet, status-block, stop-all, page-post, chat-box, log-store, show-log]
+order: 13
+depends: [action-guard, page-lineup, page-auction, page-sales, page-run, run-sheet, status-block, stop-all, page-post, chat-box, log-store, show-log]
 files: [e2e/try-run-next/**]
 sources: []
 connectors: []

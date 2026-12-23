@@ -3,7 +3,7 @@ module: page-run
 state: stub
 kind: page-actor
 phase: 3
-order: 4
+order: 5
 depends: [action-guard, page-health, page-lineup, page-auction]
 files: [src/page-run/**, e2e/page-run/**]
 sources: [docs/sources/idea.md]

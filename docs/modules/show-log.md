@@ -3,8 +3,8 @@ module: show-log
 state: stub
 kind: feature
 phase: 3
-order: 11
-depends: [log-store, page-chat, page-lineup, page-auction, store, screen]
+order: 12
+depends: [log-store, page-chat, page-lineup, page-auction, page-sales, store, screen]
 files: [src/show-log/**, e2e/show-log/**]
 sources: [docs/sources/show-log-note.md]
 connectors: []
@@ -39,7 +39,7 @@ and signatures. It links to the source and does not copy it.
 Draft. The design makes each line observable and says how it is
 proved: a test, a trial, or by hand.
 
-1. Off when the helper is first installed. Turning it on shows the plain line first.
+1. Off when the helper is first installed. Turning it on shows the plain line first, which also says that removing the helper from Chrome deletes the logs.
 2. With it on, every message, join, item and sale of a fake show is in the log, in order, each with its time of day.
 3. The seller can see at a glance that it is on.
 4. The list names each show by its date and title. One press saves a show as a file, and deleting one asks once.

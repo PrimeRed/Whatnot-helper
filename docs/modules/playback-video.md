@@ -2,7 +2,7 @@
 module: playback-video
 state: stub
 kind: feature
-phase: 8
+phase: 9
 order: 3
 depends: [playback, obs-link]
 files: [src/playback-video/**, e2e/playback-video/**]
