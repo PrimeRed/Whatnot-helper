@@ -10,7 +10,7 @@ files: [src/page-capture/**, e2e/page-capture/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-capture/ && pnpm -s e2e e2e/page-capture/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of page-capture", size: S, state: landed}
   - {id: 2, kind: build, title: "the scrubber: structure kept, every text replaced", size: M, state: landed}

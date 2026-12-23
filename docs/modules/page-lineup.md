@@ -9,7 +9,7 @@ files: [src/page-lineup/**, e2e/page-lineup/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-lineup/ && pnpm -s e2e e2e/page-lineup/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of page-lineup", size: S, state: landed}
   - {id: 2, kind: build, title: "reading the line-up", size: S, state: todo}
