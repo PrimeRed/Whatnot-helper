@@ -11,18 +11,41 @@ function filesOf(page: Page): Download[] {
   return files;
 }
 
-/** What Whatnot's own world sees from now on. `box` is the element that holds the button. */
+/**
+ * What Whatnot's own world sees from now on. `box` is the element that
+ * holds the button. One change is not counted: a mark of the helper's
+ * own being set, once, where there was none. The helper sets its marks
+ * as it starts, whether anyone presses or not, and a slow start falls
+ * into the test. They are those that a copy leaves out.
+ */
 async function watchFrom(page: Page): Promise<() => Promise<{ clicks: string[]; changes: number; errors: number }>> {
   const box = await captureOf(page).evaluateHandle((button) => (button.getRootNode() as ShadowRoot).host);
   const seen = await page.evaluateHandle((held) => {
-    const found = { clicks: [] as string[], changes: 0, errors: 0 };
+    const found = { clicks: [] as string[], changes: [] as MutationRecord[], errors: 0 };
     const click = (event: Event) => found.clicks.push(event.target === held && event.isTrusted ? 'the box' : 'another');
     window.addEventListener('click', click, { capture: true });
     for (const kind of ['error', 'unhandledrejection']) window.addEventListener(kind, () => (found.errors += 1));
-    new MutationObserver((changes) => (found.changes += changes.length)).observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+    new MutationObserver((changes) => found.changes.push(...changes)).observe(document, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeOldValue: true,
+      characterData: true,
+    });
     return found;
   }, box);
-  return () => seen.jsonValue();
+  return () =>
+    seen.evaluate(({ clicks, changes, errors }) => {
+      const isMark = (name: string) => name.startsWith('data-whatnot-helper');
+      const markSet = ({ type, target, attributeName, oldValue }: MutationRecord): boolean => {
+        // With no value before it, the attribute was not there: it was set.
+        if (type !== 'attributes' || attributeName === null || oldValue !== null) return false;
+        return isMark(attributeName) || (attributeName === 'popover' && target instanceof HTMLVideoElement && target.getAttributeNames().some(isMark));
+      };
+      const once = (change: MutationRecord) =>
+        changes.filter(({ target, attributeName }) => target === change.target && attributeName === change.attributeName).length === 1;
+      return { clicks, changes: changes.filter((change) => !(markSet(change) && once(change))).length, errors };
+    });
 }
 
 test.describe('7. one press saves one file, and nothing is sent anywhere', () => {

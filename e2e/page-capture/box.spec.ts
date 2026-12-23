@@ -36,9 +36,14 @@ async function faultsOf(page: Page): Promise<string[]> {
 /** How many elements with a shadow root the page has: the fake has none of its own. */
 const helpersOwn = (page: Page): Promise<number> => page.evaluate(() => [...document.querySelectorAll('*')].filter(({ shadowRoot }) => shadowRoot !== null).length);
 
-/** Follows the page's own link to its other screen, which loads no page. */
+/**
+ * Follows the page's own link to its other screen, which loads no page.
+ * A script presses it: a mouse would press what the helper has over it.
+ */
 async function follow(page: Page, to: string): Promise<void> {
-  await page.getByRole('banner').getByRole('link').click();
+  await page.getByRole('banner').getByRole('link').evaluate((link: HTMLElement) => {
+    link.click();
+  });
   await expect(page).toHaveURL(to);
 }
 
