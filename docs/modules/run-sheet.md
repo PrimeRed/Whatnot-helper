@@ -420,6 +420,8 @@ Decided: All that you have filled in, the starting bid too, by the
 
 ### When three products run one after the other, how long should the helper wait between them? The time counts from the end of one auction to the start of the next. You see the seconds count down, a press of "Run next" starts the next one at once, and "Stop here" ends it.
 
+Decided: 10 seconds, by the owner, 23 December 2026.
+
 - 10 seconds (recommended): time to put one watch down and take up the
   next. Whatnot's own word of who won has a moment to show.
 - 5 seconds: quicker, if the watches lie ready.
