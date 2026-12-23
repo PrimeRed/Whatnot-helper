@@ -96,6 +96,11 @@ decision or a fix. Only open lines stay.
   per line. The analyst proposed it at the close of run 2, and the owner
   said yes on 22 December 2026: a change to the process, made through
   adapt.
+- When `log-store` is designed (D20): Chrome gives the area that `store` uses about 10 MB, which a few long shows fill, so it says where a log lies instead and whether the manifest asks for `unlimitedStorage`, which D14 and `tools/checks/manifest.mjs` do not allow yet. Its build slice also widens the lint's storage rule, which today refuses `log-store` and any use of `indexedDB`: a coder's look (D19).
+- When `show-log` is designed: `questions`, `quiet-chat` and `page-chat` still keep nothing of the chat (D17). The log hears the chat from `page-chat`'s face, joins among it, and nothing else changes there. It also says how a show is told from the next, which no design has yet.
+- When `chat-box` is designed: it adds its place to the closed list of `docs/modules/screen.md`, on the chat's side, and the fake needs a chat box that takes a line, a build slice of `fake-whatnot`, before phase 3.
+- Playback lines a recording up with the log by the time of day (D20). Whether OBS tells `obs-link` when a recording begins, and whether its file names hold the time, is to be tried when `obs-link` is designed; a button that starts OBS's recording is one that `obs-panel` can offer.
+- The kit's newer helper instructions have the slice that builds a module fold its Built notes into the doc, and its docs check warns where that was not done. This project's older kit does not, so the owner had the rule written in `docs/RULES.md`. When the kit is upgraded, that row can name the check.
 
 ## Defects
 

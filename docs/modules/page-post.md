@@ -2,11 +2,11 @@
 module: page-post
 state: stub
 kind: page-actor
-phase: 5
-order: 4
-depends: [action-guard, page-health, approved-words, risk-switches]
+phase: 3
+order: 8
+depends: [action-guard, page-health]
 files: [src/page-post/**, e2e/page-post/**]
-sources: []
+sources: [docs/sources/chat-box-note.md]
 connectors: []
 done_check: "pnpm -s unit src/page-post/"
 review: false
@@ -15,11 +15,11 @@ slices:
   - {id: 2, kind: build, title: "posting a line and seeing it land", size: M, state: todo}
 ---
 
-# page-post: one approved line, posted in Whatnot's chat
+# page-post: one line, posted in Whatnot's chat
 
 ## 1. Purpose
 
-Posts one line in Whatnot's chat as the seller, through `action-guard`. It posts only an approved line, or one the seller confirmed just now (D15), and only while its switch is on (D5).
+Posts one line in Whatnot's chat as the seller, through `action-guard`. It posts only a line that the seller typed or confirmed just now, or, from phase 5, one they approved beforehand (D15, D21). It cannot tell a line's origin from its words, so its face takes each kind as a type of its own: `chat-box` makes the first, `approved-words` will make the second.
 
 ## 2. Behaviour
 
@@ -38,10 +38,10 @@ and signatures. It links to the source and does not copy it.
 Draft. The design makes each line observable and says how it is
 proved: a test, a trial, or by hand.
 
-1. An approved line appears in Whatnot's chat, once.
-2. A line that is not approved, and was not confirmed just now, is refused.
+1. A line that the seller sent appears in Whatnot's chat, once.
+2. A line that the seller neither sent, confirmed nor approved cannot be handed to it.
 3. It answers "posted" only once the line can be seen in the chat.
-4. With its switch off, it posts nothing.
+4. When it cannot tell whether a line went, it says so and does not try again (L3).
 
 ## 5. Decisions
 

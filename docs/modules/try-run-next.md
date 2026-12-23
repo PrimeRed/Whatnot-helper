@@ -3,8 +3,8 @@ module: try-run-next
 state: stub
 kind: walkthrough
 phase: 3
-order: 8
-depends: [action-guard, page-lineup, page-auction, page-run, run-sheet, status-block, stop-all]
+order: 12
+depends: [action-guard, page-lineup, page-auction, page-run, run-sheet, status-block, stop-all, page-post, chat-box, log-store, show-log]
 files: [e2e/try-run-next/**]
 sources: []
 connectors: []
@@ -42,7 +42,9 @@ proved: a test, a trial, or by hand.
 2. A second press while it runs does nothing.
 3. The status block shows it, and the next product moves up when it sells.
 4. "Run next 3" is stopped by "Stop everything".
-5. By hand, the owner: the same on a real show.
+5. A line typed in the helper's chat box shows in Whatnot's chat.
+6. With the show log on, the chat, the item and the sale are in it afterwards.
+7. By hand, the owner: the same on a real show.
 
 ## 5. Decisions
 
