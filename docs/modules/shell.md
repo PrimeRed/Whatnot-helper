@@ -1,6 +1,6 @@
 ---
 module: shell
-state: building
+state: built
 approved: 2026-12-22
 kind: extension
 phase: 1
@@ -14,7 +14,7 @@ review: false
 slices:
   - {id: 1, kind: design, title: "the design of shell", size: S, state: landed}
   - {id: 2, kind: build, title: "the extension loads on the seller page and nowhere else", size: M, state: landed}
-  - {id: 3, kind: build, title: "its tests hold under the helper's screen, and with any item on `store`'s list", size: S, state: todo}
+  - {id: 3, kind: build, title: "its tests hold under the helper's screen, and with any item on `store`'s list", size: S, state: landed}
 ---
 
 # shell: the extension itself, on Whatnot's seller page
@@ -218,21 +218,19 @@ fake's `addresses.live` has to be an address that `sellerPage`
 takes, and `addresses.elsewhere` one it does not. The second
 extension of line 6 is a made-up one, in `e2e/shell/stranger/`.
 
-Slice 3 changes tests alone, no line and no shipped code, so that
-the lines stay proved once [screen](screen.md#4-acceptance) is on
-the parts' list and its item on `store`'s. Tried with a rough
-`screen` and that item: four tests of lines 3 and 4 failed and one
-beside line 10, and with these changes all passed, with the two and
-without.
+The tests hold as well once [screen](screen.md#4-acceptance) is on
+the parts' list and its item on `store`'s (tried with a rough
+`screen` and that item, and without them):
 
-- The tests follow the fake's link by a script's press: `follow` in
+- They follow the fake's link by a script's press: `follow` in
   `e2e/shell/with-helper.ts`.
 - The unit test that each kind goes to its own module's entry stands
   on no shape that `store`'s list gives: its made-up entry brings a
-  check of its own. It passes the type check too with an item on that
-  list, which types what the check may be (tried, with a cast).
+  check of its own, by a cast, since that list types what the check
+  may be.
 - The test of line 5 sees too that no element of the helper's is left
-  in the page after the reload, having seen one before it.
+  in the page after the reload, having seen one before it. It knows
+  one by its shadow root: the fake has none.
 
 1. Loaded in Chrome, it starts on Whatnot's seller live page and on no other page. A tab that opens `addresses.live` gets the mark `on`. A tab that opens `addresses.elsewhere`, or another address of the host, has the script's world and no mark. A tab at a page of another host, which a route of the test's answers, has no world of the script. From the script's world on the live screen, a line that the show adds at a `to` is found in the page. With `loaded` told a make that the test wrote, an element that this make alone holds is found there too. Proved by a test of each, in `e2e/shell/where-it-starts.spec.ts`.
 2. Its built manifest asks for whatnot.com alone (D14). The manifest that the build wrote is, row for row, as Behaviour's table has it. On Chromium, Whatnot's own world has no `chrome.runtime` to send by. A fetch of the background part to another address fails, and the fake's `refused` does not hold it, while a fetch of the helper's own manifest is answered. A socket of the background part to another address fails, and the background part gets Chrome's word that the policy stopped it: a `securitypolicyviolation` event that names `connect-src`. A fetch from the script's world to another host is found in `refused`. Proved by a test of each, in `e2e/shell/what-it-asks.spec.ts`.
@@ -346,11 +344,7 @@ Decided: It comes back by itself within seconds, by the owner, 22
 
 ## 8. Built
 
-Built on 2026-12-23, in one build slice after the design of
-2026-12-22 and a look at it. What they settled is in the sections
-above.
-
-**The look after screen's (2026-12-23).** The design holds with the
-helper's screen on the parts' list. What does not is five of the
-tests: slice 3, and what Acceptance says of it. Interface says how a
-test presses the fake from then on. Tried on Chromium 159.
+Built on 2026-12-23, in two build slices after the design of
+2026-12-22 and two looks at it, the second set off by `screen`'s
+design. The second build slice, `shell` 3, changed tests alone. What
+they settled is in the sections above.

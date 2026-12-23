@@ -41,7 +41,16 @@ export async function openOn(helper: Loaded): Promise<Page> {
   return page;
 }
 
-/** Follows the page's own link to its other screen, which loads no page. */
+/**
+ * Follows the page's own link to its other screen, which loads no page.
+ * A script presses it: a mouse would press what the helper has over it.
+ */
 export async function follow(page: Page): Promise<void> {
-  await page.getByRole('banner').getByRole('link').click();
+  await page.getByRole('banner').getByRole('link').evaluate((link: HTMLElement) => {
+    link.click();
+  });
 }
+
+/** How many elements of the helper's own the page has, each by its shadow root: the fake has none. */
+export const helpersOwn = (page: Page): Promise<number> =>
+  page.evaluate(() => [...document.querySelectorAll('*')].filter(({ shadowRoot }) => shadowRoot !== null).length);
