@@ -258,6 +258,9 @@ things start again are not among them: those are the open questions.
 
 ### Is this the right "Stop everything" button, and are these the right words? It is a red button, "Stop everything (F8)", at the very bottom left corner, on the helper's screen and on Whatnot's own alike. Beside it come "Capture", then the button that switches screens, then "Swap sides"; in a smaller window some of those move to a row above, but the red one never moves. One press stops all that the helper does by itself. A message then shows for ten seconds: "Stopped: Run next 3. An auction that is running goes on." or, if nothing was running by itself, "Stopped. Nothing starts by itself now. An auction that is running goes on." If the helper could not remember the stop: "Stopped, but the helper could not save that. After you load this page again, look whether anything has started by itself."
 
+Decided: Yes, this button and these words, by the owner, 23 December
+  2026.
+
 - Yes, this button and these words (recommended): it is the only red
   button and always in the same spot, so you can hit it without
   looking. The message also tells you that your running auction is
