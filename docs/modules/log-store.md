@@ -9,7 +9,7 @@ files: [src/log-store/**, e2e/log-store/**]
 sources: [docs/sources/show-log-note.md]
 connectors: []
 done_check: "pnpm -s unit src/log-store/ && pnpm -s e2e e2e/log-store/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of log-store", size: S, state: landed}
   - {id: 2, kind: build, title: "keeping a show, line by line, and giving it back", size: M, state: todo}
@@ -36,34 +36,37 @@ lines took 2 to 4 MB there. The background part alone opens it. The
 same call made from the page's script opens a database of Whatnot's
 own, and finds nothing of the helper's (tried).
 
-**A show** goes by its own code, the one in the address of its page
-([shell.md](shell.md)). It is there from its first line, so a show left
-and opened again goes on in the same log, and another show's code is
-another log. Beside its lines it has a title, as last handed in, the
-times of its first and its last line, and the count of its lines.
+**A show** goes by its own code, which `shell`'s `showOf` takes out of
+the address of its page ([shell.md](shell.md#2-behaviour)). It is there
+from its first line, so a show left and opened again goes on in the same
+log, and another show's code is another log. Beside its lines it has a
+title, as last handed in, the earliest and the latest time that a line
+of it bears, and the count of its lines.
 
 **A line** has these words. One that a line has no use for is `null`.
 
 | Word | Is |
 |---|---|
 | `at` | the time of day it came, as who hands it in says |
-| `sort` | `say`, `join` or `notice`, a line of the chat; `item`, something came on sale; `sale`; `gap`, from this time on lines may be missing, up to the next line |
+| `sort` | `say`, `join` or `notice`, a line of the chat; `item`, something came on sale; `sale`; `gap`, from this time on lines may be missing: with no `text` any, up to the next line; with one, that kind alone, up to the next line of it |
 | `id` | what it is known again by. A sale's is `page-sales`' own |
 | `who` | the viewer's name |
-| `text` | the words |
+| `text` | the words. Of a `gap` that `show-log` hands in for one kind: `chat`, `items` or `sales` |
 | `item`, `number`, `price` | the item's name, its number and the figure |
 | `by`, `failed` | of a sale: its kind, and whether its payment failed |
 
 The lines of a show are numbered from 1 in the order in which they are
-kept, and are given back in that order. A viewer's words are kept as
-the text they are and read by nobody here (D15).
+kept, and are given back in that order. Nothing is sorted by `at`: after
+a call that failed, `show-log` hands in the chat first and then the
+items it held, so a later number may bear an earlier time. A viewer's
+words are kept as the text they are and read by nobody here (D15).
 
 **What it does.** Four asks, all from outside the background part:
 
 | Kind | From | Asks | Answers | Reasons |
 |---|---|---|---|---|
 | `log-store.add` | `page` | a show, its title or nothing, lines, and whether they stood | nothing | `full`, `failed` |
-| `log-store.shows` | `own` | nothing | every show, the latest first by its last line | `failed` |
+| `log-store.shows` | `own` | nothing | every show, the one with the latest time first | `failed` |
 | `log-store.lines` | `own` | a show, the number to go on after, and how many at most, up to 1,000 | the next lines, each with its number. Fewer than asked for: that was the end. A show that is not there has none | `failed` |
 | `log-store.remove` | `own` | a show | nothing, also where it was not there | `failed` |
 
@@ -88,11 +91,12 @@ put to sleep between any two calls (L2).
   or more, or all that stood, or all the chat kept: a shorter one may be
   chance. Where none counts, though chat was kept before, it keeps all
   that stood, after a `gap` with the time of the last line kept. So too
-  where nothing stood: then the `gap` alone. It adds no `gap` where the
-  last line kept is one. In doubt a line is kept twice and not lost, as
-  when Whatnot took a line out of the chat between the two. One case is
-  lost unseen: only one or two lines stand, they are new, and they are
-  alike to the letter to the last ones kept.
+  where nothing stood: then the `gap` alone. The `gap` it adds has no
+  `text`, and it adds none where the last line kept is such a one. One
+  with a `text` does not keep it from adding its own. In doubt a line is
+  kept twice and not lost, as when Whatnot took a line out of the chat
+  between the two. One case is lost unseen: only one or two lines stand,
+  they are new, and they are alike to the letter to the last ones kept.
 - **Any other line** is kept each time it is handed in.
 
 **No more room.** Where Chrome has none left, the answer is `full`:
@@ -115,10 +119,11 @@ The next call opens the database anew.
 
 - Whether anything is kept at all: the switches of `show-log` (D20) and
   `live-labels` (D22). It keeps what it is handed.
-- `show-log`: what to hand in, and when; its `gap` lines after a `full`
-  or a refusal; the words for each; where the seller finds the list of
-  shows; and that two tabs on one show do not both hand in the chat,
-  which has no `id` to know a line again by.
+- [show-log](show-log.md#2-behaviour): what to hand in, and when; its
+  own `gap` lines; after a call that was not kept, handing in all that
+  stands anew; the words for each reason; the list of shows, on its page
+  `Past shows`; and that of two tabs on one show only one hands in, since
+  a line of chat has no `id` to know it again by.
 - `buyers`, `live-labels` and `show-search`: what they need to ask is
   theirs to design (Interface, "Where it grows").
 
@@ -141,14 +146,14 @@ type Line = {
   failed: boolean | null
 }
 type KeptLine = Line & { n: number }
-type Show = { show: string; title: string | null; from: number; to: number; lines: number }
+type Show = { show: string; title: string | null; from: number; to: number; lines: number }   // the earliest and the latest `at`
 type Failed = { kind: 'failed' }
 type Full = { kind: 'full' }       // slice 3 adds it
 
 // In the page's script: `show-log`, and later `live-labels`.
 function askAdd(show: string, title: string | null, lines: readonly Line[], stood: boolean): Promise<Result<null, Full | Failed | Refusal>>
 
-// In the helper's own pages: `show-log`'s list, `playback`, `show-search`.
+// In the helper's own pages: `show-log`'s `Past shows`, `playback`, `show-search`.
 function askShows(): Promise<Result<readonly Show[], Failed | Refusal>>
 function askLines(show: string, after: number, most: number): Promise<Result<readonly KeptLine[], Failed | Refusal>>
 function askRemove(show: string): Promise<Result<null, Failed | Refusal>>   // slice 3
@@ -204,7 +209,7 @@ removed by Chrome with the helper.
 
 | Table | A row | Found by |
 |---|---|---|
-| `shows` | a show: its code, title, first and last time, count of lines, and the next number | its code |
+| `shows` | a show: its code, title, earliest and latest time, count of lines, and the next number | its code |
 | `lines` | a line, with its show's code and its number | show and number; and show, sort and `id`, where it has one, of which there can be only one |
 
 The database has a version, a whole number from 1, raised by a slice
@@ -226,8 +231,8 @@ and 5 and what line 6 says of `remove`. The build names each test's
 file.
 
 1. What was kept is there after the browser restarts, and after the background part has slept mid-show. On the helper: ten lines are handed in, the background part is stopped and seen gone, and ten more are handed in; `lines` gives the twenty in order, numbered 1 to 20, each word as it went in, a name that would be markup among them. After the browser restarts with the same profile it gives the same, and a line handed in then is number 21. A call that was answered with no failure is there however soon after it the background part is stopped. Proved by a test of each.
-2. A sale handed over twice, by a reload, a second tab or two modules, is kept once. In the page: the same sale handed in twice, one call after the other and both at once from two pages, is one line. Handed in again with another price, with `failed` now true and with a buyer that is `null`, it has the new price, `failed` true, and the buyer, the number and the time it had. The same `id` in another show, or under another sort, is a line of its own. Lines without an `id` that are alike to the letter are each kept. Of lines that stood: with chat kept, the same chat handed in as `stood` adds nothing; with two new lines at its end it adds the two; with its older half gone from the page, the same; an item and a sale kept in between change nothing. With nothing in common it adds a `gap`, with the time of the last line kept, and then all of it. In a show with no chat kept it adds all, and no `gap`. An empty `stood` adds one `gap` where chat was kept, no second one when it comes again, and nothing where none was. A run of one or two lines that is neither all that stood nor all the chat kept counts as nothing in common; one that is either adds what follows it, with no `gap`. The rule itself is proved by unit tests, chat with equal lines in a row among them, and so is that of 12,000 lines that stood `askAdd` hands in the last 10,000, in order. Proved by a test of each.
-3. Each show is a log of its own, and a show left and opened again goes on in the same log. In the page: lines handed in for two shows by turns come back under their own show alone, each numbered from 1. After more come for the first, `shows` gives both, the first one first, each with its title, the times of its first and last line, and its count. A title of `null` leaves the one before. A call with no lines, for a show that is not there, makes none. `lines` with a number to go on after gives what follows it, no more than asked for, and pages asked for one after another give each line once, also while lines are being added. For a show that is not there it gives an empty list. Proved by a test of each.
+2. A sale handed over twice, by a reload, a second tab or two modules, is kept once. In the page: the same sale handed in twice, one call after the other and both at once from two pages, is one line. Handed in again with another price, with `failed` now true and with a buyer that is `null`, it has the new price, `failed` true, and the buyer, the number and the time it had. The same `id` in another show, or under another sort, is a line of its own. Lines without an `id` that are alike to the letter are each kept. Of lines that stood: with chat kept, the same chat handed in as `stood` adds nothing; with two new lines at its end it adds the two; with its older half gone from the page, the same; an item and a sale kept in between change nothing. With nothing in common it adds a `gap`, with the time of the last line kept, and then all of it. In a show with no chat kept it adds all, and no `gap`. An empty `stood` adds one `gap` where chat was kept, no second one when it comes again, and nothing where none was. Where the last line kept is a `gap` with a `text`, it adds its own all the same. A run of one or two lines that is neither all that stood nor all the chat kept counts as nothing in common; one that is either adds what follows it, with no `gap`. The rule itself is proved by unit tests, chat with equal lines in a row among them, and so is that of 12,000 lines that stood `askAdd` hands in the last 10,000, in order. Proved by a test of each.
+3. Each show is a log of its own, and a show left and opened again goes on in the same log. In the page: lines handed in for two shows by turns come back under their own show alone, each numbered from 1. After more come for the first, `shows` gives both, the first one first, each with its title, the earliest and the latest time of its lines, and its count; so also where the line kept last bears an earlier time than one before it. A title of `null` leaves the one before. A call with no lines, for a show that is not there, makes none. `lines` with a number to go on after gives what follows it, no more than asked for, and pages asked for one after another give each line once, also while lines are being added. For a show that is not there it gives an empty list. Proved by a test of each.
 4. Deleting a show removes every line of it. In the page: of two shows, one of 20,000 lines, that one is removed. `shows` gives the other alone, `lines` gives none of it, and the test, which reads the database's tables itself, finds no row with its code in any; the other show is as it was. Removing it again answers without a failure. A line handed in for it afterwards is number 1 of a log with that one line. Where Chrome stops the deleting half way, the answer is `failed` and the show is whole. Proved by a test of each.
 5. When there is no more room it says so, and loses nothing kept before. In the page, with Chromium told to give the page's address 2 MB before anything is kept (tried): calls are answered until one gives `full`; the lines of every call before it are there, each once, and none of that call's; so also where the call held a line that was kept before under its `id`, which has its old words. The next call that finds no room gives `full` too. A show can still be removed. Once Chromium gives room again the next call is kept, numbered on from the last line kept. Where the database cannot be opened, or is a newer helper's, all four give `failed`, nothing is thrown, no text of Chrome's is in the answer, and what was kept stands. Proved by a test of each.
 6. The script of Whatnot's page cannot read a log (D13): the store is opened by the background part alone, never by the page's script, whose storage is Whatnot's own. On the helper: `log-store.shows`, `log-store.lines` and `log-store.remove` sent from the page's script are each `refused` with `sender`, a `log-store.add` from an own page too, and after a show was logged the page's script finds no database at its own address. By unit tests: `entries` names `page` alone for `add` and `own` alone for the other three; and in memory Vite bundles a piece of code that uses `askAdd`, one with all four asks and one with `entries`: `indexedDB` is named in the last alone. Proved by a test of each.
@@ -242,11 +247,12 @@ without limit is not among them: that is the open question.
 | Decision | Why | What else was considered |
 |---|---|---|
 | A log lies in the extension's own IndexedDB. Taken, for review. | Tried with 20,000 lines: one more was kept in 1 to 2 ms, all were read in 0.3 s through messages. A step is whole or not at all, and one index holds "once" even with two tabs at a time. | The area `store` uses: 10 MB for all, no such step, and open to the page's script until closed. Files of the extension's own (OPFS): order, "once" and half-written files would be ours to solve. |
-| The page's script hands lines in and gets none back. The list, the reading and the deleting are for the helper's own pages. Taken, for review. | Line 6, held at the door. The page's script stands on untrusted ground, and a log holds the names of every viewer of every show (D3). In mid-show nobody needs an old show's log. It means that the list of shows, saving one and deleting one stand on a page of the helper's own, not on its screen over Whatnot's: `show-log`'s design has to show that to the owner. | The list on the helper's screen: a script that was bent could then read or delete every show. The lines of the running show alone: the door does not tell an asker's show. |
+| The page's script hands lines in and gets none back. The list, the reading and the deleting are for the helper's own pages. Taken, for review. | Line 6, held at the door. The page's script stands on untrusted ground, and a log holds the names of every viewer of every show (D3). In mid-show nobody needs an old show's log. It means that the list of shows, saving one and deleting one stand on a page of the helper's own, not on its screen over Whatnot's: `show-log` asks the owner about [that page](show-log.md#7-open-questions). | The list on the helper's screen: a script that was bent could then read or delete every show. The lines of the running show alone: the door does not tell an asker's show. |
 | What stood after a reload is matched here, with the end of the chat kept. Taken, for review. | The one who hears the chat cannot read the log, and a line of chat has no `id` that outlives a reload ([page-chat.md](page-chat.md)). It is done in the step that keeps them, so nothing comes in between. | Giving the page's script the last lines to compare: it would read the log. Keeping all that stood: each reload doubles the chat. An `id` made of the words and a count: Whatnot drops old lines, so the count starts elsewhere. |
 | Where nothing matches, or no more than one or two lines that may be chance, all is kept, after a `gap`. Taken, for review. | A missing line cannot be brought back, one too many does little harm, and the log says that something may be missing. | Dropping what stood: lines nobody saw go lost unseen. |
 | A line known by its `id` takes on later words, and a `null` takes nothing away. Taken, for review. | A payment that failed is put right, a name is mended ([page-sales.md](page-sales.md)), and after a reload a word may not be readable. | The first words for good: a log that shows a failed payment as it no longer is. A line for each change: `buyers` would count a sale twice. |
 | One flat shape for every sort of line, with a closed list of sorts. Taken, for review. | The door checks known fields with caps, and has no form for "one of several shapes". A search looks for `who`, `item` and `number` in one place whatever the sort. | A shape for each sort: a field for each at the door, and each reader takes them apart. Any plain data: the door lets none through unchecked. |
+| A show's two times are the earliest and the latest that its lines bear, whatever their numbers. Taken, for review. | After a call that failed, the line kept last may be an item heard before the chat above it. `Past shows` tells the seller when the last line came. | The times of the first and the last number: too early an end after such a call. |
 | `full` is a reason of its own. Taken, for review. | Line 5, and the seller can do something about it: delete a show. | `failed` for both, as `store` has it: there the area is never near full. |
 | A text over its cap is cut by `askAdd`. Taken, for review. | The door refuses a call whole, and one line would take the others with it. The caps are far over what a chat line or an item's name holds. | The call refused: a stranger's long line makes a gap. No cap: `router` has no such form. |
 | Nothing for `buyers`, `live-labels` or `show-search` is built yet. The tables can be added to. Taken, for review. | They are designed in phases 4 and 9, and what became of a label has no words before `print-link` has. Tables added later touch nothing kept. | Guessing their tables now: code that nobody uses, to be changed at the first design. |
@@ -277,7 +283,8 @@ without limit is not among them: that is the open question.
   paths.
 - [page-chat.md](page-chat.md): `stood` and `came`, and the kinds of a
   line. [page-sales.md](page-sales.md): a sale and its `id`.
-- [show-log.md](show-log.md), [playback.md](playback.md),
+- [show-log.md](show-log.md): what is handed in, when, and after a
+  failure. It, [playback.md](playback.md),
   [show-search.md](show-search.md), [buyers.md](buyers.md),
   [live-labels.md](live-labels.md): who uses it.
 - [fakes/whatnot/index.ts](../../fakes/whatnot/index.ts): `nowhere`,
@@ -334,3 +341,9 @@ affects: shell
 list, so nothing there stops slice 2. After a yes to the open question
 slice 2 itself asks for `unlimitedStorage`, and no slice of `shell`'s
 does (Interface).
+
+**The look after `show-log` 1 (2026-12-23).** The tables, the four asks
+and the caps stand. As `show-log` asked, a `gap` may have a `text` that
+names what may be missing, and such a one does not keep this module from
+adding its own. A show's two times are now told apart from the order of
+its lines (Decisions). Read, not tried.
