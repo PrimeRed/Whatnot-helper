@@ -9,7 +9,7 @@ files: [src/log-store/**, e2e/log-store/**]
 sources: [docs/sources/show-log-note.md]
 connectors: []
 done_check: "pnpm -s unit src/log-store/ && pnpm -s e2e e2e/log-store/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of log-store", size: S, state: landed}
   - {id: 2, kind: build, title: "keeping a show, line by line, and giving it back", size: M, state: todo}

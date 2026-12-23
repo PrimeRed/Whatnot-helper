@@ -1,6 +1,6 @@
 ---
 module: shell
-state: built
+state: building
 approved: 2026-12-22
 kind: extension
 phase: 1
@@ -10,11 +10,12 @@ files: [src/shell/**, e2e/shell/**, src/entrypoints/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/shell/ && pnpm -s e2e e2e/shell/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of shell", size: S, state: landed}
   - {id: 2, kind: build, title: "the extension loads on the seller page and nowhere else", size: M, state: landed}
   - {id: 3, kind: build, title: "its tests hold under the helper's screen, and with any item on `store`'s list", size: S, state: landed}
+  - {id: 4, kind: build, title: "its tests hold with any kind on the door's list, and take what a later module adds to the manifest from one list", size: S, state: todo}
 ---
 
 # shell: the extension itself, on Whatnot's seller page
@@ -78,7 +79,9 @@ module answers it. It wakes the background part as a show's page
 opens, and its answer says that the door takes this page for a
 seller's.
 
-**The manifest**, as built:
+**The manifest**, as this module has it. What a later module adds, by
+a decision of the owner's, is on one list, `added` (Interface), and
+comes on top of these rows:
 
 | It has | It has not |
 |---|---|
@@ -147,6 +150,17 @@ type PagePart = (life: Life, show: URL) => void
 // The background part: called in its first turn, with every other module's entries and `store`'s `shut`.
 function startBackground(others: Omit<Table, 'shell.hello'>, shut: () => Promise<unknown>): Close
 
+// e2e/shell/added.ts, which slice 4 writes: what later modules add to the manifest.
+const added: readonly Added[]    // empty until the first of them
+type Added = {
+  by: string                     // the module
+  decision: string               // the owner's, as `D14`
+  adds:
+    | { to: 'permissions' | 'optional_permissions' | 'host_permissions' | 'optional_host_permissions'; entry: string }   // one more on that list
+    | { farSide: string }        // one more address after `connect-src`
+    | { field: string; value: unknown }   // a field that is one module's alone
+}
+
 // e2e/shell/loaded.ts: for every end-to-end test that wants the helper loaded.
 const built: string              // the folder that the build puts the helper in
 function loaded(options?: { show?: Show; picture?: 1080 | 720; make?: Make; beside?: string }): Promise<Loaded>   // `beside`: a second extension's folder
@@ -191,7 +205,13 @@ type Loaded = {
   by the module whose page it is, which does no more than start
   that module.
 - What the manifest may ask for is in `wxt.config.ts`, the
-  project's own file, and is D14's to widen.
+  project's own file, and is D14's to widen. Once the owner has, the
+  slice that needs the new thing adds it: there, to what
+  `pnpm -s manifest` lets through, and as its own line on `added`,
+  with its module and its decision. `added` is this module's face,
+  as the two lists are: the test of line 2 stays exact, and nobody
+  edits it. The first may be `log-store`'s `unlimitedStorage`
+  ([its open question](log-store.md#7-open-questions)).
 - A unit test of another module needs nothing of this one: it calls
   its part with a life of `lifecycle`'s. An end-to-end test imports
   `loaded` by its path, from
@@ -232,6 +252,23 @@ the parts' list and its item on `store`'s (tried with a rough
   in the page after the reload, having seen one before it. It knows
   one by its shadow root: the fake has none.
 
+Two of them do not hold yet once another module adds a kind or a
+permission (tried with a rough kind of `log-store`'s and with
+`unlimitedStorage`; all the others held). Slice 4 puts them right,
+and changes tests alone:
+
+- The unit tests of line 10 hand `startBackground` the entries of
+  `store` and no other, which the type check refuses once the list in
+  `types` has a kind of another module's. They are to hold whatever
+  kinds are on it, with no edit when one is added: a cast in one
+  place does it (tried, with such a kind and without).
+- The end-to-end test of line 2 holds the whole manifest to
+  Behaviour's table. It is to stay as exact, with what `added` holds
+  on top: something in the manifest that is in neither fails it, and
+  so does a line of `added` that the manifest lacks. Two lines may add
+  to one list of the manifest. A test shows each, on a made-up manifest
+  and list.
+
 1. Loaded in Chrome, it starts on Whatnot's seller live page and on no other page. A tab that opens `addresses.live` gets the mark `on`. A tab that opens `addresses.elsewhere`, or another address of the host, has the script's world and no mark. A tab at a page of another host, which a route of the test's answers, has no world of the script. From the script's world on the live screen, a line that the show adds at a `to` is found in the page. With `loaded` told a make that the test wrote, an element that this make alone holds is found there too. Proved by a test of each, in `e2e/shell/where-it-starts.spec.ts`.
 2. Its built manifest asks for whatnot.com alone (D14). The manifest that the build wrote is, row for row, as Behaviour's table has it. On Chromium, Whatnot's own world has no `chrome.runtime` to send by. A fetch of the background part to another address fails, and the fake's `refused` does not hold it, while a fetch of the helper's own manifest is answered. A socket of the background part to another address fails, and the background part gets Chrome's word that the policy stopped it: a `securitypolicyviolation` event that names `connect-src`. A fetch from the script's world to another host is found in `refused`. Proved by a test of each, in `e2e/shell/what-it-asks.spec.ts`.
 3. After the background part has slept and woken, the page's script still gets its answers (L2). With the mark `on`, the test stops the background part and sees it gone. After a move to the other screen and back the mark is `on` again, and the background part runs. Proved by a test, in `e2e/shell/sleep.spec.ts`.
@@ -262,6 +299,7 @@ what a person types or reads, and each can be undone later.
 | The script starts once the page stands, in the top frame, as Chrome does by default. Taken, and kept, as the owner answered on 22 December 2026. | Least in the way of Whatnot's own loading (D10). An inner frame is refused at the door anyway. | Before the page's own scripts: no part needs it, and `screen`'s design does not ask for it. |
 | Proved end to end, with unit tests for what only stand-ins can show, and the done-check runs both. `loaded` is for every module's end-to-end tests. Taken, and kept, as the owner answered on 22 December 2026. | It is the first module that Chrome loads, so what other designs left to Chromium is proved here (lines 5 to 7). The done-check as it stood ran no test of lines 8 to 10. One way of loading, behind `nowhere`, keeps every such test from the real Whatnot (L5). | The end-to-end tests alone as the done-check. Each module's tests loading the extension themselves. |
 | `loaded` takes a make, and hands it to the fake as it is. Taken, and kept, as the owner answered on 23 December 2026. | [try-quiet-chat](try-quiet-chat.md#3-interface) needs the built helper on Whatnot's real structure, where its readers work. One way of loading stays (L5). | Such a test loading the helper itself. |
+| What a later module adds to the manifest is one line of its own on a list, `added`, and that module's slice writes it. Taken, for review, on 2026-12-23. | The owner's answer on `unlimitedStorage` may come after slice 4, and `log-store` 2 waits for it anyway. The test stays exact, and a far side or a page of the helper's own needs no slice here either. | A slice here that asks for `unlimitedStorage`: it would wait on another module's question, and be for nothing after a no. The test loosened to what `pnpm -s manifest` lets through: a permission that nobody needs would pass. |
 | `store`'s `shut` is handed to `startBackground` by the background part's entry file. Taken, for review, on 2026-12-23. | `src/shell/` is in the page's script as well. Imported there, `store` brought along the code that opens the storage (D13). Since `store` 3 the build leaves that out (tried), and handed in, it does not hang on the build. | Importing `store` in `src/shell/`, as was first built. A face of its own for the background part. |
 | A show's address may end in a `/`, and nothing may follow that. Taken, for review, on 2026-12-23. | The owner gave the address up to the show's code. A `/` more is the same page to any site, and a helper that stayed away for it would look broken. What lies below a show's page is not known, and may be no page to run a show from. | The address without the `/` alone. Every page below a show's as well. |
 
@@ -277,7 +315,8 @@ what a person types or reads, and each can be undone later.
 - [lifecycle.md](lifecycle.md): `start`, a life, a place, a
   reload. [router.md](router.md): `open`, `ask`, the table, who may
   ask. [store.md](store.md): `shut`, and its `entries`.
-  [types.md](types.md): the list. [fake-whatnot.md](fake-whatnot.md):
+  [types.md](types.md): the list. [log-store.md](log-store.md): the
+  next module on the door's table. [fake-whatnot.md](fake-whatnot.md):
   `attach`, `addresses`, `nowhere`, `refused`, "A make".
 - [page-capture.md](page-capture.md): the first part on the list,
   and what it leaves out of a copy by the mark's name.
@@ -348,3 +387,11 @@ Built on 2026-12-23, in two build slices after the design of
 2026-12-22 and two looks at it, the second set off by `screen`'s
 design. The second build slice, `shell` 3, changed tests alone. What
 they settled is in the sections above.
+
+**The look after `log-store` 1 (2026-12-23).** The design stands. Two
+tests stop that module, as it says, and slice 4 is added for them
+(Acceptance). One thing is otherwise than that design has it:
+`log-store` 2 itself asks for `unlimitedStorage` after a yes, by a line
+on `added`, and no slice here does.
+
+affects: log-store

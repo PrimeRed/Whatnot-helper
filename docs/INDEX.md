@@ -13,7 +13,7 @@ again.
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 3 of 3 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | building | 1 |  | 4 of 7 |
-| [`shell`](modules/shell.md) | extension | built, to be looked over | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 3 of 3 |
+| [`shell`](modules/shell.md) | extension | building | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 3 of 4 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 5 of 5 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 2 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 5 |
@@ -34,7 +34,7 @@ again.
 | [`stop-all`](modules/stop-all.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `screen`, `run-sheet`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`page-post`](modules/page-post.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`chat-box`](modules/chat-box.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `screen`, `page-post`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`log-store`](modules/log-store.md) | background | designed | 3 | `types`, `router`, `shell` | 1 of 3 |
+| [`log-store`](modules/log-store.md) | background | designed, to be looked over | 3 | `types`, `router`, `shell` | 1 of 3 |
 | [`show-log`](modules/show-log.md) | feature | stub, to be looked over | 3 | `log-store`, `page-chat`, `page-lineup`, `page-auction`, `page-sales`, `store`, `screen` | 0 of 3 |
 | [`try-run-next`](modules/try-run-next.md) | walkthrough | stub | 3 | `action-guard`, `page-lineup`, `page-auction`, `page-sales`, `page-run`, `run-sheet`, `status-block`, `stop-all`, `page-post`, `chat-box`, `log-store`, `show-log` | 0 of 2 |
 | [`buyers`](modules/buyers.md) | background | stub, to be looked over | 4 | `types`, `log-store`, `router` | 0 of 3 |
@@ -76,12 +76,13 @@ again.
 
 ## Now
 
-`shell` look: the look over its design, which another slice's work
-affected (design, S).
+`shell` 4: its tests hold with any kind on the door's list, and take
+what a later module adds to the manifest from one list (build, S).
 
 ## Next
 
-`show-log` 1: the design of show-log (design, S), once that has landed.
+`log-store` look: the look over its design, which another slice's work
+affected (design, S), once that has landed.
 
 ## Parked
 
