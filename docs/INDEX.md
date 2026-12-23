@@ -22,7 +22,7 @@ again.
 | [`screen`](modules/screen.md) | screen | designed | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 3 |
 | [`page-chat`](modules/page-chat.md) | page-reader | designed | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | designed | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`questions`](modules/questions.md) | feature | designed, to be looked over | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`questions`](modules/questions.md) | feature | designed | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | stub | 3 | `types` | 0 of 2 |
 | [`page-lineup`](modules/page-lineup.md) | page-reader | stub | 3 | `types`, `lifecycle`, `page-health` | 0 of 2 |
