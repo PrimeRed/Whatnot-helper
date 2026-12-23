@@ -273,6 +273,9 @@ and in which words, is not among them: that is the open questions'.
 
 ### While you are live, where on Whatnot's own screen do you see what has been sold in this show, with who bought it, the item and the price? The helper reads your sales from there, for the labels and the show's log, and can read them only while they are on the page.
 
+Decided: In a list that I have to open, by a tab or a button, by the
+  owner, 23 December 2026.
+
 - In a list of this show's sales that is there all the time, also
   before the first sale, when it is empty (recommended): it is what
   this part is designed for, and nothing needs to change.
