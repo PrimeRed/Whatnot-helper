@@ -1,6 +1,7 @@
 ---
 module: log-store
-state: designed
+state: approved
+approved: 2026-12-23
 kind: background
 phase: 3
 order: 11
@@ -299,6 +300,8 @@ without limit is not among them: that is the open question.
 ## 7. Open questions
 
 ### May the helper ask Chrome for room without limit for your show logs? Without it Chrome sets a limit, and may throw logs away on its own when the computer's disk is nearly full. With it Chrome shows the person who installs the helper nothing more than today: we tried.
+
+Decided: Yes, ask for it, by the owner, 23 December 2026.
 
 - Yes, ask for it (recommended): the logs are meant to stay until you
   delete them, and Chrome's makers say that it then leaves them alone.
