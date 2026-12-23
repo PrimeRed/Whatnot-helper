@@ -1,6 +1,7 @@
 ---
 module: page-video
-state: designed
+state: approved
+approved: 2026-12-23
 kind: page-reader
 phase: 2
 order: 3
@@ -240,6 +241,8 @@ those are the open questions.
 ## 7. Open questions
 
 ### In the middle of the helper's screen, should your video show as the picture alone, or with whatever Whatnot itself draws on top of its video?
+
+Decided: The picture alone, by the owner, 23 December 2026.
 
 - The picture alone (recommended): the whole picture with nothing
   on it, neither Whatnot's nor the helper's, and a press on it does

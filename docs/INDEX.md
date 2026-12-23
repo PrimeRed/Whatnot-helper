@@ -18,7 +18,7 @@ again.
 | [`try-capture`](modules/try-capture.md) | walkthrough | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 1 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
 | [`page-health`](modules/page-health.md) | page-reader | designed | 2 | `types`, `lifecycle` | 1 of 2 |
-| [`page-video`](modules/page-video.md) | page-reader | designed | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`page-video`](modules/page-video.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`screen`](modules/screen.md) | screen | designed | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 3 |
 | [`page-chat`](modules/page-chat.md) | page-reader | designed | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | designed | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
