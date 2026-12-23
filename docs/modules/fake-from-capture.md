@@ -9,10 +9,11 @@ files: [src/fake-from-capture/**, e2e/fake-from-capture/**, fakes/captured/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/fake-from-capture/ && pnpm -s e2e e2e/fake-from-capture/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of fake-from-capture", size: S, state: landed}
   - {id: 2, kind: build, title: "the fake's pages made from the saved copies", size: M, state: todo}
+  - {id: 3, kind: build, title: "the list of sales, taken from the copies", size: S, state: todo, phase: 3}
 ---
 
 # fake-from-capture: the fake page built from the owner's saved copies
@@ -101,7 +102,7 @@ fake knows only those of the tables. An added word stays as the
 copy has it, and a piece of an added kind is never drawn. An added
 place that leads to a text or a label stays so too; with one that
 leads to an element the fake refuses the make, so such a place
-waits for a slice of `fake-whatnot`.
+waits for a slice of `fake-whatnot`, as `sales` does below.
 
 Two things the fake asks of a map. No other place lies in the
 `auction` part, or is that part, since it gives way to another
@@ -141,6 +142,42 @@ needs to run and draws a kind with no piece as a guess of its own,
 marked so (["A make"](fake-whatnot.md#2-behaviour)): this module
 draws only in its own tests, to prove line 2.
 
+**The list of sales** is not in the map of slice 2: slice 3 adds it,
+once the fake can draw it
+([its slice 5](fake-whatnot.md#2-behaviour)), for
+[page-sales](page-sales.md#3-interface). All above holds with it.
+
+| Place | It is |
+|---|---|
+| `sales`, the last in the table's order | the element whose children are the show's sales, and a part of the fake's, its sixth |
+
+| Kind | Cut from a copy | Its words, each where the row has it |
+|---|---|---|
+| `won`, `buy-now`, `offer`, `givvy` | one child of `sales`: an auction's sale, a buy-now, an offer taken, a givvy | `buyer`, `item`, `number`, `price`, `kind`, `order`, `payment` |
+| `failed` | one child of `sales` whose payment has failed | the same |
+
+- `page` is without the children of `sales` too, a heading among
+  them. The outline still shows them all.
+- A copy holds no word, so kinds of sale that differ by a word alone
+  are one shape in it. The map may take one shape for several kinds:
+  each then has a piece, and the fake puts the kind's own word in it.
+  Which shape is which kind slice 3 has from the copies and from the
+  owner's answers to
+  [page-sales' questions](page-sales.md#7-open-questions). A kind
+  that neither tells is in `lacks`.
+- A map may be without `sales`, and then the five kinds are not in
+  `lacks` either. Whatnot's is so where the latest copy, as slice 3
+  finds it, shows no list, or nobody can tell which element it is.
+- A map that has it looks for it in every latest copy, as for any
+  place, also where the owner answers that the list comes only with
+  the first sale. A copy from before that sale is then not taken up,
+  and the make stays, with its sales. What else such a copy changed,
+  the command says when given two names; the next copy with a sale in
+  it is taken up.
+- `number`, an item's own number, is a word that the fake does not
+  have: it stays as the copy has it, the same in each row of a kind
+  (`docs/QUEUE.md`).
+
 **The command.** `pnpm -s captured` takes the latest copy up:
 
 | It finds | It does | Exit code |
@@ -177,8 +214,9 @@ Another kind of text: left, in selling: Time before, Text now.
 The copy it is set against is the one the make was of before; the
 first take-up says `The first copy.` there, and one with no
 difference `The same structure.` A difference is `In` the part of
-the fake's five in which it lies, as the map finds that part, and
-`Elsewhere` outside them all. The last two lines name each place
+the fake's five in which it lies, as the map finds that part, or
+`In the sales` once the map has them, and `Elsewhere` outside them
+all. The last two lines name each place
 whose spot in `page` is not the one of the make before, to be looked
 at and no fault, and a word's spot whose made-up text is of another
 kind than in the make before.
@@ -195,6 +233,8 @@ kind than in the make before.
   Whatnot's own, of which a copy has none: `docs/QUEUE.md`. Who runs
   the command when a copy lands: the conversation that adds it, as
   the owner settled in the second open question.
+- A copy saved while sales are on the screen, a failed payment among
+  them: `page-sales` asks the owner for it.
 - Whether a copy is clean: `pnpm -s rules`.
 
 ## 3. Interface
@@ -222,6 +262,13 @@ type Place = 'head' | 'video' | 'chat' | 'auction' | 'lineup' | 'title' | 'selle
 type Kind = 'say' | 'join' | 'notice' | 'product' | 'selling' | 'sold' | 'unsold' | 'idle'
 ```
 
+Slice 3 adds to it:
+
+```ts
+type Place = … | 'sales'
+type Kind = … | 'won' | 'buy-now' | 'offer' | 'givvy' | 'failed'
+```
+
 - `Result` is `types`', `Took` is `page-capture`'s. `made` is the
   top's day and time, as `2026-12-22 18:45`. `copies` come in any
   order, and `make` takes the latest.
@@ -236,9 +283,9 @@ type Kind = 'say' | 'join' | 'notice' | 'product' | 'selling' | 'sold' | 'unsold
 
 ## 4. Acceptance
 
-All five are slice 2's. Line 1 is proved end to end in
-`e2e/fake-from-capture/`, in Playwright's own Chromium with no
-extension loaded, behind `nowhere`. Lines 2 to 4 are proved by unit
+Lines 1 to 5 are slice 2's, and line 6 is slice 3's. Line 1, and what
+line 6 says of it, is proved end to end in `e2e/fake-from-capture/`, in Playwright's own Chromium with no
+extension loaded, behind `nowhere`. Lines 2 to 4, and the rest of line 6, are proved by unit
 tests in `src/fake-from-capture/`, in jsdom: on pages the tests
 make and copy with `page-capture`'s `scrub` and `fileOf`, with maps
 of the tests' own, and on folders the tests make. The build names
@@ -252,6 +299,7 @@ and a helper that still finds none reports the slice blocked.
 3. A new saved copy is taken up by one command, with no hand work. In a folder with the make of one copy, and a later copy of the same page with other words and other numbers of lines: one run writes the make and the outline of the later copy and changes no other file; the outline names each place at its line; a second run changes nothing and says so. With no copy it writes nothing, and the exit code is 0. With a file beside them that is no copy, by its name older or later, and with a later copy in which a place is not found, both files stay as they were, the exit code is 1, and what is printed names the file and its reason, or the place. Given two names it writes nothing, and prints each difference between those two. The project's own `fakes/captured/` holds what the command writes from the copies that its make names, in `copy` and in `from`; with no make, it holds nothing. The line of `package.json` no test runs, since it writes into the project's own folders: the slice that writes it runs it once, and says under Built what it printed. All else is proved by a test of each.
 4. It says plainly what changed in structure between two saved copies, so that a break is seen before sellers see it (L1). Two copies of one page that differ in every word, class name and id, and in how many lines and products they hold, compare with no difference. One change gives one difference, of its kind and at its place: an element added, one taken out, a role given, an element put around a part, one taken from around it, a text gone from an element, a kind of line not seen before. Three changes give three. 300 lines of chat of four kinds are four elements in the outline, each with how many. The report has each line as Behaviour has it: a difference `In` its part or `Elsewhere`, with its line in the right outline; `Not read` only where the top's number is not 0; the kinds from an older copy and those in no copy; a place at another spot, as where two parts that are not alike changed places and compare the same; a spot whose text is of another kind. Proved by a test of each.
 5. The owner's copies are the fake's page. With the owner's copies in `captures/`, slice 2 writes the map of Whatnot's page and runs the command. Its entry under Built gives the copy that the make is of, that every place the map looks for was found, and the make's `lacks`. That the map's chat is Whatnot's chat no test can say: slice 2 goes by the copies and the owner's answers, and the try that ends phase 2 shows it. By hand.
+6. The list of sales is taken from the copies. With a map that has `sales`, the make's `page` has a spot for it and none of its children, and there is a piece for each kind of row that the copies show, with a spot for each word that the row has. Two kinds that the map finds by one shape have a piece each; one that only an older copy shows is named in `from`, and one that none shows is in `lacks`. A latest copy without the list, and one with two, fails the make with `sales` and that number. A row of a new shape is one difference, `In the sales`. With a map without `sales` the make has no spot for it and none of the five kinds, in `lacks` neither. End to end, with the project's own make handed to the fake and `everySale` played to 0:35, where a sale of each kind stands, and to its end, where a payment has failed, the page holds the make's `page` as line 1 has it, with a row for each sale: a piece of its kind, or one marked `data-by-hand` where the make lacks it. Where the make has no `sales`, the test holds instead that no list is drawn. Proved by a test of each. By hand: slice 3 reads the owner's copies by their outlines, writes `sales` into the map of Whatnot's page where the latest shows the list, and runs the command. Its entry under Built says by what the list and each kind are known, and which kinds the make lacks. Where the latest copy shows no list, or nobody can tell which element it is, the map stays without it, the entry says so, and the slice lands all the same.
 
 ## 5. Decisions
 
@@ -270,6 +318,9 @@ undone later.
 | One command, a line of `package.json`'s scripts, with no new dependency. Taken, and kept, as the owner answered on 23 December 2026. | Line 3. The project's commands are pnpm's. Vite, on the list (D19), ran a module's TypeScript from a plain command (tried). `package.json` is a sensitive path: that slice is worth a coder's look. | A test that writes files when told to. A script outside the module's own files. |
 | Proved by unit tests, and end to end where the fake serves the make: the done-check runs both. `depends` gains `types`. Taken, and kept, as the owner answered on 23 December 2026. | Reading, folding, comparing and making are plain data, and jsdom draws a tree for the round trip. That the fake serves the make needs the fake. A result is `types`'. | Unit tests alone, as the done-check stood: line 1 would be proved with no fake in it. |
 | That a map's `auction` holds no other place, and its `video` part a `video`, is left to the tests that hand the fake the make. Taken, for review, on 2026-12-23. | The fake refuses the first by name already, and a second check here would be its rule in two places. The second is what `page-video` stands on, whose test on the project's make plays the picture. A take-up is a change whose checks show what broke. | `make` refusing both, each with a reason of its own: said sooner, at the command. |
+| The list of sales comes in a slice of its own, in phase 3, after the fake's; and that slice lands also where the latest copy shows no list. Taken, for review, on 2026-12-23. | `page-sales` needs it and is of phase 3, and until the fake's slice 5 is in, the fake refuses a make with the place. Every reader of phase 3 depends on this module: one that waited for a copy with sales would hold up those that need none. `page-sales` 2 looks for the place itself before it builds. | In slice 2: phase 2 would wait for the fake's list. Blocked until the copy is in: `page-lineup` and `page-auction` would wait with it. |
+| Kinds of sale that look alike may share one shape. Taken, for review, on 2026-12-23. | Where only a word tells a buy-now from an offer, no copy can (D12), and the fake writes that word itself. | One kind alone given the piece: the others drawn as the builders' guess, though their shape is known. |
+| A copy without the list is not taken up once the map has `sales`, whenever the list comes. Taken, for review, on 2026-12-23. | One rule for every place, and no sales lost from the fake in silence (L1). The comparison of two files still says what else changed. | None found let through for this one place: a quiet copy would take the list from under `page-sales`' tests. |
 
 ## 6. Map
 
@@ -288,6 +339,8 @@ undone later.
   [make.ts](../../fakes/whatnot/make.ts): what it reads of a make,
   and its refusals. [own-make.spec.ts](../../e2e/fake-whatnot/own-make.spec.ts):
   the pattern for line 1, a page read in the browser beside a make.
+- [page-sales.md](page-sales.md): "A sale", and its open questions,
+  whose answers slice 3 reads: where the list is and how a row reads.
 - [try-capture.md](try-capture.md): "The owner's try" for where the
   copies come from. [types.md](types.md): a result and its reason.
 - [tools/checks/rules.mjs](../../tools/checks/rules.mjs):
@@ -397,3 +450,10 @@ and no longer to come. Who sees a map that breaks what the fake asks
 is a decision of its own. An empty element's one line was named under
 "A copy read back", as `page-capture` writes it. No slice was added,
 and slice 2 stays as it was.
+
+**The look after page-sales 1 (2026-12-23).** `page-sales` asks for a
+place whose children are the sales, and for a piece for each make of
+row, and no slice here built them. Slice 3 was added for it, in phase
+3, with what Behaviour, Interface and line 6 say of it, in the names
+that `fake-whatnot`'s slice 5 draws. Three decisions were taken. Slice 2
+stays as it was. No code landed, and nothing was tried.
