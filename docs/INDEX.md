@@ -9,7 +9,7 @@ again.
 | Module | Kind | State | Phase | Depends on | Slices landed |
 |---|---|---|---|---|---|
 | [`types`](modules/types.md) | library | built | 1 |  | 2 of 2 |
-| [`lifecycle`](modules/lifecycle.md) | library | approved | 1 |  | 1 of 2 |
+| [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
 | [`router`](modules/router.md) | background | approved | 1 | `types` | 1 of 2 |
 | [`store`](modules/store.md) | background | approved | 1 | `types`, `router` | 1 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | approved | 1 |  | 1 of 4 |
@@ -76,13 +76,13 @@ again.
 
 ## Now
 
-`lifecycle` 2: setting and removing listeners, observers and timers
-(build, S).
+`router` 2: checking the sender and the shape, and handing on (build,
+S).
 
 ## Next
 
-`router` 2: checking the sender and the shape, and handing on (build,
-S), once that has landed.
+`store` 2: saving and reading, closed to the page's script (build, M),
+once that has landed.
 
 ## Parked
 
