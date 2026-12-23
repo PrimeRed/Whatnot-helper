@@ -263,6 +263,9 @@ Decided: The picture alone, by the owner, 23 December 2026.
 
 ### When Whatnot's page has no video on it, as it may be before OBS sends your picture, what should the helper's screen do? As designed, the middle stays empty, and after five seconds the helper's notice reads: "Off: the video. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it." The line goes by itself when the picture comes.
 
+Decided: Say so, the same way as for any part it cannot find, by the
+  owner, 23 December 2026.
+
 - Say so, the same way as for any part it cannot find (recommended):
   the helper cannot tell "no picture yet" from "Whatnot changed its
   page", so it says the same for both, and never stays silent about
