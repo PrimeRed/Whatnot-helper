@@ -14,7 +14,7 @@ again.
 | [`store`](modules/store.md) | background | approved | 1 | `types`, `router` | 1 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | approved | 1 |  | 1 of 4 |
 | [`shell`](modules/shell.md) | extension | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
-| [`page-capture`](modules/page-capture.md) | page-reader | parked, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
+| [`page-capture`](modules/page-capture.md) | page-reader | approved, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 1 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
 | [`page-health`](modules/page-health.md) | page-reader | designed | 2 | `types`, `lifecycle` | 1 of 2 |
@@ -69,19 +69,7 @@ again.
 
 ## Parked
 
-- `page-capture`: Once the helper has a screen of its own, should
-  Capture sit in the bottom left corner's row of buttons, beside the
-  button that switches screens, and its two messages show where the
-  helper's other messages show? That is a band across the top of the
-  helper's screen, with the video a little smaller for as long, and just
-  above the corner's buttons on Whatnot's own screen. "Copy made:
-  whatnot-page-2026-12-22-184530.txt. Look for it in Chrome's downloads.
-  Nothing was sent anywhere." would show there on grey for ten seconds,
-  and "No copy was made. The helper could not make a clean copy of this
-  page, so it kept nothing. Nothing was sent anywhere." on red until the
-  next press. Until that screen is built, Capture stays in its own small
-  box, bottom left, as you settled.. It holds back `try-capture`,
-  `fake-from-capture`.
+None.
 
 ## The shelf
 
