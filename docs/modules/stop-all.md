@@ -1,6 +1,7 @@
 ---
 module: stop-all
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 3
 order: 8
@@ -276,6 +277,8 @@ Decided: Yes, this button and these words, by the owner, 23 December
 - Decides: the owner
 
 ### Which key should press "Stop everything"? It works on both screens, also while you are typing in a box. It works only while Chrome is the program in front, not while you are clicking in OBS.
+
+Decided: F8, by the owner, 23 December 2026.
 
 - F8 (recommended): Chrome uses it for nothing and it types nothing.
   It is well away from F2, which switches screens, and from F5, which
