@@ -19,7 +19,7 @@ slices:
 
 ## 1. Purpose
 
-Talks to `print-helper` from the background part, for the parts that print. It hands over a picture and a printer's name, and gives back what came of it. Chrome's leave to talk to the program is asked for when the seller turns labels on, and not before (D14).
+Talks to `print-helper` from the background part, for the parts that print. It hands over a picture and a printer's name, and gives back what came of it. It is the only part that names the program. Chrome's leave to talk to it is asked for when the seller turns labels on, and not before (D14, D22).
 
 ## 2. Behaviour
 
@@ -38,10 +38,11 @@ and signatures. It links to the source and does not copy it.
 Draft. The design makes each line observable and says how it is
 proved: a test, a trial, or by hand.
 
-1. Against a stand-in for the program, a picture handed over is answered printed or not, with the reason.
-2. Without the program it says that it is not installed.
-3. It holds after the background part has slept (L2).
-4. A picture is never handed over a second time on its own after an unclear answer (L3).
+1. Against a stand-in for the program, a picture handed over is answered sent, failed or unclear, with the reason.
+2. Without the program it says that it is not installed. It asks the program's version first: one too old is named, with what to do, and the version before the newest still works.
+3. It asks Chrome's leave before it waits for anything else, since Chrome refuses one asked long after the press.
+4. It holds after the background part has slept (L2).
+5. A picture is never handed over a second time on its own after an unclear answer (L3).
 
 ## 5. Decisions
 

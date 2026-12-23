@@ -20,7 +20,7 @@ slices:
 
 ## 1. Purpose
 
-Keeps the log of each show: its lines, each with its time, in the seller's own browser and nowhere else (D3, D20). It keeps a show until the seller deletes it, and loses nothing when Chrome puts the background part to sleep mid-show (L2). It keeps for `buyers` the show's box numbers and the past buyers (D22). Viewers' names are kept here and nowhere else: `store` holds small settings and never what a stranger wrote.
+Keeps the log of each show: its lines, each with its time, in the seller's own browser and nowhere else (D3, D20). It keeps a show until the seller deletes it, and loses nothing when Chrome puts the background part to sleep mid-show (L2). Where labels are on it also keeps each show's sales and buyers, and what became of each label (D22). Viewers' names are kept here and nowhere else: `store` holds small settings and never what a stranger wrote.
 
 ## 2. Behaviour
 
@@ -40,11 +40,12 @@ Draft. The design makes each line observable and says how it is
 proved: a test, a trial, or by hand.
 
 1. What was kept is there after the browser restarts, and after the background part has slept mid-show.
-2. Each show is a log of its own, and a show left and opened again goes on in the same log.
-3. Deleting a show removes every line of it.
-4. When there is no more room it says so, and loses nothing kept before.
-5. The script of Whatnot's page cannot read a log (D13).
-6. A show of 20,000 lines is kept without slowing the screen.
+2. A sale handed over twice, by a reload, a second tab or two modules, is kept once.
+3. Each show is a log of its own, and a show left and opened again goes on in the same log.
+4. Deleting a show removes every line of it.
+5. When there is no more room it says so, and loses nothing kept before.
+6. The script of Whatnot's page cannot read a log (D13): the store is opened by the background part alone, never by the page's script, whose storage is Whatnot's own.
+7. A show of 20,000 lines is kept without slowing the screen.
 
 ## 5. Decisions
 

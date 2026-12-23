@@ -4,7 +4,7 @@ state: stub
 kind: feature
 phase: 4
 order: 6
-depends: [page-sales, buyers, label-maker, label-setup, print-link, screen]
+depends: [page-sales, buyers, log-store, label-maker, label-setup, print-link, screen]
 files: [src/live-labels/**, e2e/live-labels/**]
 sources: [docs/sources/labels-note.md]
 connectors: []
@@ -41,10 +41,11 @@ proved: a test, a trial, or by hand.
 
 1. On a fake show each sale prints its label once, within three seconds.
 2. Set to each new customer, a buyer's second win prints none.
-3. A reload in mid-show prints nothing twice, and misses no sale that Whatnot's page still shows.
+3. A reload in mid-show, or a second tab, prints nothing twice, and misses no sale that Whatnot's page still shows: the background part marks a label as handed over before it is sent.
 4. With the printer off, the labels wait and the screen says so. They print, in order, when the seller says go on.
 5. One press prints any label of the show again.
-6. One switch stops the labels, and the show goes on.
+6. One switch stops the labels, and the show goes on. "Stop everything" leaves them printing (D22).
+7. A label whose answer was unclear is shown as such, for the seller to look and print again.
 
 ## 5. Decisions
 

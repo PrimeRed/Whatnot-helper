@@ -4,7 +4,7 @@ state: stub
 kind: background
 phase: 4
 order: 1
-depends: [log-store, page-sales, router]
+depends: [types, log-store, router]
 files: [src/buyers/**, e2e/buyers/**]
 sources: [docs/sources/labels-note.md]
 connectors: []
@@ -13,14 +13,14 @@ review: true
 slices:
   - {id: 1, kind: design, title: "the design of buyers", size: S, state: todo}
   - {id: 2, kind: build, title: "the show's buyers: number and count", size: S, state: todo}
-  - {id: 3, kind: build, title: "past buyers, where the seller turned that on", size: S, state: todo}
+  - {id: 3, kind: build, title: "who has not bought before", size: S, state: todo}
 ---
 
 # buyers: this show's buyers, and who is new
 
 ## 1. Purpose
 
-Gives each buyer of a show their box number, in the order they first buy, and counts what they have won. Where the seller has turned it on, it also keeps a list of past buyers, so that one who never bought before can be told (D22). Names are kept through `log-store`, on the seller's computer (D3).
+Gives each buyer of a show their box number, in the order they first buy, and counts what they have won. It also tells who has not bought before, by looking through the shows that `log-store` still keeps. It is handed each sale by message, and keeps no list of its own: names are in `log-store` alone (D3, D22).
 
 ## 2. Behaviour
 
@@ -42,8 +42,7 @@ proved: a test, a trial, or by hand.
 1. A buyer has the same number all show long, after a reload and a restart too.
 2. A new show begins at number 1.
 3. Whether a givvy gives a number is the seller's choice.
-4. With the list of past buyers off, no name is kept for it. With it on, a buyer is told as new once. It knows only the sales the helper has seen.
-5. The seller can delete the list in one press.
+4. A buyer who is in no kept show is told as new. It knows only the sales the helper has seen, and a deleted show is forgotten.
 
 ## 5. Decisions
 

@@ -40,11 +40,12 @@ Draft. The design makes each line observable and says how it is
 proved: a test, a trial, or by hand.
 
 1. It names the printers that the computer knows, a USB label printer among them.
-2. It prints one picture at its true size on the named printer, with no window.
-3. It says when a printer is missing, off or out of labels, as far as Windows tells.
-4. Only this helper's extension can start it.
-5. It installs and is removed without administrator rights.
-6. By hand, the owner: a label on their own printer.
+2. It prints one picture at its true size on the named printer, with no window, one at a time.
+3. It answers sent, failed or unclear, and never "printed", since Windows may take a label off its list before paper comes out. A label that does not leave Windows' list in time is taken off it, and the answer says whether that worked. So a label never comes out later by itself after the seller printed it again.
+4. Only this helper's extension can start it, by the identity of D24.
+5. It tells its version when asked.
+6. It installs and is removed without administrator rights.
+7. By hand, the owner: a label on their own printer.
 
 ## 5. Decisions
 

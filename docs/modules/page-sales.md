@@ -20,7 +20,7 @@ slices:
 
 ## 1. Purpose
 
-Reads from Whatnot's page each sale as it is made: the buyer, the item and its number, the price, and its kind, an auction won, a buy-now, an offer taken or a givvy. It also tells when Whatnot shows that a payment has not gone through. It reads only. `page-auction` tells what is on sale now; this tells what was sold.
+Reads from Whatnot's page each sale as it is made: the buyer, the item and its number, the price, and its kind, an auction won, a buy-now, an offer taken or a givvy. It also tells when Whatnot shows that a payment has not gone through. It reads only, and keeps nothing. `page-auction` tells what is on sale now; this tells what was sold.
 
 ## 2. Behaviour
 
@@ -40,7 +40,7 @@ Draft. The design makes each line observable and says how it is
 proved: a test, a trial, or by hand.
 
 1. Each sale of a fake show is given out once, with buyer, item, price and kind.
-2. A sale is not given out again after a reload of the page.
+2. Each sale has a lasting identity, the same after a reload and in a second tab, by which another module knows it again. Two equal purchases stay two.
 3. A payment that fails, and one that is put right, is told for the sale it belongs to.
 4. What it cannot read of a sale it leaves out and says so: it never guesses a name (D16).
 

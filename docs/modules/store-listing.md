@@ -4,7 +4,7 @@ state: stub
 kind: package
 phase: 8
 order: 4
-depends: [shell, privacy-notice]
+depends: [shell, privacy-notice, print-helper]
 files: [src/store-listing/**, e2e/store-listing/**]
 sources: []
 connectors: []
@@ -41,7 +41,8 @@ proved: a test, a trial, or by hand.
 1. One command makes the package the store takes.
 2. The package holds no code fetched from elsewhere and nothing hidden.
 3. The listing says in one sentence what the helper is for, and names each access it asks for and why.
-4. By hand, the owner: the package sent in from their own store account.
+4. It says where the print program is downloaded, and how a seller can tell that it is the real one.
+5. By hand, the owner: the package sent in from their own store account.
 
 ## 5. Decisions
 

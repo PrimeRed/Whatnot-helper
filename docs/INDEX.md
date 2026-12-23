@@ -37,12 +37,12 @@ again.
 | [`log-store`](modules/log-store.md) | background | stub, to be looked over | 3 | `types`, `router` | 0 of 3 |
 | [`show-log`](modules/show-log.md) | feature | stub, to be looked over | 3 | `log-store`, `page-chat`, `page-lineup`, `page-auction`, `page-sales`, `store`, `screen` | 0 of 3 |
 | [`try-run-next`](modules/try-run-next.md) | walkthrough | stub | 3 | `action-guard`, `page-lineup`, `page-auction`, `page-sales`, `page-run`, `run-sheet`, `status-block`, `stop-all`, `page-post`, `chat-box`, `log-store`, `show-log` | 0 of 2 |
-| [`buyers`](modules/buyers.md) | background | stub, to be looked over | 4 | `log-store`, `page-sales`, `router` | 0 of 3 |
+| [`buyers`](modules/buyers.md) | background | stub, to be looked over | 4 | `types`, `log-store`, `router` | 0 of 3 |
 | [`label-maker`](modules/label-maker.md) | library | stub | 4 | `types` | 0 of 2 |
 | [`print-helper`](modules/print-helper.md) | program | stub, to be looked over | 4 | `types` | 0 of 3 |
 | [`print-link`](modules/print-link.md) | link | stub, to be looked over | 4 | `types`, `router`, `print-helper` | 0 of 2 |
 | [`label-setup`](modules/label-setup.md) | feature | stub | 4 | `label-maker`, `print-link`, `store`, `screen` | 0 of 3 |
-| [`live-labels`](modules/live-labels.md) | feature | stub | 4 | `page-sales`, `buyers`, `label-maker`, `label-setup`, `print-link`, `screen` | 0 of 3 |
+| [`live-labels`](modules/live-labels.md) | feature | stub | 4 | `page-sales`, `buyers`, `log-store`, `label-maker`, `label-setup`, `print-link`, `screen` | 0 of 3 |
 | [`try-labels`](modules/try-labels.md) | walkthrough | stub | 4 | `page-sales`, `buyers`, `label-maker`, `print-helper`, `print-link`, `label-setup`, `live-labels` | 0 of 2 |
 | [`secrets`](modules/secrets.md) | background | stub | 5 | `store`, `router` | 0 of 2 |
 | [`settings`](modules/settings.md) | page | stub | 5 | `secrets`, `store`, `shell` | 0 of 3 |
@@ -67,7 +67,7 @@ again.
 | [`first-run`](modules/first-run.md) | page | stub | 8 | `settings`, `shell`, `screen` | 0 of 2 |
 | [`print-helper-mac`](modules/print-helper-mac.md) | program | stub, to be looked over | 8 | `print-helper` | 0 of 2 |
 | [`privacy-notice`](modules/privacy-notice.md) | page | stub | 8 | `settings` | 0 of 2 |
-| [`store-listing`](modules/store-listing.md) | package | stub | 8 | `shell`, `privacy-notice` | 0 of 2 |
+| [`store-listing`](modules/store-listing.md) | package | stub | 8 | `shell`, `privacy-notice`, `print-helper` | 0 of 2 |
 | [`try-new-seller`](modules/try-new-seller.md) | walkthrough | stub | 8 | `first-run`, `print-helper-mac`, `privacy-notice`, `store-listing` | 0 of 2 |
 | [`playback`](modules/playback.md) | page | stub | 9 | `log-store`, `show-log`, `shell` | 0 of 3 |
 | [`show-search`](modules/show-search.md) | feature | stub | 9 | `log-store`, `playback` | 0 of 2 |

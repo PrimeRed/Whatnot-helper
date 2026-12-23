@@ -42,7 +42,7 @@ proved: a test, a trial, or by hand.
 1. Each switch changes the preview at once, and the next label.
 2. A test label prints in one press.
 3. The choices hold after a restart.
-4. It begins with the winner's name and the item on, for every sale, on a 1 by 2 label. The first-time mark is off, and says what it keeps before it is turned on (D22).
+4. It begins with the winner's name and the item on, for every sale, on a 1 by 2 label. Labels are off when the helper is first installed. Turning them on says first that each show's buyers and sales are kept on this computer until the seller deletes them, and deleting a show is one press away (D22).
 5. It works by keyboard alone (D18).
 
 ## 5. Decisions

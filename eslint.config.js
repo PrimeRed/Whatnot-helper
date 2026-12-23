@@ -20,6 +20,10 @@ const NO_CHANCE = ['src/page-*/**', 'src/schedules/**'];
 const global = (name, message) => ({ name, message });
 const syntax = (selector, message) => ({ selector, message });
 
+// The same names reached through the window: `window.fetch`.
+const WINDOW = '/^(window|globalThis|self)$/';
+const through = (names, message) => syntax(`MemberExpression[object.name=${WINDOW}][property.name=/^(${names.join('|')})$/]`, message);
+
 const PAGE_GLOBALS = [
   global('document', "Whatnot's page is read and acted on only in a page-* module (L1). Ask a page-* module for what you need."),
 ];
@@ -28,13 +32,34 @@ const PAGE_SYNTAX = [
     "CallExpression[callee.property.name=/^(querySelector|querySelectorAll|getElementById|getElementsByClassName|getElementsByTagName|closest|matches)$/]",
     "Whatnot's page is read only in a page-* module (L1). Ask a page-* module for what you need.",
   ),
+  through(['document'], "Whatnot's page is read and acted on only in a page-* module (L1). Ask a page-* module for what you need."),
 ];
-const NETWORK_GLOBALS = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'].map((name) =>
-  global(name, 'The network is called only in seller-api, obs-link and ai-vision (D3, D17). Ask one of them, by a message through the router.'),
-);
-const STORAGE_GLOBALS = ['localStorage', 'sessionStorage', 'indexedDB', 'caches'].map((name) =>
-  global(name, "Nothing is kept in the page's own storage, which Whatnot's page can read. Keep it through `store`, by message (D13)."),
-);
+const NETWORK_NAMES = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'Image'];
+const NETWORK_MESSAGE = 'The network is called only in seller-api, obs-link and ai-vision (D3, D17). Ask one of them, by a message through the router.';
+const NETWORK_GLOBALS = NETWORK_NAMES.map((name) => global(name, NETWORK_MESSAGE));
+const NETWORK_SYNTAX = [through(NETWORK_NAMES, NETWORK_MESSAGE)];
+const STORAGE_NAMES = ['localStorage', 'sessionStorage', 'indexedDB', 'caches'];
+const STORAGE_MESSAGE = "Nothing is kept in the page's own storage, which Whatnot's page can read. Keep it through `store`, by message (D13).";
+const STORAGE_GLOBALS = STORAGE_NAMES.map((name) => global(name, STORAGE_MESSAGE));
+// Refused everywhere: a name taken apart or looked up by a text would
+// pass by every rule that goes by names.
+const DETOUR_SYNTAX = [
+  through(STORAGE_NAMES, STORAGE_MESSAGE),
+  syntax(
+    'VariableDeclarator[init.name=/^(chrome|browser|window|globalThis|self)$/]',
+    'Write it out, as `browser.runtime`, where it is used: the checks of who may use what go by these names.',
+  ),
+  syntax(
+    'MemberExpression[computed=true][object.name=/^(chrome|browser|window|globalThis|self)$/]',
+    'Write it out, as `browser.runtime`, not by a text in brackets: the checks of who may use what go by these names.',
+  ),
+];
+const PRINT_SYNTAX = [
+  syntax(
+    'MemberExpression[property.name=/^(connectNative|sendNativeMessage)$/]',
+    'The print program is reached only from `print-link` (D22). Ask it, by a message through the router.',
+  ),
+];
 const STORAGE_SYNTAX = [
   syntax(
     "MemberExpression[object.name=/^(chrome|browser)$/][property.name='storage']",
@@ -85,7 +110,7 @@ const DEEP_IMPORT = {
 // ESLint keeps only the last setting of a rule for a file, so each
 // group of files gets one whole list: all restrictions, less what
 // that group is allowed.
-function restrictions({ page = false, network = false, storage = false, listener = false, lifecycle = false, secrets = false, chance = true } = {}) {
+export function restrictions({ page = false, network = false, storage = false, listener = false, lifecycle = false, secrets = false, print = false, chance = true } = {}) {
   return {
     'no-restricted-globals': [
       'error',
@@ -97,7 +122,10 @@ function restrictions({ page = false, network = false, storage = false, listener
     'no-restricted-syntax': [
       'error',
       ...(page ? [] : PAGE_SYNTAX),
+      ...(network ? [] : NETWORK_SYNTAX),
       ...(storage ? [] : STORAGE_SYNTAX),
+      ...(print ? [] : PRINT_SYNTAX),
+      ...DETOUR_SYNTAX,
       ...(listener ? [] : LISTENER_SYNTAX),
       ...(lifecycle ? [] : LIFECYCLE_SYNTAX),
       ...TEXT_SYNTAX,
@@ -148,6 +176,7 @@ export default tseslint.config(
   { files: NETWORK, rules: restrictions({ network: true, secrets: true }) },
   { files: ['src/obs-link/**'], rules: restrictions({ network: true, secrets: true, lifecycle: true }) },
   { files: ['src/settings/**'], rules: restrictions({ secrets: true }) },
+  { files: ['src/print-link/**'], rules: restrictions({ print: true }) },
   { files: ['src/store/**'], rules: restrictions({ storage: true }) },
   { files: ['src/secrets/**'], rules: restrictions({ storage: true, secrets: true }) },
   { files: ['src/router/**'], rules: restrictions({ listener: true }) },
