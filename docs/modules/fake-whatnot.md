@@ -10,7 +10,7 @@ files: [fakes/whatnot/**, e2e/fake-whatnot/**]
 sources: []
 connectors: []
 done_check: "pnpm -s e2e e2e/fake-whatnot/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of fake-whatnot", size: S, state: landed}
   - {id: 2, kind: build, title: "a hand-made seller page and its server for tests", size: M, state: todo}
@@ -113,7 +113,7 @@ Every name in it is made up: no real person, shop or brand.
 |---|---|
 | 0:00 | three products wait, nothing is on sale, and three lines are in the chat: a message, a join, a notice |
 | through its two minutes | at least 20 joins, ten of them at one same time; at least 12 messages from four viewers or more |
-| among the messages | three that ask: one ends in a question mark, one has none, one asks in mid-line. One whose only word is "joined". One that would be markup and a script if it were put in as HTML (D15) |
+| among the messages | three that ask: one ends in a question mark, one has it in mid-line, one has none and begins as a question does by [questions' rule](questions.md#2-behaviour). No other has the mark or so begins. One whose only word is "joined". One that would be markup and a script if it were put in as HTML (D15) |
 | 0:20 to 0:50 | the first product is on sale for 30 seconds from $1, gets three bids from two viewers, and sells |
 | 1:10 to 1:25 | the second is on sale for 15 seconds, gets no bid, and ends unsold |
 | 2:00 | the last happening. Two products wait |
@@ -161,7 +161,6 @@ and no word that stood in a label.
   the runner's settings do it (`docs/QUEUE.md`).
 - What a seller presses, as starting an auction: no such control
   yet (`docs/QUEUE.md`).
-- The make of Whatnot's real structure: `fake-from-capture`.
 - That a reader then says what it cannot find: its own acceptance.
 
 ## 3. Interface
@@ -227,15 +226,15 @@ extension was tried by hand (Built, entry 1), and is proved where
 3. The live screen is a page worth saving a copy of. Each of the five parts holds what its line of the table says, as the show's start has it, and the chat's box takes typing. The picture plays: its `video` is not paused, has not ended, and its time moves on, at 1080 by 1920, and at 720 by 1280 where `attach` was told so. Each thing that Behaviour says a saved copy must not keep is there at least once, both of `planted` as words and in an attribute. Proved by a test of each.
 4. It can be told to change its structure (L1). After `rename`, `remove`, `remake` and `restore` the page is as the table of changes says, and for the rest as it was: its roles, labels, words and nesting after a `rename`, with each label still finding its control, and its other parts after a `remove`. A second `rename` gives a third set of names, and two runs give the same sets. Each holds when told before the tab opens and when told while it is open, with no reload, and a reload keeps it. Proved by a test of each.
 5. It plays the same show every time, driven by the test's clock alone. After `to`, every happening up to and at that time is on the page, in order, and `now` gives that time. A tab moved to a time in one step and a tab moved there in many show the same page, element for element. Through a whole show the page calls for no timer, no frame and no time, counted by the test. With no `to`, the page is the show's start. A `to` back in time throws and changes nothing. A reload shows the page as it was, and so does a move to the other screen and back; a `to` while on the other screen, or before the tab opens, shows when the live screen is next drawn. Proved by a test of each.
-6. The standard show has chat lines, "joined" lines, questions and an auction that starts, counts down and sells. Moved through the times of its table, the page shows each row, and the line of markup shows as its own characters and adds no element. In the first auction the time left reads 30 at 0:20, one less at each second, and 1 at 0:49; each bid shows as the top bid with its bidder; at 0:50 the part says that the item sold, to whom and for how much, the chat names the winner, and two products wait; at 0:55 nothing is on sale. The second ends unsold at 1:25, and its product still waits. The number watching is the show's own and one more for each join so far. `standard` holds, as data, every name and every word the page shows of it, and each `say` that asks is marked. Proved by a test of each.
+6. The standard show has chat lines, "joined" lines, questions and an auction that starts, counts down and sells. Moved through the times of its table, the page shows each row, and the line of markup shows as its own characters and adds no element. In the first auction the time left reads 30 at 0:20, one less at each second, and 1 at 0:49; each bid shows as the top bid with its bidder; at 0:50 the part says that the item sold, to whom and for how much, the chat names the winner, and two products wait; at 0:55 nothing is on sale. The second ends unsold at 1:25, and its product still waits. The number watching is the show's own and one more for each join so far. `standard` holds, as data, every name and every word the page shows of it, and each `say` that asks is marked; of the messages, two of those alone hold a question mark. Proved by a test of each; how a message begins, by `questions`' line 1.
 7. A test can give a show of its own. With `attach` given one, the page shows that show's start and plays its happenings. 500 lines at one same time are all in the chat, in the list's order, after one `to`. `attach` refuses a show that cannot happen, and names the happening, for each of the five ways Behaviour lists, a bid at the very time its auction ends among them. A start at that time is taken, and the winner's notice stands above that time's lines. Proved by a test of each.
 8. The show goes on, whatever is done to the structure. In a remade chat, the lines the show adds come in that same make. A part that was removed while the show went on shows, once restored, where the show stands. A `rename` in mid-show loses no line. Of two tabs of one context, a `to` or a change told to one leaves the other as it was. Proved by a test of each.
 9. It draws a make, and the show plays into it. With `attach` given a make that holds a `div` inside a `p` and lacks a kind and a word's spot, the live screen, read in the browser, is as "A make" says, element for element, and holds nothing beyond it: at the start, and at each time of the standard show's table, the bidder empty before the first bid. The picture plays in the part's `video`, and with a make that has none there, none plays. Lines 4, 5 and 8 hold on this page too, a remade part without its label's word. Proved by a test of each.
 
 ## 5. Decisions
 
-Each was taken by the helper that designed the module, on
-2026-12-22. The module shows a seller nothing, and each can be
+Each was taken by a helper, at the design on 2026-12-22 or at a
+look since. The module shows a seller nothing, and each can be
 undone later.
 
 | Decision | Why | What else was considered |
@@ -250,6 +249,7 @@ undone later.
 | What the builders do not know is kept plain and not guessed at: both addresses are made up, in one place; an auction has a fixed length, and its end shows for five seconds; nothing is there for a seller to press. Taken, and kept, as the owner answered on 22 December 2026. | No builder has seen Whatnot's addresses, its rules for an auction's last seconds or its controls, and a saved copy drops addresses (D12). Which address is the seller live page is `shell`'s to say ([lifecycle.md](lifecycle.md)). | Guesses dressed as Whatnot's own: a reader proved against one, and each to undo. |
 | Proved end to end alone, and the done-check stays. The face gives `nowhere`. Taken, and kept, as the owner answered on 22 December 2026. | It lies outside `src/`, where alone unit tests are looked for. One proxy setting, said once, for every test that must reach nothing real (L5). | Unit tests of the show's data: the runner's settings would have to change, which are a coder's (D19). |
 | Given a make, the fake draws it and adds only class names: no link, nothing planted. A kind that the make lacks is drawn as on the hand-made page, marked as a guess. Taken, for review. | `fake-from-capture` leaves the drawing here, and its line 1 lets the page hold no more than a copy never keeps. No copy shows an item just sold, and a show with a sale must play; the mark keeps a reader off the guess (L1). | A show refused where its kind lacks. Nothing drawn there: a show poorer in silence. |
+| Of the standard show's three questions, one alone has no mark. Taken, for review. | `questions`' line 1 names one such, whichever rule the owner chooses. | Two without. |
 
 ## 6. Map
 
@@ -283,7 +283,9 @@ behind a proxy that led nowhere. A throwaway extension's script saw
 500 lines that one step added, and its asks passed the route.
 
 **The look after fake-from-capture 1 (2026-12-22).** For the make
-that its design leaves the fake to draw: "A make", `make` in the
-face, line 9, the last decision, slice 4. The eighth decision lost
-its clause on other makes. That design tried the drawing by script.
-Entry 1 was cut for room: the doc is at its cap (`docs/QUEUE.md`).
+that it leaves the fake to draw: "A make", `make` in the face,
+line 9, the tenth decision, slice 4; the eighth lost a clause.
+
+**The look after questions 1 (2026-12-23).** Its line 1 holds the
+standard show to its rule: the row on the messages, line 6, the
+last decision.
