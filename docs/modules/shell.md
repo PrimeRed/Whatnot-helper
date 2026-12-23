@@ -1,6 +1,6 @@
 ---
 module: shell
-state: built
+state: building
 approved: 2026-12-22
 kind: extension
 phase: 1
@@ -10,12 +10,13 @@ files: [src/shell/**, e2e/shell/**, src/entrypoints/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/shell/ && pnpm -s e2e e2e/shell/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of shell", size: S, state: landed}
   - {id: 2, kind: build, title: "the extension loads on the seller page and nowhere else", size: M, state: landed}
   - {id: 3, kind: build, title: "its tests hold under the helper's screen, and with any item on `store`'s list", size: S, state: landed}
   - {id: 4, kind: build, title: "its tests hold with any kind on the door's list, and take what a later module adds to the manifest from one list", size: S, state: landed}
+  - {id: 5, kind: build, title: "a show's code, given to the parts that go by it", size: S, state: todo}
 ---
 
 # shell: the extension itself, on Whatnot's seller page
@@ -36,6 +37,10 @@ lets a page in by it. One show's page is one place, whatever follows
 `?` or `#`, and with or without a `/` at its end. A page below a
 show's is no show's page. Another show's is another place, and every
 other address is one place together.
+
+**A show's code** is the last part of that address, and tells one show
+from the next. A part that goes by it, as `show-log` does, asks
+`showOf`, and takes no address apart itself. Slice 5 builds that.
 
 **The page's script.** Chrome starts it in the top frame of every
 page of `https://www.whatnot.com` that is loaded while the helper is
@@ -124,8 +129,8 @@ off. The script uses none of it (L11).
 - What a part shows and does, and its words for a failure: the
   part's. Whether a show is live at that address: the page readers'
   (L5).
-- The helper's own pages, the first of them `settings`': each is a
-  file of its module's among the entry points (Interface).
+- The helper's own pages, the first of them `show-log`'s `Past
+  shows`: each is its module's, among the entry points (Interface).
 - A description, a picture and the least Chrome it runs on:
   `store-listing`, before the store (`docs/QUEUE.md`).
 
@@ -142,6 +147,9 @@ others their places starts before them.
 
 ```ts
 function sellerPage(address: URL): boolean
+
+// The show's code as the address has it, or null where `sellerPage` says no. Slice 5.
+function showOf(address: URL): string | null
 
 // The page's script: called once, with the list of parts.
 function startPage(parts: readonly PagePart[]): Stop
@@ -201,9 +209,14 @@ type Loaded = {
   hands it over in the call instead: so `screen`'s seat will reach
   `page-capture`'s button
   ([page-capture](page-capture.md#5-decisions)).
-- A helper's own page is one more file in `src/entrypoints/`, added
-  by the module whose page it is, which does no more than start
-  that module.
+- A helper's own page is one more folder in `src/entrypoints/`, added
+  by the module whose page it is: an `index.html`, whose name in the
+  helper is the folder's, and the script it names, which does no more
+  than start that module. It is a sensitive path too. Tried with a
+  rough `past-shows`: it adds nothing to the manifest, the background
+  part opens it in a tab with no permission more, its script's import of
+  another module's face passes the checks, and the door does not take it
+  for a show's page.
 - What the manifest may ask for is in `wxt.config.ts`, the
   project's own file, and is D14's to widen. Once the owner has, the
   slice that needs the new thing adds it: there, to what
@@ -269,6 +282,8 @@ and with `unlimitedStorage`, and without them):
   addresses after `connect-src`, and the order there says nothing. A
   test shows each, on a made-up manifest and list.
 
+Slice 5 adds to line 8 what it says of `showOf`, and changes no other.
+
 1. Loaded in Chrome, it starts on Whatnot's seller live page and on no other page. A tab that opens `addresses.live` gets the mark `on`. A tab that opens `addresses.elsewhere`, or another address of the host, has the script's world and no mark. A tab at a page of another host, which a route of the test's answers, has no world of the script. From the script's world on the live screen, a line that the show adds at a `to` is found in the page. With `loaded` told a make that the test wrote, an element that this make alone holds is found there too. Proved by a test of each, in `e2e/shell/where-it-starts.spec.ts`.
 2. Its built manifest asks for whatnot.com alone (D14). The manifest that the build wrote is, row for row, as Behaviour's table has it. On Chromium, Whatnot's own world has no `chrome.runtime` to send by. A fetch of the background part to another address fails, and the fake's `refused` does not hold it, while a fetch of the helper's own manifest is answered. A socket of the background part to another address fails, and the background part gets Chrome's word that the policy stopped it: a `securitypolicyviolation` event that names `connect-src`. A fetch from the script's world to another host is found in `refused`. Proved by a test of each, in `e2e/shell/what-it-asks.spec.ts`.
 3. After the background part has slept and woken, the page's script still gets its answers (L2). With the mark `on`, the test stops the background part and sees it gone. After a move to the other screen and back the mark is `on` again, and the background part runs. Proved by a test, in `e2e/shell/sleep.spec.ts`.
@@ -276,14 +291,14 @@ and with `unlimitedStorage`, and without them):
 5. After the extension reloads, nothing of the helper's own is left in the open page, and a load brings the helper back. With the mark `on`: after the reload the mark is gone, the script's world reads no id of the extension, and the mark stays off through a move away and back. After the page is loaded again the mark is `on`. Proved by a test, in `e2e/shell/reload.spec.ts`.
 6. On Chromium, the door lets in the helper's own script on a seller page and nobody else. `shell.hello` sent from the script's world on the live screen is answered. Sent from the script's world on the other screen, it is `refused` with `sender`. A message that a second, made-up extension sends to the helper finds nobody listening. Proved by a test of each, in `e2e/shell/door.spec.ts`.
 7. On Chromium, the storage is closed to the page's script and kept over a restart. After a start the area comes to hold `item:store.tidied` at the helper's version, and a read of the area from the script's world is refused. The built script of the page holds no code that opens the storage, and the background part's does. After `again`, a key that the test put there before is still there, and the read is still refused. In a next `loaded` that key is not there. Proved by a test of each, in `e2e/shell/storage.spec.ts`.
-8. `sellerPage` takes a show's address and no other. It says yes to the address the first open question settles, with and without what follows `?` and `#`, and with a `/` at its end; and no to another path of the host, one below a show's among them, to the same path at another host, at `whatnot.com` without `www`, and by plain `http`. Two shows' addresses are two places, one show's with another `?` or `#` is one, and all other addresses are one. Proved by a test of each, in `src/shell/seller-page.test.ts`.
+8. `sellerPage` takes a show's address and no other. It says yes to the address the first open question settles, with and without what follows `?` and `#`, and with a `/` at its end; and no to another path of the host, one below a show's among them, to the same path at another host, at `whatnot.com` without `www`, and by plain `http`. Two shows' addresses are two places, one show's with another `?` or `#` is one, and all other addresses are one. `showOf` gives the show's code, to the letter, for each address that `sellerPage` takes, the same one whatever follows `?` and `#` and with a `/` at the end, and `null` for each that it does not take. Proved by a test of each, in `src/shell/seller-page.test.ts`.
 9. `startPage` starts the parts with the place, and marks the page. At a seller live address each part is called once, in the list's order, with a life and the address; one `shell.hello` is sent; and the mark is `on` for an answer, `alone` for `refused` and for `unanswered`. When one part throws, the others are still called, and the error reaches the `error` event of the script's own world, uncaught. At another address no part is called, nothing is sent and no mark is set. A move within one show calls nothing again. A move to another show ends the life and calls each part with a new one. After a move away the mark is gone, and so is what a part set through its life; an answer that comes after it sets no mark. Proved by a test of each, in `src/shell/page.test.ts`.
 10. `startBackground` has the door open and the closing asked by the time it returns. A `shell.hello` handed in at once, from the sender Chrome names for a seller page's script, is answered with nothing; the same from an own page is `refused` with `sender`; `shut` was called once. Where `shut` gives `failed`, nothing is thrown and the door stands. Proved by a test of each, in `src/shell/background.test.ts`.
 
 ## 5. Decisions
 
 Each was taken by a helper, at the design on 2026-12-22, at a look
-since, or, the last two, at the build on 2026-12-23. None changes
+since, or, two of them, at the build on 2026-12-23. None changes
 what a person types or reads, and each can be undone later.
 
 | Decision | Why | What else was considered |
@@ -301,6 +316,7 @@ what a person types or reads, and each can be undone later.
 | `loaded` takes a make, and hands it to the fake as it is. Taken, and kept, as the owner answered on 23 December 2026. | [try-quiet-chat](try-quiet-chat.md#3-interface) needs the built helper on Whatnot's real structure, where its readers work. One way of loading stays (L5). | Such a test loading the helper itself. |
 | What a later module adds to the manifest is one line of its own on a list, `added`, and that module's slice writes it. Taken, for review, on 2026-12-23. | The owner's answer on `unlimitedStorage` may come after slice 4, and `log-store` 2 waits for it anyway. The test stays exact, and a far side or a page of the helper's own needs no slice here either. | A slice here that asks for `unlimitedStorage`: it would wait on another module's question, and be for nothing after a no. The test loosened to what `pnpm -s manifest` lets through: a permission that nobody needs would pass. |
 | `store`'s `shut` is handed to `startBackground` by the background part's entry file. Taken, for review, on 2026-12-23. | `src/shell/` is in the page's script as well. Imported there, `store` brought along the code that opens the storage (D13). Since `store` 3 the build leaves that out (tried), and handed in, it does not hang on the build. | Importing `store` in `src/shell/`, as was first built. A face of its own for the background part. |
+| `showOf` gives a show's code to any part that asks. Taken, for review, on 2026-12-23. | [show-log](show-log.md#3-interface) keeps each show under its code. The address is the owner's to correct, so one file alone knows its form. | The code handed to each part beside the address: every part would get what one needs. `show-log` taking the address apart itself: a second place to put right. |
 | A show's address may end in a `/`, and nothing may follow that. Taken, for review, on 2026-12-23. | The owner gave the address up to the show's code. A `/` more is the same page to any site, and a helper that stayed away for it would look broken. What lies below a show's page is not known, and may be no page to run a show from. | The address without the `/` alone. Every page below a show's as well. |
 
 ## 6. Map
@@ -316,7 +332,8 @@ what a person types or reads, and each can be undone later.
   reload. [router.md](router.md): `open`, `ask`, the table, who may
   ask. [store.md](store.md): `shut`, and its `entries`.
   [types.md](types.md): the list. [log-store.md](log-store.md): the
-  next module on the door's table. [fake-whatnot.md](fake-whatnot.md):
+  next module on the door's table. [show-log.md](show-log.md): who
+  asks for `showOf`, and brings the first own page. [fake-whatnot.md](fake-whatnot.md):
   `attach`, `addresses`, `nowhere`, `refused`, "A make".
 - [page-capture.md](page-capture.md): the first part on the list,
   and what it leaves out of a copy by the mark's name.
@@ -387,7 +404,9 @@ Decided: It comes back by itself within seconds, by the owner, 22
 Built on 2026-12-23, in three build slices after the design of
 2026-12-22 and three looks at it. The second and the third, `shell` 3
 and 4, changed tests alone. What they settled is in the sections
-above. One thing is otherwise than `log-store`'s design has it: its
-slice 2 itself asks for `unlimitedStorage` after a yes, by a line on
-`added`, and no slice here does.
+above.
 affects: log-store
+
+**The look after `show-log` 1 (2026-12-23).** The design stands. That
+module asks for one thing the face lacks, a show's code, and slice 5 is
+added for it. An own page is a folder, not one file (Interface).
