@@ -10,7 +10,7 @@ files: [src/shell/**, e2e/shell/**, src/entrypoints/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/shell/ && pnpm -s e2e e2e/shell/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of shell", size: S, state: landed}
   - {id: 2, kind: build, title: "the extension loads on the seller page and nowhere else", size: M, state: landed}
@@ -57,7 +57,10 @@ one, which Whatnot's page does not see.
 **The mark** is the attribute `data-whatnot-helper` on the page's
 root element. By it a test, a coder and Whatnot's own page can tell
 that the helper is on: nothing is built to hide it (D5, D16). It
-is no reading of Whatnot's page (L1): every page has its root.
+is no reading of Whatnot's page (L1): every page has its root. The
+name of any other mark of the helper's begins with this one's, as
+`page-video`'s does: by that a saved copy leaves them all out
+([page-capture](page-capture.md#2-behaviour)).
 
 **The background part.** In its first turn, each time Chrome starts
 it and before it waits for anything, it opens `router`'s door, with
@@ -99,10 +102,11 @@ without it until it is loaded again (tried).
 **When the extension reloads**, as at an update, the copy of the
 script in an open page is cut off. `lifecycle` ends its life within
 a second: the parts and the mark leave, and Whatnot's own page
-stands as it was (D10). Chrome starts no new copy there (tried).
-The owner settled that it then comes back by itself (the second
-open question). That is not built yet (`docs/QUEUE.md`): until
-it is, nothing is said, and a load brings the helper back.
+stands as it was (D10; tried with `page-capture`'s button there).
+Chrome starts no new copy there (tried). The owner settled that it
+then comes back by itself (the second open question). That is not
+built yet (`docs/QUEUE.md`): until it is, nothing is said, and a
+load brings the helper back.
 
 **What WXT does on its own** in the page, before it calls the
 script: it sends one event on the document, named with the helper's
@@ -126,8 +130,8 @@ Its face is [src/shell/index.ts](../../src/shell/index.ts), and with
 it the two lists: the page's parts in
 [content.ts](../../src/entrypoints/content.ts) and the door's table
 in [background.ts](../../src/entrypoints/background.ts), both in
-`src/entrypoints/`. Both are empty of features yet: no part is on
-the first, and `store`'s entries alone are on the second.
+`src/entrypoints/`. So far one part is on the first, `page-capture`'s
+button, and `store`'s entries alone are on the second.
 
 ```ts
 function sellerPage(address: URL): boolean
@@ -170,6 +174,15 @@ type Loaded = {
   that builds what the line starts, as a kind goes onto the list in
   `types`. The type check holds the door's table to that list. Both
   files are sensitive paths.
+- A line in the parts' list may be a call that gives the part, as
+  `capture()` is. The call is made on every page of the host, before
+  any address is looked at, so it sets and changes nothing: that is
+  the part's to do, once it has its life.
+- A part imports what it needs of another module from that module's
+  face. Where that would close a ring of `depends`, the entry file
+  hands it over in the call instead: so `screen`'s seat will reach
+  `page-capture`'s button
+  ([page-capture](page-capture.md#5-decisions)).
 - A helper's own page is one more file in `src/entrypoints/`, added
   by the module whose page it is, which does no more than start
   that module.
@@ -244,6 +257,8 @@ what a person types or reads, and each can be undone later.
   ask. [store.md](store.md): `shut`, and its `entries`.
   [types.md](types.md): the list. [fake-whatnot.md](fake-whatnot.md):
   `attach`, `addresses`, `nowhere`, `refused`, "A make".
+- [page-capture.md](page-capture.md): the first part on the list,
+  and what it leaves out of a copy by the mark's name.
 - [wxt.config.ts](../../wxt.config.ts): the name, the host,
   `storage` and the policy: a sensitive path.
   [tools/checks/manifest.mjs](../../tools/checks/manifest.mjs):
