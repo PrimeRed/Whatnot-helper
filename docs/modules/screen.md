@@ -283,6 +283,12 @@ presses is not among them: those are the open questions.
 
 ### Is this the right layout for the helper's screen? In the middle: what is on sale, in a block 120 px high, and under it your video at the full height that is left, which is 467 by 830 on a 1920 by 1080 monitor. On the right: the actions, with "Run next" filling the half nearest the video, and the host's buttons in a strip along the bottom. On the left: the chat, and under it the questions. In the bottom left corner, on the helper's screen and on Whatnot's own alike: the button that switches between the two, "Capture", and later "Stop everything"; on the helper's screen also "Swap sides". Dark, with light text. A message of the helper's shows in a band across the top, only while there is one, and the video is a little smaller for as long. On Whatnot's own screen such a message shows above the corner's buttons, up to 480 px wide.
 
+Decided: Both 2 and 3: the actions on the left and the chat on the right
+  to begin with, and the video at the full height of the window, 534 by
+  950, with the block of what is on sale at the top of the actions side
+  and each side 67 px narrower. The rest of the layout is as the
+  question has it, by the owner, 23 December 2026.
+
 The figures for each area, and what happens in a smaller window, are
 under "The layout".
 
