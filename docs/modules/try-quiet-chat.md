@@ -10,7 +10,7 @@ files: [e2e/try-quiet-chat/**]
 sources: []
 connectors: []
 done_check: "pnpm -s e2e e2e/try-quiet-chat/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of try-quiet-chat", size: S, state: landed}
   - {id: 2, kind: build, title: "the walkthrough test", size: S, state: todo}
@@ -51,9 +51,7 @@ what the page shows.
 **The helper's screen comes** as
 [screen](screen.md#2-behaviour) has it for a seller who never saw a
 show with the helper, since `loaded` starts with an empty profile:
-by itself as designed, and after one press of the switch, should
-the owner settle that Whatnot's own screen always shows first
-([its fourth open question](screen.md#7-open-questions)).
+by itself, with no press.
 
 **The video in the centre** means the `video` of the fake's page:
 its box has its middle at the window's, from left to right, and is
@@ -73,52 +71,58 @@ or more, ten of them in one step, and none shows. The message whose
 only word is "joined" shows, and the one that would be markup shows
 as its own characters (D15).
 
-**The questions** are held to [questions' rule](questions.md#2-behaviour)
-as the owner settles it: at 2:00 the rows are the three messages
-of `standard` whose `asks` is set, or the two that hold a question
-mark, should the owner choose the mark alone; in the order that
-`questions` has them, the oldest on top as designed. The tick is a
-real press, on the top row. The ticked question's line stays in the chat: a tick takes
+**The questions** are held to [questions' rule](questions.md#2-behaviour),
+as the owner settled it: at 2:00 the rows are the three messages of
+`standard` whose `asks` is set, one of them with no question mark,
+the oldest on top. The tick is a real press, on the top row. The ticked question's line stays in the chat: a tick takes
 nothing from it.
 
 **The switch and back.** What lies at a point beside the video's
 place is the helper's own element while its screen shows, and an
-element of the fake's page once it does not (tried). The test asks
+element of the fake's page once it does not (tried). The point is
+clear of the corner's box, which stays on both screens. The test asks
 the page what lies there, and presses nothing: a later phase puts
-controls at such a point, and what a press on the picture does is
-`page-video`'s first open question. On Whatnot's own screen the `video`
+controls at such a point, and the picture is the handle by which the
+video is dragged. On Whatnot's own screen the `video`
 has another box than in the centre, and plays. Nothing is loaded
 for either press: the chat and the ticks are held in the page, so
 they are as they were left.
 
 **What it does not walk through.** A fault: no part is off on this
 path, and the line that says one is off comes after five seconds of
-the helper's own timer, which no test can move (Decisions). A reload, `Show joins`, `Swap sides`, `Undo`,
-the list while it is scrolled back: each is proved in its module's
-own tests.
+the helper's own timer, which no test can move (Decisions). A
+reload, `Show joins`, `Swap sides`, the video's moving, `Undo`, the
+list while it is scrolled back: each is proved in its module's own
+tests. Lines that come while Whatnot's own screen shows: `questions`
+proves its half, and `quiet-chat` has only tried its own
+(`docs/QUEUE.md`).
 
 **The owner's try** is line 5: the first time the helper's screen
 meets the real Whatnot, by the owner's own hand, in the owner's own
 Chrome, once phase 2 is built. No test and no session reaches the
 real Whatnot for it (L5). A conversation tells the owner the steps
 in plain words, from this table, with each button's word as its
-module's doc then has it. The open question asks whether it is the
-try the owner wants.
+module's doc then has it. The switch, here by the word it bears, is
+the corner's second button: Capture is the first
+([screen](screen.md#2-behaviour)). The owner settled on a
+private show first and then a real one; step 6 was added since
+(Decisions).
 
 | Step | The owner | And then sees |
 |---|---|---|
 | 1 | gets the newer helper into Chrome, the way [try-capture](try-capture.md#7-open-questions) settled: a zip from a conversation, its files in the old ones' place, the reload arrow on the helper's card | Chrome lists `Whatnot-helper` |
-| 2 | starts a private show, with OBS sending the picture, and loads its page again. Where Whatnot's own screen shows, presses the corner's first button | the helper's screen: the video in the middle, whole; the chat on one side and the questions under it; the buttons in the bottom left corner |
-| 3 | presses the corner's first button | Whatnot's page as ever, the video where Whatnot has it, and the helper's buttons in the corner |
-| 4 | types a question into Whatnot's chat, with a question mark, and presses the corner's first button again | the helper's screen, with that line in the chat, once, and among the questions |
+| 2 | starts a private show, with OBS sending the picture, and loads its page again. Where Whatnot's own screen shows, presses `Helper (F2)` in the bottom left corner | the helper's screen: the video in the middle, whole; the chat on one side and the questions under it; the buttons in the bottom left corner |
+| 3 | presses `Whatnot (F2)` in the same corner | Whatnot's page as ever, the video where Whatnot has it, and the helper's buttons in the corner |
+| 4 | types a question into Whatnot's chat, with a question mark, and presses `Helper (F2)` | the helper's screen, with that line in the chat, once, and among the questions |
 | 5 | ticks it | it is gone from the questions, and still in the chat |
-| 6 | on a real show, runs the show with the helper's screen open | the video in the middle. Each message at the chat's foot as it comes, once. No "joined" line while viewers come in |
-| 7 | answers questions aloud, and ticks each off | each gone from the questions at its tick |
-| 8 | goes to Whatnot's own screen to write in the chat, and to end the show (D10) | one press each way, and nothing lost on the way back |
-| 9 | after the show, tells a conversation what they saw | the try written down, as line 5 has it |
+| 6 | takes hold of the picture and drags it left, then right, and double-clicks it | the video goes with the mouse at its full height, plays on, and stays where it is let go, with the two sides sharing the rest. After the double-click it is in the middle again |
+| 7 | on a real show, runs the show with the helper's screen open | the video in the middle, where step 6 left it, until they drag it. Each message at the chat's foot as it comes, once. No "joined" line while viewers come in |
+| 8 | answers questions aloud, and ticks each off | each gone from the questions at its tick |
+| 9 | goes to Whatnot's own screen to write in the chat, and to end the show (D10) | one press each way, and nothing lost on the way back |
+| 10 | after the show, tells a conversation what they saw | the try written down, as line 5 has it |
 
 The helper's screen has no box to type in before phase 3: steps 4
-and 8 are how a seller writes until then. A page that was open
+and 9 are how a seller writes until then. A page that was open
 before the newer helper came is loaded again
 ([shell.md](shell.md#2-behaviour)).
 
@@ -141,6 +145,8 @@ shows the builders what Whatnot's page has there (D12).
 | a line twice | Whatnot's chat takes lines out and puts them back | whether it was after a visit to Whatnot's own screen |
 | a question that was not listed, or a line listed that asks nothing | `questions`' rule, tried on no real chat before | what kind of line it was, and how often |
 | two questions gone at one press; a line so long that it fills the chat; a scrollbar of Whatnot's beside the helper's screen | each was to be watched for here | that it happened |
+| the video not following the mouse, jumping, pausing, or moving when they did not mean it to | Whatnot's page does something at such a press that the fake does not, or 6 px is too little before it moves | what the hand did, and what the video did |
+| nothing that told them the video can be dragged | the mouse's open hand is not enough | whether another seller would find it |
 | that they went to Whatnot's own screen often, to write | typing may be wanted before phase 3 | how often, and whether it was in the way |
 | Whatnot's page not as ever on its own screen | the helper is in its way (D10). The owner switches the helper off in Chrome's list and loads the page again | what was missing, slow or stuck |
 
@@ -175,10 +181,10 @@ tickOf(row: Locator): Locator     // e2e/questions/hands.ts: that row's tick
 
 - `Loaded`'s `mark` and `fake` give the mark and `refused`, and the
   fake's `Tab` gives `to`.
-- `make` in `loaded`, and the two files of hands, are not in their
-  modules' designs yet. This design asks for them, by `affects:`
-  under Built: a look of each adds them, under these names or its
-  own, and slice 2 takes them as it finds them. A hand gives a
+- `make` in `loaded`, and the two files of hands, are in their
+  modules' designs under these names. `loaded` has its `make`
+  already; the hands come with the slices that build `screen` and
+  `questions`, and slice 2 takes them as it finds them. A hand gives a
   locator of Playwright's and holds its module's words, as
   `page-capture`'s `saved` does for Capture.
 - The chat's list it finds itself, as the one `log` of the helper's
@@ -200,9 +206,9 @@ the slice before that, a helper reports it blocked. Line 5 is the
 owner's, after phase 2 is built, and no slice's: with it the phase
 ends ([PLAN.md](../PLAN.md#phases)).
 
-1. The helper's screen opens on the fake show, with the video in the centre. A tab that opens `addresses.elsewhere` bears no mark, and the helper's screen is not in sight. After a press of the link there, with no load, the page bears the mark `on` and the helper's screen comes into sight: by itself, or after one press of the switch, as the owner settles for `screen` which screen shows first. The `video`'s box then has its middle at the window's, from left to right, is upright 9:16, each to within a pixel, and is as high as `screen`'s layout has the video's place in a window 1920 by 950. A picture of the screen shows the fake's picture at that box's middle. The `video` is not paused, and its time moves on. Proved by `e2e/try-quiet-chat/walkthrough.spec.ts`.
+1. The helper's screen opens on the fake show, with the video in the centre. A tab that opens `addresses.elsewhere` bears no mark, and the helper's screen is not in sight. After a press of the link there, with no load, the page bears the mark `on` and the helper's screen comes into sight by itself. The `video`'s box then has its middle at the window's, from left to right, is upright 9:16, each to within a pixel, and is as high as `screen`'s layout has the video's place in a window 1920 by 950. A picture of the screen shows the fake's picture at that box's middle. The `video` is not paused, and its time moves on. Proved by `e2e/try-quiet-chat/walkthrough.spec.ts`.
 2. The chat shows no "joined" line while the fake show posts many. With the show at its start, and after each of four steps or more to 2:00, one of them over the ten joins at one time: the text of the helper's one `log`, its white space left out, is that of the show's messages and notices so far, in order, each once, a message as its `who` and then its `text`, with the notice that names the first sale's winner among them, and nothing else. At 2:00 the show has posted 20 joins or more. The message whose only word is "joined" is in the list, and the one that would be markup as its own characters. Proved by `e2e/try-quiet-chat/walkthrough.spec.ts`.
-3. A question from the fake chat is ticked off. With the show at 2:00 the questions' rows are the messages of `standard` that ask by `questions`' rule, in `questions`' order, each as the owner settled it, and each with who asked and its words. After a real press of the top row's tick that row is gone, the others stand in their order, and the chat's list is as it was, the question's own line in it. Proved by `e2e/try-quiet-chat/walkthrough.spec.ts`.
+3. A question from the fake chat is ticked off. With the show at 2:00 the questions' rows are the three messages of `standard` whose `asks` is set, the oldest on top, each with who asked and its words. After a real press of the top row's tick that row is gone, the others stand in their order, and the chat's list is as it was, the question's own line in it. Proved by `e2e/try-quiet-chat/walkthrough.spec.ts`.
 4. One press goes back to Whatnot's own screen. After one press of the switch the helper's screen is out of sight; what lies at a point beside the video's place, which was the helper's element before, is an element of the fake's page, asked of the page with no press; and the `video` has another box than in line 1, and plays. After one more press the helper's screen shows as it was left: the video as in line 1, the chat's list as at 2:00, the questions as after the tick. From the first step to the last the `video` heard no `pause`, the fake was asked for no page after the first, and its `refused` is empty. Proved by `e2e/try-quiet-chat/walkthrough.spec.ts`.
 5. By hand, the owner: the same on a real show. The owner has done the steps of "The owner's try" with the built phase 2 in their own Chrome. On a real show the helper's screen showed with the video in the middle, no "joined" line showed in its chat while viewers came in, a question was ticked off, and one press went back to Whatnot's own screen. A conversation has written the day and what the owner saw as an entry under Built here, and each fault as a line under Defects in `docs/QUEUE.md`, with no viewer's name and no viewer's word in either. By hand.
 
@@ -210,18 +216,20 @@ ends ([PLAN.md](../PLAN.md#phases)).
 
 Each was taken by the helper that designed the module, on
 2026-12-23, and each can be undone later. What the owner does in
-the try is not among them: that is the open question.
+the try is the owner's answer, under Open questions, but for the
+last: the look after `screen`'s added a step to it.
 
 | Decision | Why | What else was considered |
 |---|---|---|
 | The walkthrough runs on the project's own make, with the standard show, through `loaded`. Taken, and kept, as the owner answered on 23 December 2026. | `page-chat`'s finder is written from the owner's copies, and nothing holds it to the hand-made page ([page-chat.md](page-chat.md#5-decisions)). Each feature proves its chat from a bundle with no extension. `standard` holds the hard lines. | The hand-made page: no chat is read there. A show of its own: the hard lines written again. |
 | It comes to the show by a move from another page of Whatnot's, and takes the screen that `screen` shows a first time. Taken, and kept, as the owner answered on 23 December 2026. | A seller comes to a show from Whatnot's other pages ([shell.md](shell.md#5-decisions)). On that path every part of phase 2 has to work with the others on the make's page, which no test of one of them shows. | A load of the show's address: what the modules' own tests do. |
 | It presses with hands that `screen` and `questions` give, reads the chat by its role, and holds no word of the helper's. Taken, and kept, as the owner answered on 23 December 2026. | One home for each word ([try-capture.md](try-capture.md#5-decisions)). The owner may change a button's word after the very try that ends this phase. A slice of `screen` that changes one could not land if this test held it: the full check runs this test, and its file is another module's. The chat's text needs no word of the helper's. | Finding each control by its role and its name, as Presentation has them: the words in two places. A hand of `quiet-chat`'s too: a look more, for a list that a role finds. |
-| It lets the show run to its end before the tick, and reads the chat after each step. Taken, and kept, as the owner answered on 23 December 2026. | When the show asks each question is `fake-whatnot` 3's to write. At 2:00 all are asked, and every join has come. | A tick in mid-show, and lines that come while Whatnot's own screen shows: `quiet-chat`'s line 3 proves the list's coming back. |
-| The chat is held to its whole text, and the questions to the rule as the owner settles it. Taken, and kept, as the owner answered on 23 December 2026. | One comparison then refuses a join, a line twice, a line lost and a word of the helper's among the lines. The rule is `questions`' second open question, which blocks its build: by slice 2 it is settled, and `standard` marks each message that asks. | Looking for the word "joined": a word of `quiet-chat`'s, and the show has a message that reads so. |
-| It goes to Whatnot's own screen and back in one page, with no reload, and walks through no fault. Taken, and kept, as the owner answered on 23 December 2026. | Which screen a reload brings, and whether ticks outlive one, are open questions of `screen` and `questions` that do not block: with no reload the test leans on neither. Where it does lean on an answer still open, as which screen shows first, the order of the questions and their rule, its lines say "as the owner settles". A fault's line needs five real seconds of a timer that no test can move (`docs/QUEUE.md`), and `screen`'s line 7 proves it through `loaded`. | A reload in mid-show. The video removed and restored, as `docs/QUEUE.md` offered. |
+| It lets the show run to its end before the tick, and reads the chat after each step. Taken, and kept, as the owner answered on 23 December 2026. | When the show asks each question is `fake-whatnot` 3's to write. At 2:00 all are asked, and every join has come. | A tick in mid-show, and lines that come while Whatnot's own screen shows: `questions`' line 6 proves its own half. |
+| The chat is held to its whole text, and the questions to the rule as the owner settled it. Taken, and kept, as the owner answered on 23 December 2026. | One comparison then refuses a join, a line twice, a line lost and a word of the helper's among the lines. `standard` marks each message that asks by the rule. | Looking for the word "joined": a word of `quiet-chat`'s, and the show has a message that reads so. |
+| It goes to Whatnot's own screen and back in one page, with no reload, and walks through no fault. Taken, and kept, as the owner answered on 23 December 2026. | Which screen a reload brings, and that ticks do not outlive one, the owner has settled in `screen` and `questions`, whose own tests prove them: with no reload the test leans on neither. What it does lean on the owner has settled: which screen shows first, the order of the questions and their rule. A fault's line needs five real seconds of a timer that no test can move (`docs/QUEUE.md`), and `screen`'s line 7 proves it through `loaded`. | A reload in mid-show. The video removed and restored, as `docs/QUEUE.md` offered. |
 | Line 5 stays by hand, its steps are this doc's, and nothing of a viewer's is written down. Taken, and kept, as the owner answered on 23 December 2026. | No builder can sign in to Whatnot, and no session may reach it (L5). What six designs left to this try is gathered in one table. The project is public (D3). | A trial that a session runs. The lines that went wrong, quoted. |
 | `depends` gains `shell` and `fake-whatnot`. Taken, and kept, as the owner answered on 23 December 2026. | It imports `loaded` and the fake's face. | The list as it stood. |
+| The owner's try names the switch by its word, and has a step for dragging the video, on the private show. Taken, for review, on 2026-12-23. | `screen` has Capture first in the corner now, so "the first button" would make a copy and not switch. The video's moving (D23) is built in phase 2 by `screen` 4, and meets Whatnot's real page first in this try. It adds a minute with nobody watching. Line 5 stands as it was. | "The corner's second button": wrong again once `stop-all` fills the corner. No step: the first drag on Whatnot's page is then in mid-show. |
 
 ## 6. Map
 
@@ -232,8 +240,8 @@ the try is not among them: that is the open question.
   doc and test; how the owner gets a newer helper, and how a copy
   is handed over.
 - [screen.md](screen.md): "The two screens", "The switch", "Which
-  shows first", the layout's table for the video's place, and its
-  open questions. [quiet-chat.md](quiet-chat.md): "What shows", and
+  shows first", "Moving the video", and the layout's table for the
+  video's place and the corner's box. [quiet-chat.md](quiet-chat.md): "What shows", and
   that the list is a log. [questions.md](questions.md): "Which line
   asks", "A tick". [page-health.md](page-health.md#presentation):
   the band's line.
@@ -253,6 +261,9 @@ the try is not among them: that is the open question.
 
 Decided: Yes, a private show first, then a real one, by the owner, 23
   December 2026.
+
+The button that the question calls the first has since become the
+second: "The owner's try" names it by its word, and has a step more.
 
 - Yes, a private show first, then a real one (recommended): on the
   private show you see with nobody watching that the video, the
@@ -288,3 +299,11 @@ stay five, each made observable. `depends` gained `shell` and
 went there.
 
 affects: shell, screen, questions
+
+**The look after screen's (2026-12-23).** `screen` put Capture first
+in the corner and lets the seller drag the video: the owner's try
+follows both, by the last decision. Where the owner has answered
+since the design, the doc says what was settled, in lines 1 and 3
+too, and the hands it asked for are in their modules' designs. The
+walkthrough's steps stand: it presses the switch by its hand,
+wherever that is in the corner. Nothing was tried anew.
