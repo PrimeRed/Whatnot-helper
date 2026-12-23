@@ -237,6 +237,8 @@ the open questions.
 
 ### On Whatnot's own screen, when does a product leave the list of what is coming up in your show? The helper works out from that list which product is next, and your saved copies of Whatnot's page hold no words, so the builders cannot see whether a sold product still stands in it.
 
+Decided: When it sells, by the owner, 23 December 2026.
+
 - When it sells (recommended): it stays in the list while its
   auction runs, goes when it is sold, and stays if nobody bids. It
   is what the builders took for the test page, and one tap if it is
