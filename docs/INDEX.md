@@ -13,17 +13,17 @@ again.
 | [`router`](modules/router.md) | background | approved | 1 | `types` | 1 of 2 |
 | [`store`](modules/store.md) | background | approved | 1 | `types`, `router` | 1 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | approved | 1 |  | 1 of 4 |
-| [`shell`](modules/shell.md) | extension | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
+| [`shell`](modules/shell.md) | extension | approved, to be looked over | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | parked, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 1 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
 | [`page-health`](modules/page-health.md) | page-reader | designed | 2 | `types`, `lifecycle` | 1 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | designed | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`screen`](modules/screen.md) | screen | designed | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 3 |
+| [`screen`](modules/screen.md) | screen | designed, to be looked over | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 3 |
 | [`page-chat`](modules/page-chat.md) | page-reader | designed | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | designed | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`questions`](modules/questions.md) | feature | designed | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | stub | 2 | `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 0 of 2 |
+| [`questions`](modules/questions.md) | feature | designed, to be looked over | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | stub | 3 | `types` | 0 of 2 |
 | [`page-lineup`](modules/page-lineup.md) | page-reader | stub | 3 | `types`, `lifecycle`, `page-health` | 0 of 2 |
 | [`page-auction`](modules/page-auction.md) | page-reader | stub | 3 | `types`, `lifecycle`, `page-health` | 0 of 2 |
