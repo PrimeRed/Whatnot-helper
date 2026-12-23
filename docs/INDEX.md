@@ -26,7 +26,7 @@ again.
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | approved | 3 | `types`, `lifecycle` | 1 of 2 |
 | [`page-lineup`](modules/page-lineup.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`page-auction`](modules/page-auction.md) | page-reader | stub | 3 | `types`, `lifecycle`, `page-health` | 0 of 2 |
+| [`page-auction`](modules/page-auction.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`page-sales`](modules/page-sales.md) | page-reader | stub | 3 | `types`, `lifecycle`, `page-health` | 0 of 3 |
 | [`page-run`](modules/page-run.md) | page-actor | stub | 3 | `action-guard`, `page-health`, `page-lineup`, `page-auction` | 0 of 3 |
 | [`run-sheet`](modules/run-sheet.md) | feature | stub | 3 | `page-run`, `page-lineup`, `page-auction`, `store`, `screen` | 0 of 3 |
@@ -76,12 +76,11 @@ again.
 
 ## Now
 
-`page-auction` 1: the design of page-auction (design, S).
+`page-sales` 1: the design of page-sales (design, S).
 
 ## Next
 
-`page-sales` 1: the design of page-sales (design, S), once that has
-landed.
+`page-run` 1: the design of page-run (design, S), once that has landed.
 
 ## Parked
 
