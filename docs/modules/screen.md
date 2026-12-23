@@ -9,7 +9,7 @@ files: [src/screen/**, e2e/screen/**]
 sources: [docs/sources/idea.md, docs/sources/sketch-note.md]
 connectors: []
 done_check: "pnpm -s unit src/screen/ && pnpm -s e2e e2e/screen/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of screen", size: S, state: landed}
   - {id: 2, kind: build, title: "the layout round the vertical video, with its places", size: M, state: todo}
@@ -82,7 +82,8 @@ control is lost. The wheel never moves Whatnot's page beneath
 (tried).
 
 On Whatnot's own screen only the box shows, in the same corner, with
-the notice's lines above it, 480 wide at most.
+the notice's lines above it, 480 wide at most. Every other point of
+the window is Whatnot's own.
 
 **A place** is an element in the shadow root that one feature fills.
 The places are a closed list:
@@ -159,6 +160,10 @@ function notice(life: Life, tone: 'fault' | 'news', line: string): Stop
 function shows(life: Life, hear: (event: Shows) => void): Stop
 type Shows = PageEvent<'shows', { helper: boolean }>
 function own(): readonly Element[]
+
+// e2e/screen/hands.ts: for any module's end-to-end test.
+function helperScreen(page: Page): Locator   // the lifted screen, in sight only while it shows
+function theSwitch(page: Page): Locator      // the switch in sight, on whichever screen shows
 ```
 
 - `PagePart` is `shell`'s; `Life` and `Stop` are `lifecycle`'s;
@@ -167,6 +172,9 @@ function own(): readonly Element[]
   `page-video`'s `place` itself, in a part of its own life.
 - A filler's unit test starts the real `screen` with a life first,
   with stand-ins for what jsdom lacks: a dialog's lift, and `ask`.
+- The hands give Playwright's locators, and hold this module's
+  words for other modules' tests. `helperScreen` is not `own`'s
+  element, which is in sight on both screens.
 
 ## Data and state
 
@@ -212,12 +220,14 @@ from a bundle in a world of its own, as
 `unanswered`. Slice 3 builds the rest, puts `screen` on that list,
 and proves it through `shell`'s `loaded`. It is built once
 `page-capture`'s button stands in `tools`: handed the slice before
-that, a helper reports it blocked. `shots.spec.ts` saves a picture
+that, a helper reports it blocked. Slice 2 writes `helperScreen`
+and slice 3 `theSwitch`, and this module's own end-to-end tests find
+the screen and the switch by them. `shots.spec.ts` saves a picture
 of the helper's screen with each side, of it with two lines in the
 notice, and of Whatnot's own screen with the box.
 
 1. On a 1920 by 1080 monitor in a normal Chrome window, everything fits with no scrolling and nothing covers the video. With the helper's screen showing: its box is the window's; neither it nor any area has more to scroll than it shows; each area is where the table of the layout has it and of its size, within a pixel, and no two overlap; the picture of the screen shows the fake's picture at nine points of the video's place, for 1080 by 1920 and 720 by 1280. The same in a window 1280 by 590 and 900 by 480, by the layout's rule. In a window 800 by 400 the screen scrolls, and each control is brought into sight by keys alone. Proved by a test of each.
-2. One press, or one key, goes to Whatnot's own screen, and one comes back. After a press of the switch on the helper's screen: the picture of the screen shows the fake's page, the `video` bears nothing of the helper's and has the box it had before any placing, the fake's own link takes a press, and the switch reads as Presentation has it. After the next press the helper's screen is back, with the video in its place. Through both the `video` hears no `pause`, and the fake is asked for no page. The key does the same from each screen, also with the cursor in the fake's chat box, where nothing is typed. While the helper's screen shows, a press at the point of the fake's link does nothing there, three Escapes change nothing, and the wheel does not move the fake's page. Proved by a test of each.
+2. One press, or one key, goes to Whatnot's own screen, and one comes back. After a press of the switch on the helper's screen: the picture of the screen shows the fake's page, the `video` bears nothing of the helper's and has the box it had before any placing, the fake's own link takes a press, the switch reads as Presentation has it, `helperScreen` is out of sight, and `theSwitch` is the one switch in sight. After the next press the helper's screen is back, `helperScreen` in sight, with the video in its place. Through both the `video` hears no `pause`, and the fake is asked for no page. The key does the same from each screen, also with the cursor in the fake's chat box, where nothing is typed. While the helper's screen shows, a press at the point of the fake's link does nothing there, three Escapes change nothing, and the wheel does not move the fake's page. Proved by a test of each.
 3. Every control is reached by keyboard alone, with focus that shows (D18). On the helper's screen, Tab reaches each button of the box and a button that the test put into each place, and no element of the fake's; Shift and Tab go back. Each shows a ring at least 3 px wide while it has the focus, and Enter and Space press it. On Whatnot's own screen, Tab reaches the box's buttons. The accessibility check finds nothing in the helper's element, on either screen. After a switch the focus is where Behaviour says. Proved by a test of each.
 4. Whatnot's own styles do not change how it looks, and its sizes are in px (L12). With a sheet that the test adds to the fake's page, which sets the root's font size to 10 px and to 30 px, gives every element a colour, a font, a border and a margin marked `!important`, and hides every `div`: each area's box, font size and colour are as without it. Styles handed to `fill` are among the shadow root's sheets and not the page's: by a unit test. `pnpm -s rules` holds the px. Proved by a test of each.
 5. Which side the actions sit on is the seller's choice, since it depends on their mouse hand. At first the actions are on the right. After a press of `Swap sides` each side is where the other was, and the box is where it was. The side is as it was left after a reload, and after `again`. Where the save gives `failed` or `unanswered`, the sides swap all the same: by a unit test. Proved by a test of each.
@@ -229,8 +239,8 @@ notice, and of Whatnot's own screen with the box.
 
 ## 5. Decisions
 
-Each was taken by the helper that designed the module, on
-2026-12-23, and each can be undone later. What a person sees and
+Each was taken by a helper, at the design on 2026-12-23 or at a
+look since, and each can be undone later. What a person sees and
 presses is not among them: those are the open questions.
 
 | Decision | Why | What else was considered |
@@ -243,6 +253,7 @@ presses is not among them: those are the open questions.
 | The side and the screen last shown are one item of `store`, saved at each change, and the side is swapped by a button on the screen. Taken, for review. | Line 5 is phase 2's, and `settings` comes in phase 4. A reload in mid-show comes back to the same screen (D1). | The side on the settings page alone. Nothing kept. |
 | Keys pressed in the helper's screen are stopped at its element, and the switch's key is heard at the window. Taken, for review. | Tried: a listener of the page's on its document then hears none, one set at the window to hear first still does, and the key is heard on both screens. A shortcut of Whatnot's must not fire from a box of the helper's. | Letting them through. |
 | Proved end to end and by unit tests; the done-check runs both; `depends` gains `types`, `store` and `fake-whatnot`. Slice 2 builds `notice` too, and the screen is first started by slice 3. Taken, for review. | Layout, focus and the lift are Chromium's alone (tried). `page-capture` needs `fill` and `notice` to move, and its box must have moved before the screen is lifted over it. D10 holds at every landing. | The end-to-end tests alone. A screen landed with no way back, or over the Capture button. |
+| `e2e/screen/hands.ts` gives any module's test the helper's screen and the switch. Taken, for review. | [try-quiet-chat](try-quiet-chat.md#5-decisions) presses the switch, and the owner may yet change its words: held in another module's test, a word would keep a slice of this one from landing. This module's tests use the hands, so one that finds nothing fails here first. | Each test finding them by role and name: the words in two places. |
 
 ## 6. Map
 
@@ -259,6 +270,8 @@ presses is not among them: those are the open questions.
   [store.md](store.md): an item's line, `askRead`, `askSave`.
 - [page-capture.md](page-capture.md): its box and its lines, which
   move here; `scrub` and its `own`.
+- [try-quiet-chat.md](try-quiet-chat.md): the walkthrough that the
+  hands are for.
 - [fake-whatnot.md](fake-whatnot.md): the live screen, `remove` and
   `restore`, the two addresses.
 - [eslint.config.js](../../eslint.config.js): what `src/screen/`
@@ -371,8 +384,13 @@ by 830, each side 726.56 wide, and under a line of 38 px the place
 was 445 by 792. Headless Chromium draws no scrollbar, so whether one
 of Whatnot's page shows beside the helper's screen was not seen
 (`docs/QUEUE.md`). jsdom 31.3.0 has no `showModal`. Acceptance went
-from five draft lines to ten: the five are lines 1 to 5. `depends`
-gained `types`, `store` and `fake-whatnot`, and the done-check the
-unit tests. Three lines left `docs/QUEUE.md`, and five went there.
+from five draft lines to ten: the five are lines 1 to 5.
 
 affects: page-capture
+
+**The look after try-quiet-chat 1 (2026-12-23).** Its walkthrough
+finds the screen and presses the switch by hands of this module's:
+`hands.ts` in Interface, a sentence and a clause of line 2 in
+Acceptance, the last decision. It asks the page what lies beside the video on Whatnot's
+own screen: Behaviour now says that this is Whatnot's. The rest
+holds as it reads it.
