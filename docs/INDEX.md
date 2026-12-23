@@ -12,7 +12,7 @@ again.
 | [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 3 of 3 |
-| [`fake-whatnot`](modules/fake-whatnot.md) | fake | built, to be looked over | 1 |  | 4 of 4 |
+| [`fake-whatnot`](modules/fake-whatnot.md) | fake | building | 1 |  | 4 of 5 |
 | [`shell`](modules/shell.md) | extension | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 3 of 3 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 4 of 4 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 2 of 2 |
@@ -76,13 +76,13 @@ again.
 
 ## Now
 
-`fake-whatnot` look: the look over its design, which another slice's
-work affected (design, S).
+`fake-from-capture` look: the look over its design, which another
+slice's work affected (design, S).
 
 ## Next
 
-`fake-from-capture` look: the look over its design, which another
-slice's work affected (design, S), once that has landed.
+`fake-from-capture` 2: the fake's pages made from the saved copies
+(build, M), once that has landed.
 
 ## Parked
 
