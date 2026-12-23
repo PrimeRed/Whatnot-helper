@@ -25,7 +25,7 @@ again.
 | [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | approved | 3 | `types`, `lifecycle` | 1 of 2 |
-| [`page-lineup`](modules/page-lineup.md) | page-reader | designed, to be looked over | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`page-lineup`](modules/page-lineup.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-auction`](modules/page-auction.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`page-sales`](modules/page-sales.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-run`](modules/page-run.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
@@ -76,12 +76,11 @@ again.
 
 ## Now
 
-`page-lineup` look: the look over its design, which another slice's work
-affected (design, S).
+`run-sheet` 1: the design of run-sheet (design, S).
 
 ## Next
 
-`run-sheet` 1: the design of run-sheet (design, S), once that has
+`status-block` 1: the design of status-block (design, S), once that has
 landed.
 
 ## Parked
