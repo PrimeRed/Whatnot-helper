@@ -14,5 +14,11 @@ export default defineConfig({
   manifest: {
     name: 'Whatnot-helper',
     host_permissions: ['https://www.whatnot.com/*'],
+    permissions: ['storage'],
+    // The helper's own pages and background part run its own files and
+    // call nothing else. A link out names its far side in `connect-src`.
+    content_security_policy: {
+      extension_pages: "script-src 'self'; object-src 'self'; connect-src 'self'",
+    },
   },
 });

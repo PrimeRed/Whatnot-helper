@@ -1,6 +1,6 @@
 ---
 module: shell
-state: approved
+state: built
 approved: 2026-12-22
 kind: extension
 phase: 1
@@ -13,7 +13,7 @@ done_check: "pnpm -s unit src/shell/ && pnpm -s e2e e2e/shell/"
 review: false
 slices:
   - {id: 1, kind: design, title: "the design of shell", size: S, state: landed}
-  - {id: 2, kind: build, title: "the extension loads on the seller page and nowhere else", size: M, state: todo}
+  - {id: 2, kind: build, title: "the extension loads on the seller page and nowhere else", size: M, state: landed}
 ---
 
 # shell: the extension itself, on Whatnot's seller page
@@ -31,8 +31,9 @@ Whatnot's page, and has no words of its own for a person.
 address is what the first open question settles, kept in one
 function, `sellerPage`: the page's script starts by it, and the door
 lets a page in by it. One show's page is one place, whatever follows
-`?` or `#`. Another show's is another place, and every other address
-is one place together.
+`?` or `#`, and with or without a `/` at its end. A page below a
+show's is no show's page. Another show's is another place, and every
+other address is one place together.
 
 **The page's script.** Chrome starts it in the top frame of every
 page of `https://www.whatnot.com` that is loaded while the helper is
@@ -61,9 +62,11 @@ is no reading of Whatnot's page (L1): every page has its root.
 **The background part.** In its first turn, each time Chrome starts
 it and before it waits for anything, it opens `router`'s door, with
 the entry of every kind on the list in `types` and with
-`sellerPage`, and calls `store`'s `shut`. It holds nothing in memory
-(L2). Where `shut` fails it does no more: each read and save asks
-the closing again, and gives `failed` to its own asker.
+`sellerPage`, and calls `store`'s `shut`, which its entry file hands
+in: the page's script holds no code that opens the storage (D13).
+The background part holds nothing in memory (L2). Where `shut` fails
+it does no more: each read and save asks the closing again, and
+gives `failed` to its own asker.
 
 **`shell.hello`** stays as `types` has it: it asks nothing and
 answers nothing. Only the page's script may send it, and this
@@ -98,8 +101,8 @@ script in an open page is cut off. `lifecycle` ends its life within
 a second: the parts and the mark leave, and Whatnot's own page
 stands as it was (D10). Chrome starts no new copy there (tried).
 The owner settled that it then comes back by itself (the second
-open question). No slice builds that yet (`docs/QUEUE.md`): until
-one does, nothing is said, and a load brings the helper back.
+open question). That is not built yet (`docs/QUEUE.md`): until
+it is, nothing is said, and a load brings the helper back.
 
 **What WXT does on its own** in the page, before it calls the
 script: it sends one event on the document, named with the helper's
@@ -119,9 +122,12 @@ off. The script uses none of it (L11).
 
 ## 3. Interface
 
-Its face is `src/shell/index.ts`, and with it the two lists in
-`src/entrypoints/`. The next slice writes them, and the build links
-each name here to its source.
+Its face is [src/shell/index.ts](../../src/shell/index.ts), and with
+it the two lists: the page's parts in
+[content.ts](../../src/entrypoints/content.ts) and the door's table
+in [background.ts](../../src/entrypoints/background.ts), both in
+`src/entrypoints/`. Both are empty of features yet: no part is on
+the first, and `store`'s entries alone are on the second.
 
 ```ts
 function sellerPage(address: URL): boolean
@@ -130,10 +136,11 @@ function sellerPage(address: URL): boolean
 function startPage(parts: readonly PagePart[]): Stop
 type PagePart = (life: Life, show: URL) => void
 
-// The background part: called in its first turn, with every other module's entries.
-function startBackground(others: Omit<Table, 'shell.hello'>): Close
+// The background part: called in its first turn, with every other module's entries and `store`'s `shut`.
+function startBackground(others: Omit<Table, 'shell.hello'>, shut: () => Promise<unknown>): Close
 
 // e2e/shell/loaded.ts: for every end-to-end test that wants the helper loaded.
+const built: string              // the folder that the build puts the helper in
 function loaded(options?: { show?: Show; picture?: 1080 | 720; make?: Make; beside?: string }): Promise<Loaded>   // `beside`: a second extension's folder
 type Loaded = {
   context: BrowserContext        // the built helper loaded, the fake attached, behind `nowhere`
@@ -151,13 +158,18 @@ type Loaded = {
 - `Life` and `Stop` are `lifecycle`'s; `Table` and `Close` are
   `router`'s; `Fake`, `Show` and `Make` are the fake's. `show`,
   `picture` and `make` go to the fake's `attach` as they are. Each
-  `loaded` starts in a new, empty profile, which `again` keeps.
-- The two lists are the page's parts, in the entry file of the
-  page's script, and the door's table, in the background part's. A
-  module adds its own line to one, in the slice that builds what
-  the line starts, as a kind goes onto the list in `types`. The
-  type check holds the table to that list. Both files are sensitive
-  paths.
+  `loaded` starts in a new, empty profile, which `again` keeps, and
+  gives the helper with its background part running. A test closes
+  what it loaded, and what `again` gave.
+- `inScript` waits up to two seconds for a page's script, and then
+  fails with "no world of the helper's script". What the code throws
+  there, it throws too. The browser opens with an empty tab of its
+  own, by which `loaded` watches the background part: a test opens
+  its own tabs, and leaves that one open.
+- A module adds its own line to one of the two lists, in the slice
+  that builds what the line starts, as a kind goes onto the list in
+  `types`. The type check holds the door's table to that list. Both
+  files are sensitive paths.
 - A helper's own page is one more file in `src/entrypoints/`, added
   by the module whose page it is, which does no more than start
   that module.
@@ -165,7 +177,8 @@ type Loaded = {
   project's own file, and is D14's to widen.
 - A unit test of another module needs nothing of this one: it calls
   its part with a life of `lifecycle`'s. An end-to-end test imports
-  `loaded` by its path.
+  `loaded` by its path, from
+  [e2e/shell/loaded.ts](../../e2e/shell/loaded.ts).
 
 ## 4. Acceptance
 
@@ -173,36 +186,33 @@ Lines 1 to 7 are proved by end-to-end tests in `e2e/shell/`, on the
 built extension in Playwright's own Chromium, through `loaded`;
 lines 8 to 10 by unit tests in `src/shell/`, in jsdom, on the real
 `lifecycle` and on stand-ins for Chrome's `runtime` and for `shut`.
-The build names each test's file. A test reads the mark as any
+A test reads the mark as any
 attribute. It reaches the page's script through that script's own
 world, which Chrome's debugging protocol lists under the helper's
-name, and stops the background part through the same protocol.
+id, and stops and wakes the background part through the same
+protocol: Playwright's handle of it gives no answer while it sleeps.
 Before a reload it turns developer mode on in its profile: without
-it Chrome switches an unpacked extension off at its reload. Each of
-these was tried (Built, entry 1). The fake's `addresses.live` has to
-be an address that `sellerPage` takes, and `addresses.elsewhere` one
-it does not: where the fake was built before the first open
-question was answered, the next slice puts the two right in the
-fake's face, and its entry says `affects: fake-whatnot`. The second
-extension of line 6 is a made-up one in `e2e/shell/`, which
-`loaded` is told to load beside the helper.
+it Chrome switches an unpacked extension off at its reload. The
+fake's `addresses.live` has to be an address that `sellerPage`
+takes, and `addresses.elsewhere` one it does not. The second
+extension of line 6 is a made-up one, in `e2e/shell/stranger/`.
 
-1. Loaded in Chrome, it starts on Whatnot's seller live page and on no other page. A tab that opens `addresses.live` gets the mark `on`. A tab that opens `addresses.elsewhere`, or another address of the host, has the script's world and no mark. A tab at a page of another host, which a route of the test's answers, has no world of the script. From the script's world on the live screen, a line that the show adds at a `to` is found in the page. With `loaded` told a make that the test wrote, an element that this make alone holds is found there too. Proved by a test of each.
-2. Its built manifest asks for whatnot.com alone (D14). The manifest that the build wrote is, row for row, as Behaviour's table has it. On Chromium, Whatnot's own world has no `chrome.runtime` to send by. A fetch of the background part to another address fails, and the fake's `refused` does not hold it, while a fetch of the helper's own manifest is answered. A socket of the background part to another address fails, and the background part gets Chrome's word that the policy stopped it: a `securitypolicyviolation` event that names `connect-src`. A fetch from the script's world to another host is found in `refused`. Proved by a test of each.
-3. After the background part has slept and woken, the page's script still gets its answers (L2). With the mark `on`, the test stops the background part and sees it gone. After a move to the other screen and back the mark is `on` again, and the background part runs. Proved by a test.
-4. When Whatnot's page moves between its own screens without a reload, the extension starts and stops with the seller live page. From a load at the other screen: the link, Back and Forward each bring the mark `on` at the live screen and take it off at the other, while the fake is asked for no page. Proved by a test of each.
-5. After the extension reloads, nothing of the helper's own is left in the open page, and a load brings the helper back. With the mark `on`: after the reload the mark is gone, the script's world reads no id of the extension, and the mark stays off through a move away and back. After the page is loaded again the mark is `on`. Proved by a test.
-6. On Chromium, the door lets in the helper's own script on a seller page and nobody else. `shell.hello` sent from the script's world on the live screen is answered. Sent from the script's world on the other screen, it is `refused` with `sender`. A message that a second, made-up extension sends to the helper finds nobody listening. Proved by a test of each.
-7. On Chromium, the storage is closed to the page's script and kept over a restart. After a start the area comes to hold `item:store.tidied` at the helper's version, and a read of the area from the script's world is refused. After `again`, a key that the test put there before is still there, and the read is still refused. In a next `loaded` that key is not there. Proved by a test of each.
-8. `sellerPage` takes a show's address and no other. It says yes to the address the first open question settles, with and without what follows `?` and `#`; and no to another path of the host, to the same path at another host, at `whatnot.com` without `www`, and by plain `http`. Two shows' addresses are two places, one show's with another `?` or `#` is one, and all other addresses are one. Proved by a test of each.
-9. `startPage` starts the parts with the place, and marks the page. At a seller live address each part is called once, in the list's order, with a life and the address; one `shell.hello` is sent; and the mark is `on` for an answer, `alone` for `refused` and for `unanswered`. When one part throws, the others are still called, and the error reaches the `error` event of the script's own world, uncaught. At another address no part is called, nothing is sent and no mark is set. A move within one show calls nothing again. A move to another show ends the life and calls each part with a new one. After a move away the mark is gone, and so is what a part set through its life; an answer that comes after it sets no mark. Proved by a test of each.
-10. `startBackground` has the door open and the closing asked by the time it returns. A `shell.hello` handed in at once, from the sender Chrome names for a seller page's script, is answered with nothing; the same from an own page is `refused` with `sender`; `shut` was called once. Where `shut` gives `failed`, nothing is thrown and the door stands. Proved by a test of each.
+1. Loaded in Chrome, it starts on Whatnot's seller live page and on no other page. A tab that opens `addresses.live` gets the mark `on`. A tab that opens `addresses.elsewhere`, or another address of the host, has the script's world and no mark. A tab at a page of another host, which a route of the test's answers, has no world of the script. From the script's world on the live screen, a line that the show adds at a `to` is found in the page. With `loaded` told a make that the test wrote, an element that this make alone holds is found there too. Proved by a test of each, in `e2e/shell/where-it-starts.spec.ts`.
+2. Its built manifest asks for whatnot.com alone (D14). The manifest that the build wrote is, row for row, as Behaviour's table has it. On Chromium, Whatnot's own world has no `chrome.runtime` to send by. A fetch of the background part to another address fails, and the fake's `refused` does not hold it, while a fetch of the helper's own manifest is answered. A socket of the background part to another address fails, and the background part gets Chrome's word that the policy stopped it: a `securitypolicyviolation` event that names `connect-src`. A fetch from the script's world to another host is found in `refused`. Proved by a test of each, in `e2e/shell/what-it-asks.spec.ts`.
+3. After the background part has slept and woken, the page's script still gets its answers (L2). With the mark `on`, the test stops the background part and sees it gone. After a move to the other screen and back the mark is `on` again, and the background part runs. Proved by a test, in `e2e/shell/sleep.spec.ts`.
+4. When Whatnot's page moves between its own screens without a reload, the extension starts and stops with the seller live page. From a load at the other screen: the link, Back and Forward each bring the mark `on` at the live screen and take it off at the other, while the fake is asked for no page. Proved by a test of each, in `e2e/shell/moves.spec.ts`.
+5. After the extension reloads, nothing of the helper's own is left in the open page, and a load brings the helper back. With the mark `on`: after the reload the mark is gone, the script's world reads no id of the extension, and the mark stays off through a move away and back. After the page is loaded again the mark is `on`. Proved by a test, in `e2e/shell/reload.spec.ts`.
+6. On Chromium, the door lets in the helper's own script on a seller page and nobody else. `shell.hello` sent from the script's world on the live screen is answered. Sent from the script's world on the other screen, it is `refused` with `sender`. A message that a second, made-up extension sends to the helper finds nobody listening. Proved by a test of each, in `e2e/shell/door.spec.ts`.
+7. On Chromium, the storage is closed to the page's script and kept over a restart. After a start the area comes to hold `item:store.tidied` at the helper's version, and a read of the area from the script's world is refused. The built script of the page holds no code that opens the storage, and the background part's does. After `again`, a key that the test put there before is still there, and the read is still refused. In a next `loaded` that key is not there. Proved by a test of each, in `e2e/shell/storage.spec.ts`.
+8. `sellerPage` takes a show's address and no other. It says yes to the address the first open question settles, with and without what follows `?` and `#`, and with a `/` at its end; and no to another path of the host, one below a show's among them, to the same path at another host, at `whatnot.com` without `www`, and by plain `http`. Two shows' addresses are two places, one show's with another `?` or `#` is one, and all other addresses are one. Proved by a test of each, in `src/shell/seller-page.test.ts`.
+9. `startPage` starts the parts with the place, and marks the page. At a seller live address each part is called once, in the list's order, with a life and the address; one `shell.hello` is sent; and the mark is `on` for an answer, `alone` for `refused` and for `unanswered`. When one part throws, the others are still called, and the error reaches the `error` event of the script's own world, uncaught. At another address no part is called, nothing is sent and no mark is set. A move within one show calls nothing again. A move to another show ends the life and calls each part with a new one. After a move away the mark is gone, and so is what a part set through its life; an answer that comes after it sets no mark. Proved by a test of each, in `src/shell/page.test.ts`.
+10. `startBackground` has the door open and the closing asked by the time it returns. A `shell.hello` handed in at once, from the sender Chrome names for a seller page's script, is answered with nothing; the same from an own page is `refused` with `sender`; `shut` was called once. Where `shut` gives `failed`, nothing is thrown and the door stands. Proved by a test of each, in `src/shell/background.test.ts`.
 
 ## 5. Decisions
 
-Each was taken by a helper, at the design on 2026-12-22 or at a
-look since. None changes what a person types or reads, and each can
-be undone later.
+Each was taken by a helper, at the design on 2026-12-22, at a look
+since, or, the last two, at the build on 2026-12-23. None changes
+what a person types or reads, and each can be undone later.
 
 | Decision | Why | What else was considered |
 |---|---|---|
@@ -217,6 +227,8 @@ be undone later.
 | The script starts once the page stands, in the top frame, as Chrome does by default. Taken, and kept, as the owner answered on 22 December 2026. | Least in the way of Whatnot's own loading (D10). An inner frame is refused at the door anyway. | Before the page's own scripts: `screen` may ask for it in phase 2. |
 | Proved end to end, with unit tests for what only stand-ins can show, and the done-check runs both. `loaded` is for every module's end-to-end tests. Taken, and kept, as the owner answered on 22 December 2026. | It is the first module that Chrome loads, so what other designs left to Chromium is proved here (lines 5 to 7). The done-check as it stood ran no test of lines 8 to 10. One way of loading, behind `nowhere`, keeps every such test from the real Whatnot (L5). | The end-to-end tests alone as the done-check. Each module's tests loading the extension themselves. |
 | `loaded` takes a make, and hands it to the fake as it is. Taken, and kept, as the owner answered on 23 December 2026. | [try-quiet-chat](try-quiet-chat.md#3-interface) needs the built helper on Whatnot's real structure, where its readers work. One way of loading stays (L5). | Such a test loading the helper itself. |
+| `store`'s `shut` is handed to `startBackground` by the background part's entry file. Taken, for review, on 2026-12-23. | `src/shell/` is in the page's script as well, and what it imports goes there with it: with `store` among that, the code that opens the storage did (D13). | Importing `store` in `src/shell/`, as was first built. A face of its own for the background part. |
+| A show's address may end in a `/`, and nothing may follow that. Taken, for review, on 2026-12-23. | The owner gave the address up to the show's code. A `/` more is the same page to any site, and a helper that stayed away for it would look broken. What lies below a show's page is not known, and may be no page to run a show from. | The address without the `/` alone. Every page below a show's as well. |
 
 ## 6. Map
 
@@ -232,23 +244,22 @@ be undone later.
   ask. [store.md](store.md): `shut`, and its `entries`.
   [types.md](types.md): the list. [fake-whatnot.md](fake-whatnot.md):
   `attach`, `addresses`, `nowhere`, `refused`, "A make".
-- [wxt.config.ts](../../wxt.config.ts): the name and the host. The
-  build adds `storage` and the policy there: a sensitive path.
+- [wxt.config.ts](../../wxt.config.ts): the name, the host,
+  `storage` and the policy: a sensitive path.
   [tools/checks/manifest.mjs](../../tools/checks/manifest.mjs):
   what `pnpm -s manifest` refuses in the built manifest.
 - [eslint.config.js](../../eslint.config.js): what `src/shell/` and
   `src/entrypoints/` may name, the page's `document` among it.
 - [playwright.config.ts](../../playwright.config.ts): one worker,
   no second try.
-- In the installed WXT, to read before building:
+- In the installed WXT, to read again at an upgrade (L11):
   `wxt/utils/define-content-script` and `define-background`, the
   form of an entry file, with `noScriptStartedPostMessage`;
   `wxt/utils/content-script-context`, what WXT sets in the page;
   `virtual/background-entrypoint`, which calls the background
   part's `main` in the first turn.
-- `src/shell/index.ts`, `src/entrypoints/` and
-  `e2e/shell/loaded.ts`: the face, once the next slice has written
-  it.
+- In `e2e/shell/`: `loaded.ts`, and what it drives Chrome with,
+  `background.ts` and `script.ts`.
 - The shelf holds nothing for this module.
 
 ## 7. Open questions
@@ -296,37 +307,6 @@ Decided: It comes back by itself within seconds, by the owner, 22
 
 ## 8. Built
 
-**1, the design of shell (2026-12-22).** Every section written, from
-ARCHITECTURE.md, the rules, the lessons and what the five designs
-before it left to this one. No code landed.
-What the design leans on was first tried outside the repository: a
-throwaway extension built by WXT 0.21.5, in Chromium 159 with
-Playwright 1.63.0, on a made-up page at a whatnot.com address,
-behind a proxy that led nowhere. Beyond what the sections say of
-it: of 150 moves into the show with an ask sent at once, each was
-answered with the tab's address already the show's; the door got
-the tab's address with the host permission and without it; the
-background part was stopped by closing its target, by
-`ServiceWorker.stopAllWorkers` and by the Stop of
-`chrome://serviceworker-internals`, and Playwright's handle of it
-gave no answer while it slept and worked again after; after
-`chrome.runtime.reload()` the old copy read no id within about a
-second, and its send threw; a copy that the new background part put
-into the open page with `scripting` started and was answered, and
-what sets that off after an update could not be staged; the version
-`0.0.0` loaded. A search for the seller live page's address found
-nothing sure. Acceptance went from four draft lines to ten: the
-four are lines 1 to 4, lines 5 to 7 hold what the other designs
-asked to have proved on Chromium, and lines 8 to 10 the two
-starters. One thing the fake's design expected does not hold: an
-ask of the background part does not reach the fake, since the
-policy stops it first (line 2). `depends` gained `store`, whose
-`shut` the background part calls. The done-check gained the unit
-tests of `src/shell/`, which prove lines 8 to 10.
-Eight lines left `docs/QUEUE.md`, taken in here, seven went there,
-and one there was put right.
-
-**The look after try-quiet-chat 1 (2026-12-23).** Its walkthrough
-runs the built helper on a make, from an empty profile: `make` in
-`loaded`, a clause in lines 1 and 7, a note, the last decision.
-Behaviour now names the owner's answer on an update.
+Built on 2026-12-23, in one build slice after the design of
+2026-12-22 and a look at it. What they settled is in the sections
+above.

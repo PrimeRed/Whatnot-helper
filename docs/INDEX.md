@@ -13,7 +13,7 @@ again.
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 2 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | built | 1 |  | 4 of 4 |
-| [`shell`](modules/shell.md) | extension | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
+| [`shell`](modules/shell.md) | extension | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 2 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | approved, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 1 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed, to be looked over | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
@@ -76,13 +76,13 @@ again.
 
 ## Now
 
-`shell` 2: the extension loads on the seller page and nowhere else
-(build, M).
+`page-capture` look: the look over its design, which another slice's
+work affected (design, S).
 
 ## Next
 
-`page-capture` look: the look over its design, which another slice's
-work affected (design, S), once that has landed.
+`page-capture` 2: the scrubber: structure kept, every text replaced
+(build, M), once that has landed.
 
 ## Parked
 
