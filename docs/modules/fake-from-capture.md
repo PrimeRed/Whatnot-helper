@@ -293,6 +293,9 @@ undone later.
 
 ### When you hand a new saved copy to a conversation, who brings it into the page that the builders test on? A copy in the project changes nothing by itself: one command reads it, renews the test page from it, and says what Whatnot changed.
 
+Decided: The conversation that adds the copy, right after, by the owner,
+  23 December 2026.
+
 - The conversation that adds the copy, right after (recommended):
   you hand the file over and do nothing more. The copy goes in
   first, exactly as it is. Then the same conversation runs the
