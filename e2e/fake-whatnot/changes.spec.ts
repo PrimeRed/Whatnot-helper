@@ -1,40 +1,12 @@
 // Acceptance line 4: the page can be told to change its structure.
 import { expect, type Page } from '@playwright/test';
-import { addresses, attach, nowhere, type Tab } from '../../fakes/whatnot/index';
-import { asksOf, parts, partOf, placeOf, readBody, test, textsIn } from './with-fake';
+import { attach, nowhere, type Tab } from '../../fakes/whatnot/index';
+import { openLive, parts, partOf, placeOf, readBody, test, textsIn, waysToTell } from './with-fake';
 
 const wordParts = ['head', 'chat', 'auction', 'lineup'] as const;
 
-// A change is told before the tab opens, while it is open, or while it
-// shows the other screen; or the tab is loaded again after it.
-type Told = (page: Page, change: () => Promise<void>) => Promise<void>;
-const open = async (page: Page) => {
-  await page.goto(addresses.live);
-  await expect(page.locator('main > *').last()).toBeVisible();
-};
-const ways: Record<string, Told> = {
-  'before the tab opens': async (page, change) => {
-    await change();
-    await open(page);
-  },
-  'while it is open': async (page, change) => {
-    await open(page);
-    const asks = asksOf(page);
-    await change();
-    expect(asks).toEqual([]);
-  },
-  'and kept through a reload': async (page, change) => {
-    await open(page);
-    await change();
-    await page.reload();
-  },
-  'while it shows the other screen': async (page, change) => {
-    await page.goto(addresses.elsewhere);
-    await change();
-    await page.getByRole('banner').getByRole('link').click();
-    await expect(page).toHaveURL(addresses.live);
-  },
-};
+const open = openLive;
+const ways = waysToTell(open);
 
 /** The body of a tab that was told nothing. */
 async function untouched(page: Page) {

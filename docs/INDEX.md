@@ -12,11 +12,11 @@ again.
 | [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 2 of 2 |
-| [`fake-whatnot`](modules/fake-whatnot.md) | fake | building | 1 |  | 3 of 4 |
+| [`fake-whatnot`](modules/fake-whatnot.md) | fake | built | 1 |  | 4 of 4 |
 | [`shell`](modules/shell.md) | extension | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | approved, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 1 of 2 |
-| [`fake-from-capture`](modules/fake-from-capture.md) | library | designed | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
+| [`fake-from-capture`](modules/fake-from-capture.md) | library | designed, to be looked over | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
 | [`page-health`](modules/page-health.md) | page-reader | approved | 2 | `types`, `lifecycle` | 1 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`screen`](modules/screen.md) | screen | approved, to be looked over | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 3 |
@@ -76,13 +76,13 @@ again.
 
 ## Now
 
-`fake-whatnot` 4: a saved copy's make drawn, with the show played into
-it (build, M).
+`types` look: the look over its design, which another slice's work
+affected (design, S).
 
 ## Next
 
-`types` look: the look over its design, which another slice's work
-affected (design, S), once that has landed.
+`shell` 2: the extension loads on the seller page and nowhere else
+(build, M), once that has landed.
 
 ## Parked
 
