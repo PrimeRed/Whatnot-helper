@@ -63,7 +63,7 @@ the screen of the address it is at.
 | Part | Holds |
 |---|---|
 | `head` | the show's title, the seller's name, how many are watching |
-| `video` | the picture: upright, 1080 by 1920, or 720 by 1280 where the test asks. It is drawn once and plays in a `video`, from no file |
+| `video` | the picture: upright, 1080 by 1920, or 720 by 1280 where the test asks. It is drawn once and plays in a `video`, from no file, beside a silent sound track |
 | `chat` | the lines, oldest first, and a box to type in, which does nothing yet |
 | `auction` | what is on sale: the item, the top bid and who made it, the time left. Or how the last one ended. Or that nothing is on sale |
 | `lineup` | the products waiting, in order |
@@ -292,4 +292,5 @@ line 9 and slice 4; the standard show's questions.
 `addresses.live` has the shape the owner gave in `shell`'s first
 open question. The page's pictures stand in its top alone, so that
 a move asks for none. What looks private stands under the parts, in
-none of them.
+none of them. On Chromium 153, which CI runs, one drawing did not
+move the picture's time: the silent sound does, on 153 and 159.

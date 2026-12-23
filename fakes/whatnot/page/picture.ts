@@ -1,5 +1,6 @@
 // The show's picture: drawn once, and played in a `video` from no file.
 import { el } from './element.js';
+import { addSilence } from './silence.js';
 
 export function picture(width: 1080 | 720): HTMLVideoElement {
   const height = (width * 16) / 9;
@@ -9,7 +10,9 @@ export function picture(width: 1080 | 720): HTMLVideoElement {
   const video = el('video', { class: 'picture', autoplay: '', muted: '', playsinline: '' });
   video.muted = true;
   // The stream is there first, so that the one drawing is its picture.
-  video.srcObject = canvas.captureStream();
+  const stream = canvas.captureStream();
+  addSilence(stream);
+  video.srcObject = stream;
   paint(canvas);
   return video;
 }
