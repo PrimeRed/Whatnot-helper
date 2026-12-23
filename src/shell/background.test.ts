@@ -2,6 +2,7 @@
 // open and the closing asked in its first turn. On the real `router`,
 // with a stand-in for `store`'s `shut`.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { type Check, type Entry, record } from '@/router';
 import { startBackground } from '@/shell';
 import { entries } from '@/store';
 import { ELSEWHERE, HELLO, HOST, ID, NOTHING, REFUSED, settled, SHOW, standIn } from './stand-ins.testing';
@@ -39,7 +40,11 @@ describe('10. by the time it returns', () => {
 
   it("hands the other modules' kinds to their own entries", async () => {
     const answer = vi.fn(() => Promise.resolve(NOTHING));
-    startBackground({ ...entries, 'store.save': { ...entries['store.save'], answer } }, shut);
+    // Its check is its own, whatever `store`'s list asks of a save by
+    // then: the cast is for the type check, which goes by that list.
+    const asks = record<object>({}) as Check<never>;
+    const save: Entry<'store.save'> = { from: ['page'], asks, answer };
+    startBackground({ ...entries, 'store.save': save }, shut);
     expect(await chrome.hand({ kind: 'store.save' }, PAGE)).toEqual(NOTHING);
     expect(answer).toHaveBeenCalledOnce();
   });
