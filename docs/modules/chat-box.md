@@ -289,6 +289,8 @@ Decided: Yes, this box and these words, by the owner, 23 December 2026.
 
 ### After you press Enter, your line takes a moment to show in Whatnot's chat. How long is not known yet; the helper gives up after ten seconds, or eighteen at the very most. What should the box do meanwhile?
 
+Decided: Keep your words and wait, by the owner, 23 December 2026.
+
 - Keep your words and wait (recommended): you see the line until it is
   really there, and then the box is free for the next. What you type in
   that moment does not count.
