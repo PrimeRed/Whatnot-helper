@@ -24,7 +24,7 @@ again.
 | [`quiet-chat`](modules/quiet-chat.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
-| [`action-guard`](modules/action-guard.md) | library | stub | 3 | `types` | 0 of 2 |
+| [`action-guard`](modules/action-guard.md) | library | approved | 3 | `types`, `lifecycle` | 1 of 2 |
 | [`page-lineup`](modules/page-lineup.md) | page-reader | stub | 3 | `types`, `lifecycle`, `page-health` | 0 of 2 |
 | [`page-auction`](modules/page-auction.md) | page-reader | stub | 3 | `types`, `lifecycle`, `page-health` | 0 of 2 |
 | [`page-sales`](modules/page-sales.md) | page-reader | stub | 3 | `types`, `lifecycle`, `page-health` | 0 of 3 |
@@ -76,11 +76,11 @@ again.
 
 ## Now
 
-`action-guard` 1: the design of action-guard (design, S).
+`page-lineup` 1: the design of page-lineup (design, S).
 
 ## Next
 
-`page-lineup` 1: the design of page-lineup (design, S), once that has
+`page-auction` 1: the design of page-auction (design, S), once that has
 landed.
 
 ## Parked
