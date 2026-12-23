@@ -10,7 +10,7 @@ files: [src/screen/**, e2e/screen/**]
 sources: [docs/sources/idea.md, docs/sources/sketch-note.md, docs/sources/video-drag-note.md]
 connectors: []
 done_check: "pnpm -s unit src/screen/ && pnpm -s e2e e2e/screen/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of screen", size: S, state: landed}
   - {id: 2, kind: build, title: "the layout round the vertical video, with its places", size: M, state: todo}
@@ -263,17 +263,14 @@ of Whatnot's own screen with the box and, from slice 4, of the video
 dragged aside.
 
 Once `screen` is on the list, the helper's screen lies over the
-fake's live screen, and a test cannot click the fake's own link
-there. Tried with a rough `screen`: the end-to-end tests of `shell`,
-`page-capture` and `try-capture` passed as they are, but for five
-that click that link, four of `shell`'s and one of `page-capture`'s.
-Pressed by a script instead, the link served them with the screen
-and without it. A slice of each of those two modules is to do that.
-And `store` needs a second face for `askRead` and `askSave`: through
-the one it has, its code that opens the storage comes into the
-page's script, and `shell`'s test of its line 7 fails (tried; D13).
-Handed slice 3 before those three have landed (`docs/QUEUE.md`), a
-helper reports it blocked.
+fake's live screen, and a click there does not reach the fake: a
+test presses the fake's own link by a script
+([shell](shell.md#3-interface)). What slice 3 needed besides the
+modules in `depends` has landed: the tests of `shell` and
+`page-capture` hold with the screen and without it, and `store`'s
+one face gives the page's script `askRead` and `askSave` without the
+code that opens the storage ([store](store.md#2-behaviour); D13),
+which `shell`'s test of its line 7 holds.
 
 1. On a 1920 by 1080 monitor in a normal Chrome window, everything fits with no scrolling and nothing covers the video. With the helper's screen showing: its box is the window's; neither it nor any area has more to scroll than it shows; each area is where the table of the layout has it and of its size, within a pixel, and no two overlap; the picture of the screen shows the fake's picture at nine points of the video's place, for 1080 by 1920 and 720 by 1280. The same in a window 1280 by 590 and 900 by 480, by the layout's rule. In the last, with the switch, `Swap sides` and Capture in it, the box has two rows, none cut off: slice 3's clause. In a window 800 by 400 the screen scrolls, and each control is brought into sight by keys alone. Proved by a test of each.
 2. One press, or one key, goes to Whatnot's own screen, and one comes back. After a press of the switch on the helper's screen: the picture of the screen shows the fake's page, the `video` bears nothing of the helper's and has the box it had before any placing, the fake's own link takes a press, the switch reads as Presentation has it, `helperScreen` is out of sight, and `theSwitch` is the one switch in sight. After the next press the helper's screen is back, `helperScreen` in sight, with the video in its place. Through both the `video` hears no `pause`, and the fake is asked for no page. The key does the same from each screen, also with the cursor in the fake's chat box, where nothing is typed. While the helper's screen shows, a press at the point of the fake's link does nothing there, three Escapes change nothing, and the wheel does not move the fake's page. Proved by a test of each.
@@ -444,8 +441,8 @@ Decided: Stay, and say so, by the owner, 23 December 2026.
 ## 8. Built
 
 **1, the design of screen (2026-12-23).** What the doc gives as tried,
-but for what the last look tried, was tried outside the repository, in Chromium 159 with Playwright
-1.63.0, behind a proxy that led nowhere, on a made-up page at a
+but for what the looks below tried, was tried outside the
+repository, in Chromium 159 with Playwright 1.63.0, behind a proxy that led nowhere, on a made-up page at a
 whatnot.com address whose styles set the root's font size to 10 px,
 gave every element a colour, a font and a border marked `!important`
 and hid every `div`: the helper's element, a `div`, stayed in sight,
@@ -470,7 +467,16 @@ shorter buttons. The video can be moved (D23): Behaviour, the item's
 the built helper and the fake, with a rough `screen` and a rough
 lift of the video: the layout in the three windows of line 1, the
 drag, the least width, the double-click, the keys and a swap, and
-the tests named in Acceptance. Not tried: anything that is saved,
-and a drag under a line in the notice.
+the end-to-end tests of `shell`, `page-capture` and `try-capture`.
+Not tried: a drag under a line in the notice.
 
 affects: shell, page-capture, store
+
+**The look after store 3 (2026-12-23).** `store` keeps its one face,
+and slice 3 waits for nothing but what `depends` holds: Acceptance
+says so. Tried on the built helper, with `screen.look` on `store`'s
+list as Data and state has it and both asks in the page's script: the item read as its
+start, a save was kept, also over a restart of the browser, a share
+of 1.5 was refused, and the page's script held no code that opens
+the storage. The type check, the unit tests and the end-to-end tests
+of `shell` and `page-capture` passed with it.
