@@ -9,7 +9,7 @@ files: [src/questions/**, e2e/questions/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/questions/ && pnpm -s e2e e2e/questions/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of questions", size: S, state: landed}
   - {id: 2, kind: build, title: "the list, the tick and the count", size: S, state: todo}
