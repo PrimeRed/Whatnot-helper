@@ -35,8 +35,10 @@ export function save<I extends Item>(item: I, value: Kept<I>): Promise<Result<nu
 }
 
 /** What the door is given. That it fits holds the list to the two kinds in `types`. */
+// The mark lets the build leave it out where nobody uses it, and the
+// code that opens the storage with it: the page's script gets neither (D13).
 export const entries: { readonly 'store.read': Entry<'store.read'>; readonly 'store.save': Entry<'store.save'> } =
-  entriesOf<Values, typeof ITEMS>(ITEMS);
+  /* @__PURE__ */ entriesOf<Values, typeof ITEMS>(ITEMS);
 
 /** Asks for an open item's value, from the page's script or an own page. */
 export function askRead<I extends OpenItem>(item: I): Promise<Result<Kept<I>, Failed | Denied | Refusal>> {

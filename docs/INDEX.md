@@ -11,7 +11,7 @@ again.
 | [`types`](modules/types.md) | library | built | 1 |  | 2 of 2 |
 | [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
-| [`store`](modules/store.md) | background | building | 1 | `types`, `router` | 2 of 3 |
+| [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 3 of 3 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | built | 1 |  | 4 of 4 |
 | [`shell`](modules/shell.md) | extension | built, to be looked over | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 2 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 3 of 3 |
@@ -19,7 +19,7 @@ again.
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
 | [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`screen`](modules/screen.md) | screen | approved | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 4 |
+| [`screen`](modules/screen.md) | screen | approved, to be looked over | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 4 |
 | [`page-chat`](modules/page-chat.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
@@ -76,13 +76,13 @@ again.
 
 ## Now
 
-`store` 3: the page's script gets the asks alone, not the code that
-opens the storage (build, S).
+`shell` look: the look over its design, which another slice's work
+affected (design, S).
 
 ## Next
 
-`shell` look: the look over its design, which another slice's work
-affected (design, S), once that has landed.
+`page-capture` look: the look over its design, which another slice's
+work affected (design, S), once that has landed.
 
 ## Parked
 
