@@ -9,7 +9,7 @@ files: [src/run-sheet/**, e2e/run-sheet/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/run-sheet/ && pnpm -s e2e e2e/run-sheet/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of run-sheet", size: S, state: landed}
   - {id: 2, kind: build, title: "the sheet, and Run next with the last settings", size: M, state: todo}
@@ -86,8 +86,10 @@ nor shown, since no time is then added.
 | is still typing | It does not count yet. A product that a row starts meanwhile runs with what is shown above the buttons. |
 | leaves a field with anything else | The field says what it takes. The setting stays as it was, and neither button starts anything until that is put right or the fields are closed, which drops it. |
 
-What the seller sets on Whatnot's own screen is not read. Of two tabs,
-the later save is what the next reload gets.
+Until `store` has answered, "Change settings" is off too, so that no
+answer goes over what was just typed. What the seller sets on Whatnot's
+own screen is not read. Of two tabs, the later save is what the next
+reload gets.
 
 **What it does at each moment.** A button that is off is dimmed, says
 so to a screen reader, keeps the focus (tried), and does nothing.
@@ -173,10 +175,17 @@ const runSheet: PagePart   // its line in shell's list of the page's parts, afte
 function nextProduct(page: Page): Locator   // the next product's name
 function runNext(page: Page): Locator       // the button
 function runThree(page: Page): Locator      // from slice 3: the button beneath, whatever it reads
+function changeSettings(page: Page, settings: Settings): Promise<void>   // the fields opened, filled in and closed
 ```
 
 - `PagePart` is `shell`'s; `Page` and `Locator` are Playwright's.
-  The hands hold this module's words for other modules' tests.
+  The hands hold this module's words for other modules' tests, as
+  `try-run-next`.
+- `changeSettings` does as a seller does: it opens the fields, types or
+  picks each setting that it was given, leaves the field so that it
+  counts, and closes them. One not given stays as it was. `Settings` is
+  `page-run`'s. A value that a field cannot take is no use of this hand:
+  closing the fields drops it.
 - It depends on faces alone: `read` of `page-lineup` and of
   `page-auction`, `starter` and `Settings` of `page-run`, `pressed` and
   `runs` of `action-guard`, `health`, `fill` and `notice`, `askRead` and
@@ -285,6 +294,12 @@ project's own make. Those tests go through `shell`'s `loaded`. Those
 of a row start `screen` and this part from a bundle in a world of its
 own, as [screen's](screen.md#4-acceptance) do, which answers each ask
 itself and tells `action-guard` that no stop holds, as `stop-all` will.
+The end-to-end tests go by the hands of Interface. They press a button
+that is off with the mouse, at its middle: Playwright's own click waits
+until it is on ([try-run-next](try-run-next.md#2-behaviour)). The guard
+keeps its lane for a second after a start's last press. So no test has
+"Run next" start a second auction outside a row, where that would be
+`busy` now and then; a row asks again, and its tests wait for the start.
 The build names each test's file. Lines 3 and 5 are slice 3's, with
 "Run next 3" itself; all others are slice 2's. `shots.spec.ts` saves a
 picture of the sheet ready, on sale, with the fields open, with no
@@ -293,7 +308,7 @@ product and, from slice 3, in a row's pause.
 1. "Run next" starts the top product with the last-used settings, in one press. With three products told, `idle` and settings held, one real click calls `start` once, within the click, with place 0, the first name and those settings; so do Enter and Space. An empty setting is not among them, and nor is the late bid's with Sudden Death on. End to end, on the built helper: after one click the fake's `starts` holds one start, of the first product, with the settings set in the sheet, and the line reads `On sale now:` with its name. Proved by a test of each.
 2. While one runs, the button cannot start another. In each state of Behaviour's table where a button is off, a real click, Enter and Space call `start` never, and the button says that it is off and keeps the focus. A script's `click()` starts nothing in any state, and nothing is said. End to end, on the built helper: a double click, and Enter held for ten repeats, leave one start in `starts`; a press while the show's own auction runs, and a script's `click()` while nothing does, leave none. Proved by a test of each.
 3. "Run next 3" runs three, one after the other, and "Stop after this one" ends the row. After one press and an answer, `start` is not called again while `selling` or `unread` stands, nor within 10 seconds of `sold`, `unsold` or `idle`; then it is, with the product that is next then and the settings as they are then; and after the third never, in a further hour of the clock. A press of "Run next" in the pause starts the next at once, and that one alone. "Stop after this one", while one starts and while it is on sale, and "Stop here" in the pause: `start` is not called again. In its first second the stop takes no press. With two products waiting, both sold or both unsold, the row ends after two and says so. `action-guard`'s `stop` names `row` while one goes on, ends it, and names none after. The line and the button read as Presentation has it at each step. End to end, where the pause runs on the browser's own clock and the test ends it by a press of "Run next": three starts in `starts`, of three products, each begun after the last one's end; and with the stop pressed in the first, one start. Proved by a test of each.
-4. Changed settings are the last-used ones from then on, and after a restart. A field left, or Enter in it, saves the whole item once and changes the settings line; a value half typed does neither. A click on "Run next" straight from a field starts with what was typed. With each value a field cannot take, its words stand under it, nothing is saved, and neither button starts anything until it is put right or the fields are closed. The settings line reads as Presentation has it with none, some and all of the four empty. Where the read gives `failed`, `denied` or `unanswered`, all four are empty and the fault shows; until it is answered, both buttons are off. Where a save fails, the settings hold and the fault shows until the next save. End to end, on the built helper: settings set in the sheet show after a reload and after `again`, and the next start has them. Proved by a test of each.
+4. Changed settings are the last-used ones from then on, and after a restart. A field left, or Enter in it, saves the whole item once and changes the settings line; a value half typed does neither. A click on "Run next" straight from a field starts with what was typed. With each value a field cannot take, its words stand under it, nothing is saved, and neither button starts anything until it is put right or the fields are closed. The settings line reads as Presentation has it with none, some and all of the four empty. Where the read gives `failed`, `denied` or `unanswered`, all four are empty and the fault shows; until it is answered, both buttons and "Change settings" are off. Where a save fails, the settings hold and the fault shows until the next save. End to end, on the built helper: four settings put in by `changeSettings`, and then one of them alone, show after a reload and after `again`, and the next start has them. Proved by a test of each.
 5. A row that is not confirmed stops, and says which product it stopped at. With the second start answered `notConfirmed`: `start` is not called again in an hour of the clock, and the notice reads as Presentation has it, with the second product's name and `2 of 3`. The same with each other reason. With `busy` or `unknown` for the first product it halts at once; for the second it asks again each second, goes on once it is answered that it started, and halts after 20 seconds. With an auction told that it did not start, on sale and in the pause, and with `health` telling the auction off, it halts; with the line-up off in mid-auction and back before the pause ends, it goes on. End to end, with the pause ended in the same way: with the fake's form told, once the first runs, to take no bid, `starts` holds one start, and the notice names the second product and the starting bid. Proved by a test of each.
 6. It shows what is next, and what runs is what it shows. Of three products the first is next and the two others stand under `Then`. At `selling` of the first, the second is next; at `unsold` too, with the first still on top of the list; at `sold`, with the first gone, too. With all three unsold, the first is next again. With the unsold one moved from second place to first by the seller, it is next. Of two with one name, the first unsold, the second is next, and is started by its own place. A product added at the end changes no turn. A name that would be markup shows as its own characters and adds no element. End to end: after the standard show's second product ended unsold, the third is next, and a press starts that one. Proved by a test of each.
 7. When a start fails, it says what happened and what to do. With `start` answering each reason in turn, the notice holds the words of Presentation's table, to the letter, as a fault, one at a time. The fault goes at the next real press and at the next `selling`, and not at a press while the button is off. A name of 61 characters is cut. After each, `start` was called once, also after an hour of the clock. Proved by a test of each.
@@ -319,6 +334,7 @@ among them: those are the open questions.
 | "Run next" in a row's pause starts the next at once, and the row goes on. Taken, for review. | The seller has the watch in hand and does not wait (D1). It is the row's own start, so nothing is started twice. | The button off for the pause. |
 | The stop is the button that started the row, which takes no press for its first second. Taken, for review. | It is where the hand is. Without that second a double click would stop the row it began. | A button of its own: always there, and mostly off. |
 | A failed start is said in `screen`'s notice, and the state in the sheet. Taken, for review. | A row may halt while Whatnot's own screen shows, where the sheet is out of sight (D10). | Both in the sheet. |
+| "Change settings" is off until the last settings are read. Taken, for review, by the look after `try-run-next` 1. | An answer that came later would go over what was typed. It lasts for a moment, and a test's hand then waits for it by itself. | The fields open at once, and the answer dropped where one was changed: the other three would be lost. |
 | A button that is off keeps the focus, and says that it is off. Taken, for review. | Tried: one disabled outright lost it, so a seller on the keyboard would have to come back after each auction (D18). | Disabling it outright. |
 | The fields open below the buttons, and what is above them has a fixed height. Taken, for review. | Tried: with the fields above, "Run next" moved 152 px as they opened. A button must be where the hand expects it. | The fields beside the settings line. |
 | Proved by unit tests and end to end; the done-check runs both; `depends` gains what it uses. Taken, for review. | [action-guard](action-guard.md#4-acceptance) asks the first feature with a button to prove on the built helper that a real press starts and a script's does not. | Unit tests alone, as the draft had it. |
@@ -427,20 +443,17 @@ Every other line, one for each thing that can go wrong, is under
 
 ## 8. Built
 
-**1, the design of run-sheet (2026-12-23).** Every section written,
-from the owner's words on the shelf and the designs of `page-run`,
-`action-guard`, `page-lineup`, `page-auction`, `page-health`, `screen`,
-`store` and `fake-whatnot`. No code landed. What the doc gives as
-tried was tried outside the repository, in Chromium 159 with
-Playwright's own, on a throwaway sheet in the shadow root of a lifted
-dialog. In places 346 by 758, 180 by 758, 313 by 398 and 157 by 288,
-from the usual one to the smallest of `screen`'s layout, "Run next"
-began 146 px down in each, was whole in sight, and stood still as the
-fields opened; so too in 313 by 342 and 157 by 232, which a fault of
-two lines leaves of the two smaller. A click on it straight from a
-field gave the field's `change` first, then the click; Enter in a field gave `change` too. Enter held
-gave a real click for each repeat, and one alone once the repeats were
-kept from their default. A button marked as off kept the focus, and one
-disabled outright lost it. Not tried: the parts it stands on, most of
-which are not built. Acceptance went from five draft lines to ten: the
-five are lines 1 to 5, made observable.
+**1, the design of run-sheet (2026-12-23).** No code landed. What the
+doc gives as tried was tried outside the repository, in Chromium 159, on
+a throwaway sheet in the shadow root of a lifted dialog. In places 346
+by 758, 180 by 758, 313 by 398 and 157 by 288, from the usual one to the
+smallest of `screen`'s layout, "Run next" began 146 px down in each, was
+whole in sight, and stood still as the fields opened; so too in 313 by
+342 and 157 by 232, which a fault of two lines leaves. Enter in a field
+gave `change`, as a click on "Run next" did. Not tried: the parts it
+stands on, most of which are not built.
+
+**The look after try-run-next 1 (2026-12-23),** with no trial. The hand
+`changeSettings`, which that design asked for, is slice 2's; "Change
+settings" is off until the settings are read; Acceptance says how a test
+presses a button that is off, and keeps clear of the guard's second.

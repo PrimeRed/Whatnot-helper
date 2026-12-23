@@ -29,7 +29,7 @@ again.
 | [`page-auction`](modules/page-auction.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-sales`](modules/page-sales.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-run`](modules/page-run.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`run-sheet`](modules/run-sheet.md) | feature | designed, to be looked over | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
+| [`run-sheet`](modules/run-sheet.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`status-block`](modules/status-block.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`stop-all`](modules/stop-all.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `screen`, `run-sheet`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`page-post`](modules/page-post.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
@@ -76,12 +76,12 @@ again.
 
 ## Now
 
-`run-sheet` look: the look over its design, which another slice's work
-affected (design, S).
+Nothing is ready. `tools/nisse/nisse status` says what each module waits
+for.
 
 ## Next
 
-Nothing more is ready after that.
+Nothing.
 
 ## Parked
 
