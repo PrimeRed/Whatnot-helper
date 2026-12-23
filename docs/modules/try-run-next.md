@@ -272,6 +272,9 @@ among them: that is the open question.
 
 ### Is this the try you want for the one-tap runs? It is the first time that the helper presses buttons on the real Whatnot. First on a private show with nobody else in it, with four products lined up: you turn the show log on, set your starting bid and 30 seconds, press "Run next" once, and look on Whatnot's own screen that the right product runs with those settings. You type a line in the helper's chat box and see it in Whatnot's chat. You press "Run next 3", and "Stop everything" while its second product runs. You load the page once more, and look at the log under "Past shows". Then on a real show: you run it from the helper's screen, with "Run next" for each product, and once "Run next 3", when three watches lie ready: that starts three real auctions, one after the other, ten seconds apart. Should it ever start another product than the one shown, or with other settings, you go on with that show on Whatnot's own screen. Afterwards you save the show as a file and see whether its sales are the same as in Whatnot's own list of orders. You tell a conversation what you saw. No viewer's name and nothing out of the log is written into the project.
 
+Decided: Yes, a private show first, then a real one, by the owner, 23
+  December 2026.
+
 - Yes, a private show first, then a real one (recommended): the
   builders have never seen Whatnot take a press of the helper's. On the
   private show a wrong one reaches nobody, and costs you some ten
