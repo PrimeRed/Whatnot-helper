@@ -1,6 +1,7 @@
 ---
 module: quiet-chat
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 2
 order: 6
@@ -245,6 +246,13 @@ presses is not among them: those are the open questions.
 ## 7. Open questions
 
 ### Is this the right look for the quiet chat, and are these the right words? At the top of the chat's side, one row: a switch "Show joins", off to begin with, and beside it a count such as "214 joins hidden". Under it the chat, newest at the bottom: each message as the viewer's name in bold and then their words, and Whatnot's own notices, as who won a sale, a little dimmer. With the switch on, each join shows where it came, as "watchfan22 joined", and the count is gone. When you scroll back, a button "Jump to newest" shows at the chat's foot and counts what came since: "Jump to newest (37 new)". Before anyone has written: "No messages yet." While the helper cannot find Whatnot's chat: "The chat is off. Nothing new shows here until the helper finds Whatnot's chat again." When the switch could not be saved: "Not kept: the helper could not save this choice. It holds until this page is loaded again." A screen reader calls the list "Chat messages". There is no box to type in yet: to write in the chat you go to Whatnot's own screen, which is one press away.
+
+Decided: Yes, this look, with the shorter words: 214 hidden for the
+  count and 37 new for the button. The owner also wants to write in the
+  chat from the helper's own screen. That box is not part of this
+  module: it comes in phase 3, with the one-tap runs, and stays with
+  page-post as this doc has it. Until then the owner writes on Whatnot's
+  own screen, by the owner, 23 December 2026.
 
 - Yes, this look and these words (recommended): the count shows
   that the switch is at work, and how many came in, without a line
