@@ -298,6 +298,8 @@ Decided: A question mark, or a beginning as a question has it, by the
 
 ### After you reload the page in the middle of a show, should the questions you had ticked stay ticked? As designed the helper keeps no word of the chat anywhere but in the open page. So after a reload the list starts over: every question that Whatnot's chat still shows is open again, also those you had ticked.
 
+Decided: No, start over after a reload, by the owner, 23 December 2026.
+
 - No, start over after a reload (recommended): nothing of the chat
   is ever kept outside the page, as you settled for the whole
   helper. A reload in mid-show is rare, and ticking again is one
