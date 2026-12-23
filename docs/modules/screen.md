@@ -330,6 +330,8 @@ The key in the two buttons is the one the next question settles.
 
 ### Which key should switch between the helper's screen and Whatnot's own? One press of it goes to Whatnot's screen and one comes back. It works on both screens, also while you are typing in a box.
 
+Decided: F2, by the owner, 23 December 2026.
+
 - F2 (recommended): Chrome uses it for nothing, and it types
   nothing, so it is safe while you type in the chat. If one of your
   OBS hotkeys is F2, pick another.
