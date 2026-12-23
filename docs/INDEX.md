@@ -29,7 +29,7 @@ again.
 | [`page-auction`](modules/page-auction.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`page-sales`](modules/page-sales.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-run`](modules/page-run.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`run-sheet`](modules/run-sheet.md) | feature | stub | 3 | `page-run`, `page-lineup`, `page-auction`, `store`, `screen` | 0 of 3 |
+| [`run-sheet`](modules/run-sheet.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`status-block`](modules/status-block.md) | feature | stub | 3 | `page-auction`, `screen` | 0 of 2 |
 | [`stop-all`](modules/stop-all.md) | feature | stub | 3 | `action-guard`, `store`, `screen` | 0 of 2 |
 | [`page-post`](modules/page-post.md) | page-actor | stub | 3 | `action-guard`, `page-health` | 0 of 2 |
@@ -76,12 +76,11 @@ again.
 
 ## Now
 
-`run-sheet` 1: the design of run-sheet (design, S).
+`status-block` 1: the design of status-block (design, S).
 
 ## Next
 
-`status-block` 1: the design of status-block (design, S), once that has
-landed.
+`stop-all` 1: the design of stop-all (design, S), once that has landed.
 
 ## Parked
 
