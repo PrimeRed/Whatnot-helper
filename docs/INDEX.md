@@ -19,7 +19,7 @@ again.
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 4 |
 | [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`screen`](modules/screen.md) | screen | approved | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 4 |
+| [`screen`](modules/screen.md) | screen | approved, to be looked over | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 4 |
 | [`page-chat`](modules/page-chat.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
@@ -31,7 +31,7 @@ again.
 | [`page-run`](modules/page-run.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`run-sheet`](modules/run-sheet.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`status-block`](modules/status-block.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`stop-all`](modules/stop-all.md) | feature | stub | 3 | `action-guard`, `store`, `screen` | 0 of 2 |
+| [`stop-all`](modules/stop-all.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `screen`, `run-sheet`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`page-post`](modules/page-post.md) | page-actor | stub | 3 | `action-guard`, `page-health` | 0 of 2 |
 | [`chat-box`](modules/chat-box.md) | feature | stub | 3 | `page-post`, `screen` | 0 of 2 |
 | [`log-store`](modules/log-store.md) | background | stub, to be looked over | 3 | `types`, `router` | 0 of 3 |
@@ -76,7 +76,8 @@ again.
 
 ## Now
 
-`stop-all` 1: the design of stop-all (design, S).
+`screen` look: the look over its design, which another slice's work
+affected (design, S).
 
 ## Next
 
