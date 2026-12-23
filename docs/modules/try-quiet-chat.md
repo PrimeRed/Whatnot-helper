@@ -10,7 +10,7 @@ files: [e2e/try-quiet-chat/**]
 sources: []
 connectors: []
 done_check: "pnpm -s e2e e2e/try-quiet-chat/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of try-quiet-chat", size: S, state: landed}
   - {id: 2, kind: build, title: "the walkthrough test", size: S, state: todo}
