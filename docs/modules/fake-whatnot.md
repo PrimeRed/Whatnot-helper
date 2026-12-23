@@ -1,6 +1,6 @@
 ---
 module: fake-whatnot
-state: built
+state: building
 approved: 2026-12-22
 kind: fake
 phase: 1
@@ -10,12 +10,13 @@ files: [fakes/whatnot/**, e2e/fake-whatnot/**]
 sources: []
 connectors: []
 done_check: "pnpm -s e2e e2e/fake-whatnot/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of fake-whatnot", size: S, state: landed}
   - {id: 2, kind: build, title: "a hand-made seller page and its server for tests", size: M, state: landed}
   - {id: 3, kind: build, title: "the show's script: chat, joins and an auction on a clock", size: M, state: landed}
   - {id: 4, kind: build, title: "a saved copy's make drawn, with the show played into it", size: M, state: landed}
+  - {id: 5, kind: build, title: "a list of the show's sales, in a sixth part", size: M, state: todo, phase: 3}
 ---
 
 # fake-whatnot: a fake Whatnot seller page for tests
@@ -173,6 +174,52 @@ the five parts, for `lines` or for `waiting`; a spot that leads to
 nothing of its sort; another spot in the `auction` part, which gives
 way to the piece of each state with all inside it.
 
+**The list of sales** is not there yet: slice 5 adds it, for
+[page-sales](page-sales.md#3-interface), and all above holds with it.
+
+- It is a sixth part, `sales`, under the line-up and a part of words:
+  a row for each sale, empty until the first. It is a guess too (L5).
+- A row holds the buyer, the item, the price as `$17`, the word for
+  its kind, an order number where the show has them, and the word for
+  how its payment stands, if any. A givvy has no price.
+- An auction that ends sold adds its sale by itself, before what else
+  happens at that time. Two happenings are new, and neither changes
+  the chat, the auction or the line-up:
+
+| Happening | In the list |
+|---|---|
+| `sale` | a row: who, the item, how, and the price in whole dollars. The item need not wait in the line-up, and may sell again |
+| `payment` | the payment of one sale has `failed`, is `waiting`, or is `mended`: which of the show's sales, an auction's among them, counted from 1. `attach` refuses one of a sale not made yet, of a givvy, or that changes nothing, as `mended` where none failed or waited |
+
+- How the list reads is the show's to say, in `listing`. What it
+  leaves out is as `page-sales` recommends to the owner: the newest on
+  top, no order numbers, and the words `Auction`, `Buy It Now`,
+  `Offer`, `Giveaway` and `Payment failed`, with none for a payment
+  that waits or is mended. With `numbered`, the sales have the
+  numbers from 1001 on.
+- The standard show stays as it is, and its one sold auction is a
+  row. A second show, `everySale`, has the rest, its names held to
+  the same rule:
+
+| At | What |
+|---|---|
+| 0:00 | two products wait, and nothing is sold |
+| 0:10 to 0:20 | an auction gets a bid, and sells |
+| 0:25, 0:30, 0:35 | a buy-now, an offer taken, a givvy |
+| 0:40 | two buy-nows at one same time, alike in buyer, item and price |
+| 0:45 to 0:55 | the payment of the first of those two fails, and is mended |
+| 1:00 | the payment of the offer fails, and stays so |
+| 1:05 | the last happening: one more buy-now |
+
+- In a make, the place `sales` is part and list in one: the element
+  whose children are the rows, after what the make holds there. A
+  row's piece is of the kind `won` for an auction's sale, `buy-now`,
+  `offer` or `givvy`, and `failed` for any whose payment has failed.
+  Its words are `buyer`, `item`, `price`, `kind`, `order` and
+  `payment`. With no such place no list is drawn, and a change told
+  to the part changes nothing. Until slice 5 is in, `attach` refuses
+  a make that has the place.
+
 **What it leaves to others.**
 
 - Starting the browser and loading the extension: the test's, and
@@ -219,6 +266,20 @@ type Happening = { at: number } & (
 )
 ```
 
+Slice 5 adds to it:
+
+```ts
+const everySale: Show
+type Part = … | 'sales'
+type Show = { …; listing?: { newest?: 'top' | 'bottom'; numbered?: boolean; words?: Partial<Record<Row | 'waiting' | 'mended', string>> } }
+type Row = 'won' | 'buy-now' | 'offer' | 'givvy' | 'failed'
+type Happening = … | { at: number } & (
+  | { kind: 'sale'; who: string; item: string; how: 'buy-now' | 'offer'; price: number }
+  | { kind: 'sale'; who: string; item: string; how: 'givvy' }
+  | { kind: 'payment'; sale: number; now: 'failed' | 'waiting' | 'mended' }
+)
+```
+
 - `BrowserContext` and `Page` are Playwright's. `attach` takes any
   context, the one that holds the loaded extension among them, once,
   before a tab of it opens a whatnot.com address.
@@ -228,20 +289,20 @@ type Happening = { at: number } & (
   which is all that the fake reads.
 - A mistake of the test's throws, and the test fails: a show that
   cannot happen, a make that cannot be drawn, a `to` back in time
-  or to no time, a second `attach`. It is no
-  part of the helper, and gives no result of `types`.
+  or to no time, a second `attach`. It gives no result of `types`.
 
 ## 4. Acceptance
 
 Each line is proved by end-to-end tests in `e2e/fake-whatnot/`, run
 in Playwright's own Chromium with no extension loaded, behind
-`nowhere`. All nine are proved, line 9 on makes that its tests
-write. What needs an extension was tried by hand, with a throwaway
-one: its script saw 500 lines that one step added, and its asks
-passed the route. It is proved where `shell` first loads one.
-The tests pass on Chromium 153 and 159 with Playwright 1.63.0. A
-made-up make of 5,000 elements, with 300 lines, was tried too: it
-opened in 0.5 s, and a step of a second took 0.03 s.
+`nowhere`. Lines 1 to 9 are proved, line 9 on makes that its tests
+write; line 10 is slice 5's. With the helper loaded, that its script
+runs on the fake's page and that its asks pass the route is proved
+in `e2e/shell/`. That a script sees 500 lines that one step added
+was tried by hand.
+The tests pass on Chromium 153 and 159 with Playwright 1.63.0. A make
+of 5,000 elements, with 300 lines, opened in 0.5 s, and a step of a
+second took 0.03 s.
 
 1. A test can open it at a whatnot.com address without the network. In a browser whose only way out is `nowhere`, with the fake attached: a tab that opens `addresses.live` gets the fake's page at that address, as a secure page of `https://www.whatnot.com`, with its style, its script and its pictures. An ask for anything else at that host gets 404. An ask for another host, for `whatnot.com` without `www`, or by plain `http`, fails, and `refused` gives its address; with no such ask, `refused` is empty after the page has opened. A route set after `attach` answers in the fake's place. A second `attach` to the context throws. Without the fake, the same tab opens nothing. Proved by a test of each, in `e2e/fake-whatnot/opening.spec.ts`.
 2. It has the live screen and another, and moves between them without a reload. `addresses.live` draws the five parts. `addresses.elsewhere`, and any other address at the host that a tab opens, draws none of them. A press of the link in the page's top, Back and Forward each change the address and the screen while the fake is asked for nothing. The parts drawn on the way back are other elements, and those from before are in no page. A reload draws its address's screen. Proved by a test of each, in `e2e/fake-whatnot/screens.spec.ts`.
@@ -252,6 +313,7 @@ opened in 0.5 s, and a step of a second took 0.03 s.
 7. A test can give a show of its own. With `attach` given one, the page shows that show's start and plays its happenings. 500 lines at one same time are all in the chat, in the list's order, after one `to`. `attach` refuses a show that cannot happen, and names the happening, for each of the five ways Behaviour lists, a bid at the very time its auction ends among them. A start at that time is taken, and the winner's notice stands above that time's lines. Proved by a test of each, in `e2e/fake-whatnot/own-show.spec.ts`.
 8. The show goes on, whatever is done to the structure. In a remade chat, the lines the show adds come in that same make. A part that was removed while the show went on shows, once restored, where the show stands. A `rename` in mid-show loses no line. Of two tabs of one context, a `to` or a change told to one leaves the other as it was. Proved by a test of each, in `e2e/fake-whatnot/goes-on.spec.ts`.
 9. It draws a make, and the show plays into it. With `attach` given a make that holds a `div` inside a `p` and lacks a kind and a word's spot, the live screen, read in the browser, is as "A make" says, element for element, and holds nothing beyond it: at the start, and at each time of the standard show's table, the bidder empty before the first bid. The picture plays in the part's `video`, and with a make that has none there, none plays. Lines 4, 5 and 8 hold on this page too, a remade part without its label's word. Proved by a test of each, in `e2e/fake-whatnot/own-make.spec.ts`, which also holds what `attach` refuses.
+10. It has a list of the show's sales. Moved through the times of `everySale`, the list shows each row of its table: at 0:45 the word for a failed payment stands in the older of the two rows alike, and at 0:55 in neither. In the standard show it is empty until 0:50, and from then holds the first auction's sale alone. With a `listing` of the test's own the newest is at the bottom, each row has its order number, and each word is the test's, those of a payment that waits and one mended among them. The names and items of `everySale` pass the standard show's test of names. After a reload, and in a second tab moved to the same time, the same rows stand in the same order. A `sale` and a `payment` change nothing outside the list. `attach` refuses each of the three payments that Behaviour lists, and names the happening. Lines 2 to 5 and 8 hold with the sixth part, a sale made while it was out among them. A make with the place `sales` and pieces for some of the rows is drawn as Behaviour says, a kind with no piece marked `data-by-hand`; one without the place, with no list. Proved by a test of each.
 
 ## 5. Decisions
 
@@ -261,21 +323,23 @@ undone later.
 
 | Decision | Why | What else was considered |
 |---|---|---|
-| It answers from inside the browser context, by Playwright's routes, and opens no port. Taken, and kept, as the owner answered on 22 December 2026. | Tried: the page sits at a real whatnot.com address, secure, with no certificate to make, in any context a test brings, and an extension's script runs in it. The same routes refuse and record every other ask. | A server on a local port with the host's name mapped to it: a certificate, a port and a process to look after. Pages opened as files: no whatnot.com address, so the extension would not start. |
+| It answers from inside the browser context, by Playwright's routes, and opens no port. Taken, and kept, as the owner answered on 22 December 2026. | Tried: the page sits at a real whatnot.com address, secure, with no certificate to make, in any context a test brings, and an extension's script runs in it. The same routes refuse and record every other ask. | A server on a local port: a certificate, a port and a process to look after. Pages opened as files: the extension would not start. |
 | The show has a clock of its own that only `to` moves, and the page sets no timer. Taken, and kept, as the owner answered on 22 December 2026. | A test never waits, and cannot forget to stop a clock. Playwright's clock moves the page's own timers and none of the helper's (tried), so it would join nothing together. | Timers in the page under Playwright's paused clock: left unpaused, the show plays by real time. |
 | The live screen is made from a tab's show, time and changes alone, and a reload keeps all three. Taken, and kept, as the owner answered on 22 December 2026. | "The same show every time" is then one rule a test can hold, element for element. A live show does not start again when the seller reloads. | A show that starts at 0 with each load: a reload in mid-auction would show nothing on sale. |
-| A show is data: one standard show, which holds the hard lines, and room for a test's own. A question is marked in the data and not on the page. Taken, and kept, as the owner answered on 22 December 2026. | A walkthrough looks for the show's words in a saved copy. The hard lines are draft lines of modules to come: `page-chat` 2 and 3, `questions` 1, `quiet-chat` 4. The mark lets a test hold `questions` to the show, and the fake does not decide what a question is (D4). | A show written as code: no words to read. A tame show: each walkthrough writes the hard lines again. |
-| The hand-made page is a guess and says so. It has roles, labels and class names that mean nothing, and plants each kind of thing a saved copy must drop. Taken, and kept, as the owner answered on 22 December 2026. | In phase 1 it is ground for `shell` to load on and for a capture to scrub: a page with nothing to scrub proves nothing (D12). Readers come after the real structure, and class names that mean nothing keep anyone from leaning on them (L1). | The structure as tools that read Whatnot's page have it: stale, and one of them may not be copied (L9). |
-| Three changes of structure, each for any part: `rename`, `remove`, `remake`. Taken, and kept, as the owner answered on 22 December 2026. | L1 both ways: a reader must live through new class names, and must say so when its part is gone or made another way. `remake` is the silent break: the words are there, and nothing to find them by. Being general, they will do for a captured page too. | A list of breaks for each reader: no reader is designed yet. `remove` alone: it never shows a reader that finds its part and misreads its lines. |
-| The picture is drawn once in the page and plays in a `video` from no file, in both sizes. Taken, and kept, as the owner answered on 22 December 2026. | Tried on Chromium 153, which CI runs, and 159: the `video` is not paused and its time moves on, with no timer and no frame called for, also when moved within the page, as `page-video` will need. On 153 one drawing alone did not move the time: the silent sound does. No file to keep, and no picture of anyone. | A video file: bytes in the repository. A picture that moves: a timer in the page. An `img`: `page-video` could not see it play. |
-| What the builders do not know is kept plain and not guessed at: both addresses are made up, in one place; an auction has a fixed length, and its end shows for five seconds; nothing is there for a seller to press. Taken, and kept, as the owner answered on 22 December 2026. | No builder has seen Whatnot's addresses, its rules for an auction's last seconds or its controls, and a saved copy drops addresses (D12). Which address is the seller live page is `shell`'s to say ([lifecycle.md](lifecycle.md)). | Guesses dressed as Whatnot's own: a reader proved against one, and each to undo. |
-| Proved end to end alone, and the done-check stays. The face gives `nowhere`. Taken, and kept, as the owner answered on 22 December 2026. | It lies outside `src/`, where alone unit tests are looked for. One proxy setting, said once, for every test that must reach nothing real (L5). | Unit tests of the show's data: the runner's settings would have to change, which are a coder's (D19). |
+| A show is data: one standard show, which holds the hard lines, and room for a test's own. A question is marked in the data and not on the page. Taken, and kept, as the owner answered on 22 December 2026. | A walkthrough looks for the show's words in a saved copy. The hard lines are those that `page-chat`, `questions` and `quiet-chat` are proved on. The mark lets a test hold `questions` to the show, and the fake does not decide what a question is (D4). | A show written as code: no words to read. A tame show: each walkthrough writes the hard lines again. |
+| The hand-made page is a guess and says so. It has roles, labels and class names that mean nothing, and plants each kind of thing a saved copy must drop. Taken, and kept, as the owner answered on 22 December 2026. | `shell` loads on it and a capture scrubs it: a page with nothing to scrub proves nothing (D12). Readers come after the real structure, and class names that mean nothing keep anyone from leaning on them (L1). | The structure as tools that read Whatnot's page have it: stale, and one of them may not be copied (L9). |
+| Three changes of structure, each for any part: `rename`, `remove`, `remake`. Taken, and kept, as the owner answered on 22 December 2026. | L1 both ways: a reader must live through new class names, and must say so when its part is gone or made another way. `remake` is the silent break: the words are there, and nothing to find them by. | A list of breaks for each reader. `remove` alone: it never shows a reader that finds its part and misreads its lines. |
+| The picture is drawn once in the page and plays in a `video` from no file, in both sizes. Taken, and kept, as the owner answered on 22 December 2026. | Tried on Chromium 153, which CI runs, and 159: it plays with no timer and no frame called for, also when moved within the page, as `page-video` needs. On 153 one drawing alone did not move the time: the silent sound does. No file to keep, and no picture of anyone. | A video file. A picture that moves: a timer in the page. An `img`: `page-video` could not see it play. |
+| What the builders do not know is kept plain and not guessed at: both addresses are made up, in one place; an auction has a fixed length, and its end shows for five seconds; nothing is there for a seller to press. Taken, and kept, as the owner answered on 22 December 2026. | No builder has seen any of them, and a saved copy drops addresses (D12). Which address is the seller live page is `shell`'s to say ([lifecycle.md](lifecycle.md)). | Guesses dressed as Whatnot's own: a reader proved against one, and each to undo. |
+| Proved end to end alone, and the done-check stays. The face gives `nowhere`. Taken, and kept, as the owner answered on 22 December 2026. | Unit tests are looked for in `src/` alone. One proxy setting, said once, for every test that must reach nothing real (L5). | Unit tests of the show's data: the runner's settings are a coder's to change (D19). |
 | Given a make, the fake draws it and adds only class names: no link, nothing planted. A kind that the make lacks is drawn as on the hand-made page, marked as a guess. Taken, and kept, as the owner answered on 23 December 2026. | `fake-from-capture` leaves the drawing here, and its line 1 lets the page hold no more than a copy never keeps. No copy shows an item just sold, and a show with a sale must play; the mark keeps a reader off the guess (L1). | A show refused where its kind lacks. Nothing drawn there: a show poorer in silence. |
 | Of the standard show's three questions, one alone has no mark. Taken, and kept, as the owner answered on 23 December 2026. | `questions`' line 1 names one such, whichever rule the owner chooses. | Two without. |
 | The page's script is TypeScript, made plain as it is served, by the compiler the project has. Taken, for review, on 2026-12-23. | Lint and the type check hold it, and nothing is built first. | Plain JavaScript: no check reads it. |
 | Where the show stands is worked out beside the test, and the page is told that alone, never the show. Taken, for review, on 2026-12-23. | One function holds the show's rules, for the page and for the refusals of `attach`. The page only draws. | The show played in the page: its rules in two places. |
-| The whole page is drawn from a tree held as data, and `to` changes what differs between two. Taken, for review, on 2026-12-23. | One way for the hand-made page, a remade part and a make, which is a tree already. A reader sees lines come as on a live page. | Each part made anew at each `to`: a reader would be told of every line again. A second way of drawing for a make: two to keep alike. |
+| The whole page is drawn from a tree held as data, and `to` changes what differs between two. Taken, for review, on 2026-12-23. | One way for the hand-made page, a remade part and a make. A reader sees lines come as on a live page. | Each part made anew at each `to`: a reader would be told of every line again. |
 | A make that cannot be drawn is refused by `attach`, with what is wrong. Taken, for review, on 2026-12-23. | Drawn all the same, it would leave a part of the show out in silence, as every line where `lines` is inside the auction (L1). | Drawn as far as it goes. |
+| The list of sales is a sixth part, which a make may lack, built in phase 3 with its reader. Taken, for review, on 2026-12-23. | `page-sales` asks for it. Whether Whatnot has such a list is that module's question to the owner, and the first copies may show none. | A part that each make must have: one copy without it would stop every test on a make. Built at once: phase 2 would wait for it. |
+| How the list reads is told by the show, and a show of its own holds every kind of sale. Taken, for review, on 2026-12-23. | The owner's words, which end is the newest and order numbers are then a line in a test. Two answers to `page-sales` would take one more slice: a list that is there only once something sold, and one of the latest sales alone. The tests of others stand on the standard show. | The builders' guesses fixed in the page. More rows in the standard show. |
 
 ## 6. Map
 
@@ -293,7 +357,8 @@ undone later.
 - [shell.md](shell.md), [try-capture.md](try-capture.md) and
   [page-capture.md](page-capture.md): the first to use it.
   [fake-from-capture.md](fake-from-capture.md): the make, and how
-  it is drawn.
+  it is drawn. [page-sales.md](page-sales.md): "A sale" and its open
+  questions, for what slice 5 makes the list for.
 - [attach.ts](../../fakes/whatnot/attach.ts): what is answered, and
   what is kept for a tab. [stand.ts](../../fakes/whatnot/stand.ts):
   the show's rules. [page/](../../fakes/whatnot/page/main.ts): the
@@ -310,6 +375,8 @@ None.
 
 ## 8. Built
 
-Built on 2026-12-23, in three build slices after the design of
-2026-12-22. What all four settled is in the sections above.
+Slices 1 to 4 landed by 2026-12-23, and what they settled is in the
+sections above. The look after `page-sales` 1, of that day, added
+slice 5 with what the doc says of it, and put right what Acceptance
+said of a loaded extension.
 affects: fake-from-capture
