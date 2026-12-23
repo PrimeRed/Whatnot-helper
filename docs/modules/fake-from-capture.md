@@ -315,6 +315,9 @@ Decided: The conversation that adds the copy, right after, by the owner,
 
 ### After your first two copies, when will you save a new copy of Whatnot's page? A new copy is how the builders see that Whatnot has changed its page: it is compared with the copy before, and the helper is mended where it no longer fits. A copy is one press of Capture, and the file handed to a conversation after the show.
 
+Decided: When the helper tells you that a part of it is off, by the
+  owner, 23 December 2026.
+
 - When the helper tells you that a part of it is off (recommended):
   nothing to remember on a normal show. On the show where the
   helper says that it cannot find something on Whatnot's page, you
