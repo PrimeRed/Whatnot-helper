@@ -5,6 +5,7 @@ import { extname, join } from 'node:path';
 import ts from 'typescript';
 import { host } from './addresses';
 import type { Changes } from './changes';
+import type { Make } from './make';
 import type { Stand } from './stand';
 
 /** What a test moves in a tab: where its show stands, and its changes. */
@@ -17,6 +18,8 @@ export type Start = {
   readonly picture: 1080 | 720;
   readonly planted: { readonly email: string; readonly token: string };
   readonly told: Told;
+  /** What the live screen is drawn from, in the hand-made one's place. */
+  readonly make?: Make | undefined;
 };
 
 type Answer = { readonly contentType: string; readonly body: string };
@@ -57,20 +60,19 @@ export function files(): ReadonlyMap<string, Answer> {
 export function pageFor(start: Start): Answer {
   // No word of a show can end the script that carries it.
   const data = JSON.stringify(start).replaceAll('<', '\\u003c');
+  // What a saved copy must drop, on the hand-made page alone.
+  const planted = start.make ? [] : ['<meta charset="utf-8">', '<script>window.madeUp = true;</script>'];
   return {
     contentType: 'text/html; charset=utf-8',
-    body: `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Made-up Whatnot</title>
-<script>window.madeUp = true;</script>
-<link rel="stylesheet" href="${base}/look.css">
-<script type="application/json">${data}</script>
-<script type="module" src="${base}/main.js"></script>
-</head>
-<body></body>
-</html>
-`,
+    // No white space between them: it would be texts in the page.
+    body: [
+      '<!doctype html><html lang="en"><head>',
+      ...planted,
+      '<title>Made-up Whatnot</title>',
+      `<link rel="stylesheet" href="${base}/look.css">`,
+      `<script type="application/json">${data}</script>`,
+      `<script type="module" src="${base}/main.js"></script>`,
+      '</head><body></body></html>',
+    ].join(''),
   };
 }

@@ -20,7 +20,8 @@ export function partsOf(stand: Stand): Record<Part, Tree> {
 
 const row = (...inside: Tree['inside']) => tree('p', { class: 'words' }, ...inside);
 const who = (name: string) => tree('span', { class: 'who' }, name);
-const price = (amount: number) => tree('span', { class: 'price' }, `$${String(amount)}`);
+export const dollars = (amount: number) => `$${String(amount)}`;
+const price = (amount: number) => tree('span', { class: 'price' }, dollars(amount));
 
 function head({ title, seller, watching }: Stand): Tree {
   return tree(
@@ -41,7 +42,7 @@ function chat(lines: readonly Line[]): Tree {
   );
 }
 
-function line(said: Line): Tree {
+export function line(said: Line): Tree {
   switch (said.kind) {
     case 'say':
       return from(said.who, 'said', said.text);
@@ -56,7 +57,7 @@ function from(name: string, how: string, words: string): Tree {
   return tree('div', { class: 'line', 'data-viewer-id': `viewer-${hash(name)}` }, who(name), tree('span', { class: how }, words));
 }
 
-function auction(sale: Sale): Tree {
+export function auction(sale: Sale): Tree {
   return tree(
     'section',
     { class: 'part auction', 'aria-labelledby': 'auction-title' },
@@ -87,8 +88,12 @@ function lineup(items: readonly string[]): Tree {
     'section',
     { class: 'part lineup', 'aria-labelledby': 'lineup-title' },
     tree('h2', { class: 'title', id: 'lineup-title' }, 'Line-up'),
-    tree('ol', { class: 'waiting' }, ...items.map((item) => tree('li', { class: 'product', 'data-product-id': `product-${hash(item)}` }, item))),
+    tree('ol', { class: 'waiting' }, ...items.map(product)),
   );
+}
+
+export function product(item: string): Tree {
+  return tree('li', { class: 'product', 'data-product-id': `product-${hash(item)}` }, item);
 }
 
 /** What stands under the parts and is none of them: it holds what looks private, for a saved copy to drop. */

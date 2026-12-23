@@ -113,3 +113,36 @@ export async function watchingOf(page: Page): Promise<number> {
 export function waitingOf(page: Page): Promise<string[]> {
   return partOf(page, 'lineup').getByRole('listitem').allTextContents();
 }
+
+/** Has a tab show the live screen, with a change told on the way. */
+type Told = (page: Page, change: () => Promise<void>) => Promise<void>;
+
+/**
+ * Each way to tell a change: before the tab opens, while it is open, or
+ * while it shows the other screen; or the tab is loaded again after it.
+ */
+export function waysToTell(open: (page: Page) => Promise<void>): Record<string, Told> {
+  return {
+    'before the tab opens': async (page, change) => {
+      await change();
+      await open(page);
+    },
+    'while it is open': async (page, change) => {
+      await open(page);
+      const asks = asksOf(page);
+      await change();
+      expect(asks).toEqual([]);
+    },
+    'and kept through a reload': async (page, change) => {
+      await open(page);
+      await change();
+      await page.reload();
+    },
+    'while it shows the other screen': async (page, change) => {
+      await page.goto(addresses.elsewhere);
+      await change();
+      await page.getByRole('banner').getByRole('link').click();
+      await expect(page).toHaveURL(addresses.live);
+    },
+  };
+}

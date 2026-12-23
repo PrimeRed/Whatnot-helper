@@ -7,7 +7,7 @@ const inLine = new Set<string>(['a', 'b', 'em', 'i', 'label', 'span', 'strong', 
 const wordless = new Set<string>(['canvas', 'img', 'input', 'svg', 'textarea', 'video']);
 
 export function plain(part: Tree): Tree {
-  return tree('div', { class: 'plain' }, again(part));
+  return { ...tree('div', { class: 'plain' }, again(part)), key: 'plain' };
 }
 
 /** One element with all inside it, made plain at its own level. */

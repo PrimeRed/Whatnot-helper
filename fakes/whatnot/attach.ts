@@ -4,6 +4,7 @@ import type { BrowserContext, Page, Request, Route } from '@playwright/test';
 import { addresses, host, planted } from './addresses';
 import { remade, removed, renamed, restored, unchanged, type Changes, type Part } from './changes';
 import { files, pageFor, type Told } from './files';
+import { checkMake, type Make } from './make';
 import { standard, type Show } from './show';
 import { check, standAt } from './stand';
 
@@ -12,6 +13,8 @@ export type Options = {
   readonly show?: Show;
   /** The picture's width; it is upright, 9 to 16. 1080 where not said. */
   readonly picture?: 1080 | 720;
+  /** What the live screen is drawn from: the hand-made one where not said. */
+  readonly make?: Make;
 };
 
 /** One tab's fake. Each move and change holds from its call on, through a reload too. */
@@ -43,9 +46,10 @@ type Kept = { readonly now: number; readonly changes: Changes };
 const attached = new WeakSet<BrowserContext>();
 
 /** Puts the fake in a context's way out, once, before a tab opens a whatnot.com address. */
-export async function attach(context: BrowserContext, { show = standard, picture = 1080 }: Options = {}): Promise<Fake> {
+export async function attach(context: BrowserContext, { show = standard, picture = 1080, make }: Options = {}): Promise<Fake> {
   if (attached.has(context)) throw new Error('The fake Whatnot is attached to this context already: attach it once, and use what that gave.');
   check(show);
+  if (make) checkMake(make);
   attached.add(context);
 
   const kept = new WeakMap<Page, Kept>();
@@ -65,7 +69,7 @@ export async function attach(context: BrowserContext, { show = standard, picture
     if (file) {
       await route.fulfill(file);
     } else if (opensTab(request)) {
-      await route.fulfill(pageFor({ ...addresses, picture, planted, told: toldOf(keptOf(tabOf(request))) }));
+      await route.fulfill(pageFor({ ...addresses, picture, planted, make, told: toldOf(keptOf(tabOf(request))) }));
     } else {
       await route.fulfill({ status: 404, contentType: 'text/plain', body: 'The fake Whatnot has nothing here.' });
     }

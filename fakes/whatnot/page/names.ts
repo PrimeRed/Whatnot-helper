@@ -2,7 +2,12 @@
 // on the page it is a name that means nothing, and `turnTo` changes
 // them all to another set, the same in every run.
 
-const pointers = ['for', 'aria-labelledby', 'aria-describedby', 'aria-controls'];
+/** The attributes that point to ids. */
+export const pointers = ['for', 'list', 'form', 'headers', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns', 'aria-activedescendant', 'aria-details', 'aria-errormessage'];
+
+const own = '=';
+/** The word for a name that came with a copy: the first set leaves it as it is. */
+export const asItIs = (name: string) => `${own}${name}`;
 
 let turn = 0;
 // Each name of the set now worn, with the word it stands for.
@@ -12,7 +17,7 @@ let rules: { readonly rule: CSSStyleRule; readonly source: string }[] = [];
 
 /** The made-up name that a word goes by in the set now worn. */
 export function nameFor(word: string): string {
-  const name = `x${hash(`${String(turn)} ${word}`)}`;
+  const name = turn === 0 && word.startsWith(own) ? word.slice(own.length) : `x${hash(`${String(turn)} ${word}`)}`;
   words.set(name, word);
   return name;
 }

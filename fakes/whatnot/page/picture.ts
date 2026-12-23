@@ -1,8 +1,27 @@
 // The show's picture: drawn once, and played in a `video` of the page
 // from no file.
 import { addSilence } from './silence.js';
+import type { Tree } from './tree.js';
 
-export function play(video: HTMLVideoElement, width: 1080 | 720): void {
+let width = 1080;
+/** Sets how wide the picture is, before one plays. */
+export function setSize(wide: 1080 | 720): void {
+  width = wide;
+}
+
+/** The tree with the picture in its first `video`, or as it is where it has none. */
+export function playedIn(part: Tree): Tree {
+  if (part.name === 'video') return { ...part, made: play };
+  for (const [at, piece] of part.inside.entries()) {
+    if (typeof piece === 'string') continue;
+    const played = playedIn(piece);
+    if (played !== piece) return { ...part, inside: part.inside.with(at, played) };
+  }
+  return part;
+}
+
+function play(video: Element): void {
+  if (!(video instanceof HTMLVideoElement)) return;
   const height = (width * 16) / 9;
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -13,6 +32,10 @@ export function play(video: HTMLVideoElement, width: 1080 | 720): void {
   addSilence(stream);
   video.srcObject = stream;
   paint(canvas);
+  // Taken out of the page before it began, it is not to play.
+  video.play().catch((reason: unknown) => {
+    if (video.isConnected) reportError(reason);
+  });
 }
 
 // A made-up watch on a bench.
