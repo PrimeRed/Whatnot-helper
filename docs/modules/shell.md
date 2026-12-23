@@ -1,6 +1,6 @@
 ---
 module: shell
-state: building
+state: built
 approved: 2026-12-22
 kind: extension
 phase: 1
@@ -16,7 +16,7 @@ slices:
   - {id: 2, kind: build, title: "the extension loads on the seller page and nowhere else", size: M, state: landed}
   - {id: 3, kind: build, title: "its tests hold under the helper's screen, and with any item on `store`'s list", size: S, state: landed}
   - {id: 4, kind: build, title: "its tests hold with any kind on the door's list, and take what a later module adds to the manifest from one list", size: S, state: landed}
-  - {id: 5, kind: build, title: "a show's code, given to the parts that go by it", size: S, state: todo}
+  - {id: 5, kind: build, title: "a show's code, given to the parts that go by it", size: S, state: landed}
 ---
 
 # shell: the extension itself, on Whatnot's seller page
@@ -31,16 +31,18 @@ Two starters and a manifest. It keeps nothing, finds nothing in
 Whatnot's page, and has no words of its own for a person.
 
 **The seller live page** is the page a seller runs a show from. Its
-address is what the first open question settles, kept in one
-function, `sellerPage`: the page's script starts by it, and the door
-lets a page in by it. One show's page is one place, whatever follows
-`?` or `#`, and with or without a `/` at its end. A page below a
-show's is no show's page. Another show's is another place, and every
-other address is one place together.
+address is what the first open question settles, kept in one file,
+`seller-page.ts`. Its `sellerPage` says whether an address is one: the
+page's script starts by it, and the door lets a page in by it. One
+show's page is one place, whatever follows `?` or `#`, and with or
+without a `/` at its end. A page below a show's is no show's page.
+Another show's is another place, and every other address is one place
+together.
 
 **A show's code** is the last part of that address, and tells one show
-from the next. A part that goes by it, as `show-log` does, asks
-`showOf`, and takes no address apart itself. Slice 5 builds that.
+from the next. A part that goes by it, as `show-log` will, asks
+`showOf`, and takes no address apart itself. It gets the code to the
+letter, as the address has it.
 
 **The page's script.** Chrome starts it in the top frame of every
 page of `https://www.whatnot.com` that is loaded while the helper is
@@ -148,7 +150,7 @@ others their places starts before them.
 ```ts
 function sellerPage(address: URL): boolean
 
-// The show's code as the address has it, or null where `sellerPage` says no. Slice 5.
+// The show's code as the address has it, or null where `sellerPage` says no.
 function showOf(address: URL): string | null
 
 // The page's script: called once, with the list of parts.
@@ -282,8 +284,6 @@ and with `unlimitedStorage`, and without them):
   addresses after `connect-src`, and the order there says nothing. A
   test shows each, on a made-up manifest and list.
 
-Slice 5 adds to line 8 what it says of `showOf`, and changes no other.
-
 1. Loaded in Chrome, it starts on Whatnot's seller live page and on no other page. A tab that opens `addresses.live` gets the mark `on`. A tab that opens `addresses.elsewhere`, or another address of the host, has the script's world and no mark. A tab at a page of another host, which a route of the test's answers, has no world of the script. From the script's world on the live screen, a line that the show adds at a `to` is found in the page. With `loaded` told a make that the test wrote, an element that this make alone holds is found there too. Proved by a test of each, in `e2e/shell/where-it-starts.spec.ts`.
 2. Its built manifest asks for whatnot.com alone (D14). The manifest that the build wrote is, row for row, as Behaviour's table has it. On Chromium, Whatnot's own world has no `chrome.runtime` to send by. A fetch of the background part to another address fails, and the fake's `refused` does not hold it, while a fetch of the helper's own manifest is answered. A socket of the background part to another address fails, and the background part gets Chrome's word that the policy stopped it: a `securitypolicyviolation` event that names `connect-src`. A fetch from the script's world to another host is found in `refused`. Proved by a test of each, in `e2e/shell/what-it-asks.spec.ts`.
 3. After the background part has slept and woken, the page's script still gets its answers (L2). With the mark `on`, the test stops the background part and sees it gone. After a move to the other screen and back the mark is `on` again, and the background part runs. Proved by a test, in `e2e/shell/sleep.spec.ts`.
@@ -401,12 +401,9 @@ Decided: It comes back by itself within seconds, by the owner, 22
 
 ## 8. Built
 
-Built on 2026-12-23, in three build slices after the design of
-2026-12-22 and three looks at it. The second and the third, `shell` 3
-and 4, changed tests alone. What they settled is in the sections
+Built on 2026-12-23, in four build slices after the design of
+2026-12-22 and four looks at it. The second and the third, `shell` 3
+and 4, changed tests alone; the last, `shell` 5, gave the face
+`showOf`, as `show-log` asked. What they settled is in the sections
 above.
 affects: log-store
-
-**The look after `show-log` 1 (2026-12-23).** The design stands. That
-module asks for one thing the face lacks, a show's code, and slice 5 is
-added for it. An own page is a folder, not one file (Interface).

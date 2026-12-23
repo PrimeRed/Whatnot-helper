@@ -1,14 +1,15 @@
-// Line 8 of docs/modules/shell.md: which addresses are a show's, and
-// which of them are one place.
+// Line 8 of docs/modules/shell.md: which addresses are a show's, which
+// of them are one place, and the show's code in each.
 import { describe, expect, it } from 'vitest';
-import { sellerPage } from '@/shell';
+import { sellerPage, showOf } from '@/shell';
 import { placeOf } from './seller-page';
 import { ELSEWHERE, HOST, NEXT_SHOW, SHOW } from './stand-ins.testing';
 
 const takes = (address: string) => sellerPage(new URL(address));
+const code = (address: string) => showOf(new URL(address));
 const place = (address: string) => placeOf(new URL(address));
 
-describe("8. it takes a show's address", () => {
+describe("8. it takes a show's address, and gives the show's code", () => {
   it.each([
     ['as it is', SHOW],
     ['with what follows `?`', `${SHOW}?tab=chat`],
@@ -17,10 +18,15 @@ describe("8. it takes a show's address", () => {
     ['with a `/` at its end', `${SHOW}/`],
   ])('%s', (_how, address) => {
     expect(takes(address)).toBe(true);
+    expect(code(address)).toBe('one');
+  });
+
+  it.each(['two', 'aB-3_x.Y~9', '0b7e6f0c-52f1-4c1e-9a55-3d2f8e1c7a90', 'a%20b%2Fc'])('the code `%s` to the letter', (letters) => {
+    expect(code(`${HOST}/dashboard/live/${letters}/?tab=chat#top`)).toBe(letters);
   });
 });
 
-describe('8. it takes no other', () => {
+describe('8. it takes no other, and gives no code for it', () => {
   it.each([
     ['the list of shows, without a code', `${HOST}/dashboard/live`],
     ['the same with a `/`', `${HOST}/dashboard/live/`],
@@ -38,6 +44,7 @@ describe('8. it takes no other', () => {
     ['by plain `http`', 'http://www.whatnot.com/dashboard/live/one'],
   ])('%s', (_what, address) => {
     expect(takes(address)).toBe(false);
+    expect(code(address)).toBeNull();
   });
 });
 
