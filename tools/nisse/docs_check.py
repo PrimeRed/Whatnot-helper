@@ -28,7 +28,11 @@ SECTIONS = ["Purpose", "Behaviour", "Interface", "Acceptance", "Decisions",
             "Map", "Open questions", "Built"]
 SETTINGS = ["name", "setup", "quick_check", "full_check", "screenshot",
             "sensitive", "extra_sections", "sections", "limits",
-            "module_docs"]
+            "module_docs", "main_push"]
+# What a push to main runs: only the checks, so that a landing asks
+# GitHub to start none (`quiet`, as where the setting is not given), or
+# more than the checks, such as a deploy, so that every landing runs it.
+MAIN_PUSH = ["quiet", "runs"]
 # In KB of 1000 bytes, or in lines. `module` is every module doc, and
 # `must-read` is CLAUDE.md, docs/RULES.md and one module doc together.
 LIMITS = {"CLAUDE.md": "200 lines", "docs/PLAN.md": "12 KB",
@@ -84,6 +88,17 @@ RAISE = "Only the owner raises a cap, under `limits` in docs/NISSE.md"
 CUT = ("Cut it to what its readers need, and move what is reference to "
        "the shelf, docs/sources/, with a pointer. " + RAISE)
 
+# What a built module's Built section may hold, once the slice that
+# builds it has folded its notes into the doc: one short paragraph.
+REFERENCE = 600
+LISTED = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]", re.M)
+FOLD = ("Rewrite the doc for reference, so that no build note is needed: "
+        "fold what the notes settled into the section it belongs to, "
+        "behaviour into Behaviour, a choice and its reason into Decisions, "
+        "a command or a form into Interface, a proof into Acceptance and a "
+        "path into Map. Then put in the notes' place one short paragraph: "
+        "the date it was built, and the last slice's `affects:` line if it "
+        "has one")
 FENCE = re.compile(r"^(`{3,}|~{3,}).*?(?:^\1[^\n]*$|\Z)", re.M | re.S)
 SPAN = re.compile(r"`[^`]+`")
 LINK = re.compile(r"\[[^\]]*\]\(\s*(?:<([^>\n]*)>|([^)\s]+))[^)]*\)")
@@ -227,6 +242,15 @@ def read(text):
 def blank(code, text):
     """The text with every match of `code` emptied, line for line."""
     return code.sub(lambda found: "\n" * found.group().count("\n"), text)
+
+
+def notes(built):
+    """True for a Built section that still holds build notes: more than
+    one short paragraph, or a list. A built module's doc is its
+    reference, and needs none (see FOLD)."""
+    text = blank(FENCE, built).strip()
+    return ("\n\n" in text or len(text.encode()) > REFERENCE
+            or bool(LISTED.search(text)))
 
 
 def sections(body):
@@ -424,6 +448,8 @@ class Check:
                 self.fail(file, f"`{name}` is not a setting",
                           f"The settings are {listed(SETTINGS)}. Take it "
                           "out, or give it the name that was meant")
+        self.setting(fields, "main_push", lambda said: said in MAIN_PUSH,
+                     f"one of {listed(MAIN_PUSH, 'or')}")
         self.sections = self.setting(
             fields, "sections", words, "a list, as `[Purpose, Design]`")
         self.own_sections = bool(self.sections)
@@ -491,6 +517,15 @@ class Check:
         def fail(rule, fix):
             self.fail(file, rule, fix)
 
+        if fields is None:      # No front matter: that is said already.
+            return
+        self.front_matter(fail, name, fields)
+        self.sections_of(fail, file, fields.get("state"), body)
+
+    def front_matter(self, fail, name, fields):
+        """A module doc's front matter: every field there, each of its
+        shape, a date where it is approved, the modules it depends on,
+        and its slices."""
         def whole(word):
             return isinstance(word, str) and NUMBER.fullmatch(word)
 
@@ -507,8 +542,6 @@ class Check:
             "slices": lambda rows: isinstance(rows, list) and rows != []
             and all(isinstance(row, dict) for row in rows),
         }
-        if fields is None:      # No front matter: that is said already.
-            return
         lacking = [field for field in FIELDS if field not in fields]
         if lacking:
             fail(f"its front matter lacks {listed(lacking)}",
@@ -539,6 +572,11 @@ class Check:
                      f"its stub first")
         if valid["slices"](fields.get("slices")):
             self.slices(fail, state, fields["slices"])
+
+    def sections_of(self, fail, file, state, body):
+        """A module doc's sections: each one this project uses, in its
+        order and written for the module's state; a built module's
+        proofs and reference; and its open questions."""
         found = sections(body)
         self.headings(fail, [title for title, _ in found])
         for title, written in found:
@@ -556,6 +594,10 @@ class Check:
         found = dict(found)
         if state == "built" and "Acceptance" in found:
             self.proofs(fail, found["Acceptance"])
+        if state == "built" and notes(found.get("Built", "")):
+            self.fail(file, "it is built, and its Built section still holds "
+                      "build notes", "A garden slice does it: " + FOLD,
+                      warning=True)
         if "Open questions" in found:
             self.questions(fail, state, found["Open questions"])
 
