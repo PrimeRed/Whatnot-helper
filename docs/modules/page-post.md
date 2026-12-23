@@ -9,7 +9,7 @@ files: [src/page-post/**, e2e/page-post/**]
 sources: [docs/sources/chat-box-note.md]
 connectors: []
 done_check: "pnpm -s unit src/page-post/ && pnpm -s e2e e2e/page-post/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of page-post", size: S, state: landed}
   - {id: 2, kind: build, title: "posting a line and seeing it land", size: M, state: todo}
