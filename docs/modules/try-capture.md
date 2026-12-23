@@ -1,6 +1,6 @@
 ---
 module: try-capture
-state: approved
+state: built
 approved: 2026-12-22
 kind: walkthrough
 phase: 1
@@ -13,7 +13,7 @@ done_check: "pnpm -s e2e e2e/try-capture/"
 review: false
 slices:
   - {id: 1, kind: design, title: "the design of try-capture", size: S, state: landed}
-  - {id: 2, kind: build, title: "the walkthrough test", size: S, state: todo}
+  - {id: 2, kind: build, title: "the walkthrough test", size: S, state: landed}
 ---
 
 # try-capture: the first phase, walked through
@@ -32,7 +32,9 @@ owner reads on the page is `page-capture`'s.
 **The walkthrough** is one test on the built helper, through
 `shell`'s `loaded`, with the fake's standard show. It does in order
 what the owner will do. It moves no clock but the fake's, and waits
-for nothing but what the page shows: the mark, and a download.
+for nothing but what the page shows, the mark and a download, and on
+the first page for the answer to an ask of its own: by then the
+script has started there, and a mark would show.
 
 | Step, as the owner will | What the test then finds |
 |---|---|
@@ -125,8 +127,8 @@ again.
 
 It has no face: nothing imports it, and it adds nothing to the
 built helper. It is one file,
-`e2e/try-capture/walkthrough.spec.ts`, with one test, which slice 2
-writes. What it uses of others, each by its path:
+[walkthrough.spec.ts](../../e2e/try-capture/walkthrough.spec.ts),
+with one test. What it uses of others, each by its path:
 
 ```ts
 loaded()                                // e2e/shell/loaded.ts: the built helper, the fake attached, behind `nowhere`
@@ -135,15 +137,16 @@ addresses, standard, planted            // fakes/whatnot/index.ts
 cleanCapture(file, text)                // tools/checks/rules.mjs, called in a `node` of its own
 ```
 
-`Loaded`'s `mark` and `fake` give the mark and `refused`, and the
-fake's `Tab` gives `to`. The owner's try has no interface but the
+`Loaded`'s `mark` and `fake` give the mark and `refused`, its
+`inScript` the ask on the first page, and the fake's `Tab` gives
+`to`. The owner's try has no interface but the
 steps above.
 
 ## 4. Acceptance
 
-Lines 1 to 3 are slice 2's: proved together by the one test, on the
-built helper in Playwright's own Chromium. Line 4 is the owner's,
-after phase 1 is built, and no slice's: with it the phase ends
+Lines 1 to 3 are proved together by the one test, on the built
+helper in Playwright's own Chromium. Line 4 is the owner's, after
+phase 1 is built, and no slice's: with it the phase ends
 ([PLAN.md](../PLAN.md#phases)).
 
 1. The extension loads on the fake seller page. A tab that opens `addresses.elsewhere` bears no mark. After a press of the link in the fake's top, with no load, the page bears the mark `on`, and the Capture button is there to press: the first press of line 2 saves its file. Proved by `e2e/try-capture/walkthrough.spec.ts`.
@@ -154,8 +157,9 @@ after phase 1 is built, and no slice's: with it the phase ends
 ## 5. Decisions
 
 Each was taken by the helper that designed the module, on
-2026-12-22, and each can be undone later. What the owner does in
-the try is not among them: those are open questions.
+2026-12-22, save where a row says otherwise, and each can be undone
+later. What the owner does in the try is not among them: those are
+open questions.
 
 | Decision | Why | What else was considered |
 |---|---|---|
@@ -164,6 +168,8 @@ the try is not among them: those are open questions.
 | It presses through `page-capture`'s `saved`, and holds no word of the box's. Taken, and kept, as the owner answered on 22 December 2026. | One home for the button's word and the lines, which the owner may still change ([page-capture.md](page-capture.md#7-open-questions)). They are proved there, and a press that saves a file shows that the button is there. | Finding the button by its word, and reading the line: the words in two places. |
 | It looks for the show's words under the top, each whole, and holds each file to being a copy. Taken, and kept, as the owner answered on 22 December 2026. | `standard` holds every name and word the page shows ([fake-whatnot.md](fake-whatnot.md#5-decisions)). The top is the helper's own words. A search that finds nothing proves nothing of an empty file. | The whole file. A show of its own, in words that could be nothing else. |
 | It moves no clock but the fake's, and waits only for the mark and for a download. Taken, and kept, as the owner answered on 22 December 2026. | Playwright's clock moves no timer of the page's script (`docs/QUEUE.md`), so a test waits for what the page shows. The helper has two timers in this phase: `lifecycle`'s look once a second, which may be what sees the move, and the ten seconds of the box's line, which the walkthrough does not read. Two presses in one second give one name and two files (tried). | Waiting out the ten seconds. Waiting for the next second, for two names: a wait for time. |
+| On the first page the test asks the background part something from the script's world, and looks for the mark once the answer is there. Taken, for review, on 2026-12-23. | Straight after a load the script may not have started: no mark would prove nothing, and a press of the link could come before the script, which would then start on the show's page and see no move. `shell`'s own test of a page with no mark waits the same way. | Looking for the mark straight after the load. A wait for time. |
+| The test has a way of its own to `cleanCapture`, the same few lines as in `page-capture`'s test of its line 8. Taken, for review, on 2026-12-23. | There they are private to that test, and another module's files are not this slice's to change. A shared one waits in `docs/QUEUE.md`. | Importing that test's file: its own tests would run here too. |
 | Line 4 stays by hand, and its steps are this doc's. Taken, and kept, as the owner answered on 22 December 2026. | No builder can sign in to Whatnot, and no session may reach it (L5). The owner asked for this try, in these two steps. | A trial that a session runs: it would reach the real Whatnot. |
 
 ## 6. Map
@@ -260,20 +266,6 @@ Decided: You hand each file to a conversation, by the owner, 22 December
 
 ## 8. Built
 
-**1, the design of try-capture (2026-12-22).** Every section
-written, from the plan's line for phase 1, the designs of `shell`,
-`page-capture` and `fake-whatnot`, and three lines of
-`docs/QUEUE.md` that waited for this design. No code landed. Tried
-outside the repository, in Chromium 159 with Playwright 1.63.0,
-behind a proxy that led nowhere: two presses of one button within a
-second, each saving under one same name, came as two downloads, each
-with a file and a text of its own. Read on GitHub: main takes only
-what has passed the check `checks`, with no way past it, so a file
-uploaded on GitHub's page comes in by a pull request. For the rest
-the design leans on what `shell` and `page-capture` tried. The four
-draft lines stay four, each made observable; line 2 gained that a
-press asks for nothing, and line 3 that a file is a copy and no
-blank. The
-done-check and `depends` stay as they were. Two lines left
-`docs/QUEUE.md`, taken in here, one there was put right, and three
-went there.
+Built on 2026-12-23, in one build slice after the design of
+2026-12-22. What both settled is in the sections above. Line 4, the
+owner's try, is still to come.
