@@ -101,6 +101,12 @@ decision or a fix. Only open lines stay.
 - When `chat-box` is designed: it adds its place to the closed list of `docs/modules/screen.md`, on the chat's side, and the fake needs a chat box that takes a line, a build slice of `fake-whatnot`, before phase 3.
 - Playback lines a recording up with the log by the time of day (D20). Whether OBS tells `obs-link` when a recording begins, and whether its file names hold the time, is to be tried when `obs-link` is designed; a button that starts OBS's recording is one that `obs-panel` can offer.
 - The kit's newer helper instructions have the slice that builds a module fold its Built notes into the doc, and its docs check warns where that was not done. This project's older kit does not, so the owner had the rule written in `docs/RULES.md`. When the kit is upgraded, that row can name the check.
+- have the brief of a look quote the sentences that set it off and say
+  how many bytes the doc has left under its cap, as the five looks cost
+  36.39 of the 116.63 dollars for 176 lines landed, and shell-look read
+  some 70 KB to change some 20 lines. The analyst proposed it at the
+  close of run 14, and the owner said yes on 23 December 2026: a change
+  to the process, made through adapt.
 
 ## Defects
 
