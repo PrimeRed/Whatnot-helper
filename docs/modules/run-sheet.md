@@ -398,6 +398,9 @@ Every other line, one for each thing that can go wrong, is under
 
 ### Which of your last settings should "Run next" use in place of what the product's own listing has? You set them once in the helper, and they hold for every product until you change them, also after a restart. What you set on Whatnot's own screen the helper does not see.
 
+Decided: All that you have filled in, the starting bid too, by the
+  owner, 23 December 2026.
+
 - All that you have filled in, the starting bid too (recommended): a
   box you leave empty stays as each product is listed, and at first
   all are empty. So you choose: fill in 1 and every product starts at
