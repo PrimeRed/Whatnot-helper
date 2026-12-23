@@ -1,20 +1,18 @@
-// The show's picture: drawn once, and played in a `video` from no file.
-import { el } from './element.js';
+// The show's picture: drawn once, and played in a `video` of the page
+// from no file.
 import { addSilence } from './silence.js';
 
-export function picture(width: 1080 | 720): HTMLVideoElement {
+export function play(video: HTMLVideoElement, width: 1080 | 720): void {
   const height = (width * 16) / 9;
-  const canvas = el('canvas', {});
+  const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
-  const video = el('video', { class: 'picture', autoplay: '', muted: '', playsinline: '' });
   video.muted = true;
   // The stream is there first, so that the one drawing is its picture.
   const stream = canvas.captureStream();
   addSilence(stream);
   video.srcObject = stream;
   paint(canvas);
-  return video;
 }
 
 // A made-up watch on a bench.

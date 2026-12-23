@@ -1,7 +1,7 @@
 // For this module's own tests: a browser whose only way out leads
 // nowhere, with the fake attached to its context.
-import { test as base, type Locator, type Page } from '@playwright/test';
-import { attach, nowhere, standard, type Fake, type Part } from '../../fakes/whatnot/index';
+import { expect, test as base, type Locator, type Page } from '@playwright/test';
+import { addresses, attach, nowhere, standard, type Fake, type Happening, type Part } from '../../fakes/whatnot/index';
 
 export const test = base.extend<{ fake: Fake }>({
   proxy: nowhere,
@@ -64,4 +64,52 @@ export function textsIn(place: Locator): Promise<{ words: string; depth: number 
     walk(top, 0);
     return found;
   });
+}
+
+/** Opens the live screen, and waits until it is drawn. */
+export async function openLive(page: Page): Promise<void> {
+  await page.goto(addresses.live);
+  await expect(page.locator('main > *').last()).toBeVisible();
+}
+
+/** The chat's lines as the page first makes them, each as its texts. */
+export function linesOf(page: Page): Promise<string[][]> {
+  return partOf(page, 'chat')
+    .getByRole('log')
+    .locator('> *')
+    .evaluateAll((lines) => lines.map((line) => (line.children.length === 0 ? [line.textContent] : [...line.children].map((child) => child.textContent))));
+}
+
+/** A happening that is a line in the chat, as `linesOf` gives it. */
+export function lineOf(happening: Happening): string[] {
+  switch (happening.kind) {
+    case 'say':
+      return [happening.who, happening.text];
+    case 'join':
+      return [happening.who, 'joined'];
+    case 'notice':
+      return [happening.text];
+    case 'start':
+    case 'bid':
+      return [];
+  }
+}
+
+/** The auction part's words below its title, a space between any two of its rows. */
+export function saleOf(page: Page): Promise<string> {
+  return partOf(page, 'auction')
+    .getByRole('status')
+    .locator('> *')
+    .evaluateAll((rows) => rows.map((row) => row.textContent).join(' | '));
+}
+
+/** How many are watching, as the head says. */
+export async function watchingOf(page: Page): Promise<number> {
+  const words = await page.getByRole('main').getByText(/^\d+ watching$/).textContent();
+  return Number.parseInt(words ?? '', 10);
+}
+
+/** The products that wait, in order. */
+export function waitingOf(page: Page): Promise<string[]> {
+  return partOf(page, 'lineup').getByRole('listitem').allTextContents();
 }

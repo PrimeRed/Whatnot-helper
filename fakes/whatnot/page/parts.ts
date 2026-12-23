@@ -1,84 +1,103 @@
-// The live screen's parts, as the show's start has them. Their
+// The live screen's parts, as trees, from where the show stands. Their
 // structure is a guess made by hand: no reader of Whatnot's page is
 // built on it.
 import type { Part } from '../changes';
 import type { Start } from '../files';
-import type { Happening } from '../show';
-import { el } from './element.js';
+import type { Line, Sale, Stand } from '../stand';
 import { hash } from './names.js';
-import { picture } from './picture.js';
+import { tree, type Tree } from './tree.js';
 
-/** What makes each part, in the order they stand on the screen. */
-export function makersOf({ show, picture: width }: Pick<Start, 'show' | 'picture'>): Record<Part, () => HTMLElement> {
-  const begun = show.happenings.filter(({ at }) => at === 0);
+/** Each part, in the order they stand on the screen. */
+export function partsOf(stand: Stand): Record<Part, Tree> {
   return {
-    head: () => head(show.title, show.seller, show.watching + begun.filter(({ kind }) => kind === 'join').length),
-    video: () => el('section', { class: 'part video', 'aria-label': 'Picture' }, picture(width)),
-    chat: () => chat(begun),
-    auction,
-    lineup: () => lineup(show.lineup),
+    head: head(stand),
+    video: tree('section', { class: 'part video', 'aria-label': 'Picture' }, tree('video', { class: 'picture', autoplay: '', muted: '', playsinline: '' })),
+    chat: chat(stand.lines),
+    auction: auction(stand.sale),
+    lineup: lineup(stand.waiting),
   };
 }
 
-function head(title: string, seller: string, watching: number): HTMLElement {
-  return el(
+const row = (...inside: Tree['inside']) => tree('p', { class: 'words' }, ...inside);
+const who = (name: string) => tree('span', { class: 'who' }, name);
+const price = (amount: number) => tree('span', { class: 'price' }, `$${String(amount)}`);
+
+function head({ title, seller, watching }: Stand): Tree {
+  return tree(
     'section',
     { class: 'part head', 'aria-labelledby': 'show-title' },
-    el('h1', { class: 'title', id: 'show-title' }, title),
-    el('p', { class: 'words' }, el('span', { class: 'who' }, seller)),
-    el('p', { class: 'words' }, el('span', { class: 'count' }, String(watching)), ' ', el('span', { class: 'count-word' }, 'watching')),
+    tree('h1', { class: 'title', id: 'show-title' }, title),
+    row(who(seller)),
+    row(tree('span', { class: 'count' }, String(watching)), ' ', tree('span', { class: 'count-word' }, 'watching')),
   );
 }
 
-function chat(happenings: readonly Happening[]): HTMLElement {
-  return el(
+function chat(lines: readonly Line[]): Tree {
+  return tree(
     'section',
     { class: 'part chat', 'aria-label': 'Chat' },
-    el('div', { class: 'lines', role: 'log', 'aria-label': 'Lines' }, ...happenings.map(line)),
-    el('div', { class: 'entry' }, el('label', { class: 'box-label', for: 'box' }, 'Say something'), el('input', { class: 'box', id: 'box', type: 'text' })),
+    tree('div', { class: 'lines', role: 'log', 'aria-label': 'Lines' }, ...lines.map(line)),
+    tree('div', { class: 'entry' }, tree('label', { class: 'box-label', for: 'box' }, 'Say something'), tree('input', { class: 'box', id: 'box', type: 'text' })),
   );
 }
 
-function line(happening: Happening): HTMLElement {
-  switch (happening.kind) {
+function line(said: Line): Tree {
+  switch (said.kind) {
     case 'say':
-      return from(happening.who, 'said', happening.text);
+      return from(said.who, 'said', said.text);
     case 'join':
-      return from(happening.who, 'joined', 'joined');
+      return from(said.who, 'joined', 'joined');
     case 'notice':
-      return el('p', { class: 'line notice' }, happening.text);
+      return tree('p', { class: 'line notice' }, said.text);
   }
 }
 
-function from(who: string, how: string, words: string): HTMLElement {
-  return el('div', { class: 'line', 'data-viewer-id': `viewer-${hash(who)}` }, el('span', { class: 'who' }, who), el('span', { class: how }, words));
+function from(name: string, how: string, words: string): Tree {
+  return tree('div', { class: 'line', 'data-viewer-id': `viewer-${hash(name)}` }, who(name), tree('span', { class: how }, words));
 }
 
-function auction(): HTMLElement {
-  return el(
+function auction(sale: Sale): Tree {
+  return tree(
     'section',
     { class: 'part auction', 'aria-labelledby': 'auction-title' },
-    el('h2', { class: 'title', id: 'auction-title' }, 'Auction'),
-    el('div', { class: 'state', role: 'status' }, el('p', { class: 'words' }, 'Nothing is on sale')),
+    tree('h2', { class: 'title', id: 'auction-title' }, 'Auction'),
+    tree('div', { class: 'state', role: 'status' }, ...rows(sale)),
   );
 }
 
-function lineup(items: readonly string[]): HTMLElement {
-  return el(
+function rows(sale: Sale): Tree[] {
+  switch (sale.state) {
+    case 'idle':
+      return [row('Nothing is on sale')];
+    case 'selling':
+      return [
+        row(sale.item),
+        sale.bidder === null ? row('Opening bid ', price(sale.bid)) : row('Top bid ', price(sale.bid), ' by ', who(sale.bidder)),
+        row('Time left ', tree('span', { class: 'left' }, String(sale.left))),
+      ];
+    case 'sold':
+      return [row(sale.item), row('Sold to ', who(sale.bidder), ' for ', price(sale.bid))];
+    case 'unsold':
+      return [row(sale.item), row('Not sold')];
+  }
+}
+
+function lineup(items: readonly string[]): Tree {
+  return tree(
     'section',
     { class: 'part lineup', 'aria-labelledby': 'lineup-title' },
-    el('h2', { class: 'title', id: 'lineup-title' }, 'Line-up'),
-    el('ol', { class: 'waiting' }, ...items.map((item) => el('li', { class: 'product', 'data-product-id': `product-${hash(item)}` }, item))),
+    tree('h2', { class: 'title', id: 'lineup-title' }, 'Line-up'),
+    tree('ol', { class: 'waiting' }, ...items.map((item) => tree('li', { class: 'product', 'data-product-id': `product-${hash(item)}` }, item))),
   );
 }
 
 /** What stands under the parts and is none of them: it holds what looks private, for a saved copy to drop. */
-export function foot({ email, token }: Start['planted']): HTMLElement {
-  return el(
+export function foot({ email, token }: Start['planted']): Tree {
+  return tree(
     'footer',
     { class: 'foot' },
-    el('p', { class: 'words', 'data-account': email }, 'Signed in as ', el('span', { class: 'account' }, email)),
-    el('p', { class: 'words', 'data-stream-key': token }, 'Stream key ', el('span', { class: 'key' }, token)),
-    el('a', { class: 'help', href: 'https://help.elsewhere.example/sellers' }, 'Help for sellers'),
+    tree('p', { class: 'words', 'data-account': email }, 'Signed in as ', tree('span', { class: 'account' }, email)),
+    tree('p', { class: 'words', 'data-stream-key': token }, 'Stream key ', tree('span', { class: 'key' }, token)),
+    tree('a', { class: 'help', href: 'https://help.elsewhere.example/sellers' }, 'Help for sellers'),
   );
 }
