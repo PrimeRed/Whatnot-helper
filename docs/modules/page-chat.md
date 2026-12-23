@@ -1,6 +1,7 @@
 ---
 module: page-chat
-state: designed
+state: approved
+approved: 2026-12-23
 kind: page-reader
 phase: 2
 order: 5
@@ -232,6 +233,17 @@ are the open questions.
 ## 7. Open questions
 
 ### When a viewer comes into your show, what does the line in Whatnot's chat say, word for word? The helper tells these lines from real messages by how the line is made and by its words together, and your saved copies of Whatnot's page hold no words, so the builders cannot see them.
+
+Decided: The line reads: joined 👋 (the word joined and a waving hand),
+  under the viewer's name, the same way the viewers' comments appear.
+  Nothing else is in it. So a join and a message may be made exactly
+  alike on Whatnot's page. Where the copy shows them alike, a line is a
+  join when its whole text is exactly joined 👋 and nothing more, also
+  should a viewer have typed just that; the owner chose this knowing it,
+  and Show joins brings such a line back. A line with any other word in
+  it is never a join. Being made alike is then no reason to report the
+  slice blocked, as line 6 has it. Whether the hand is a character or a
+  picture is for the copy to show, by the owner, 23 December 2026.
 
 - The viewer's name, and then the one word "joined" (recommended):
   as in "watchfan22 joined", with nothing after it. It is what the
