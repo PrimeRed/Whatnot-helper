@@ -1,16 +1,18 @@
 // The fake's page, in the browser: the top, and under it the screen of
-// the address the tab is at. It sets no timer and reads no time.
-import type { Changes, Part } from '../changes';
-import type { Start } from '../files';
-import { el } from './element.js';
+// the address the tab is at. It sets no timer and reads no time: the
+// test tells it where the show stands.
+import type { Part } from '../changes';
+import type { Start, Told } from '../files';
 import { dress, turnTo } from './names.js';
-import { foot, makersOf } from './parts.js';
+import { foot, partsOf } from './parts.js';
+import { play } from './picture.js';
 import { plain } from './plain.js';
+import { build, settle, tree, type Tree } from './tree.js';
 
 declare global {
   interface Window {
-    /** Takes the tab's changes of structure from the test, whole. */
-    fakeWhatnot?: (changes: Changes) => void;
+    /** Takes from the test all that the live screen is drawn from. */
+    fakeWhatnot?: (told: Told) => void;
   }
 }
 
@@ -22,33 +24,45 @@ function takeStart(): Start {
 }
 
 const start = takeStart();
-let changes = start.changes;
+let { changes } = start.told;
+let parts = partsOf(start.told.stand);
 turnTo(changes.names);
 dress();
 
-const link = el('a', { class: 'top-link' });
-const main = el('main', { class: 'screen' });
-document.body.append(
-  el('header', { class: 'top' }, el('img', { class: 'logo', src: `${location.origin}/made-up/logo.svg`, alt: 'Made-up Whatnot' }), link, el('img', { class: 'portrait', src: `${location.origin}/made-up/portrait.svg`, alt: 'You' })),
-  main,
-);
+const link = build(tree('a', { class: 'top-link' }));
+const main = build(tree('main', { class: 'screen' }));
+const picture = (name: string, alt: string) => tree('img', { class: name, src: `${location.origin}/made-up/${name}.svg`, alt });
+const top = build(tree('header', { class: 'top' }, picture('logo', 'Made-up Whatnot'), picture('portrait', 'You')));
+top.insertBefore(link, top.lastChild);
+document.body.append(top, main);
 
-const makers = makersOf(start);
-const order = Object.keys(makers) as Part[];
-const drawn = new Map<Part, HTMLElement>();
+const order = Object.keys(parts) as Part[];
+const drawn = new Map<Part, { readonly element: HTMLElement; tree: Tree }>();
 let last: HTMLElement | null = null; // what stands under the parts
+
+const shaped = (part: Part): Tree => (changes.parts[part] === 'remade' ? plain(parts[part]) : parts[part]);
 
 // Puts a part in its place, as the changes have it, for the one there.
 function draw(part: Part): void {
-  drawn.get(part)?.remove();
+  drawn.get(part)?.element.remove();
   drawn.delete(part);
-  const change = changes.parts[part];
-  if (change === 'removed') return;
-  const made = makers[part]();
-  const element = change === 'remade' ? plain(made) : made;
+  if (changes.parts[part] === 'removed') return;
+  const made = shaped(part);
+  const element = build(made);
+  const video = element.querySelector('video');
+  if (video) play(video, start.picture);
   const next = order.slice(order.indexOf(part) + 1).find((other) => drawn.has(other));
-  main.insertBefore(element, (next && drawn.get(next)) ?? last);
-  drawn.set(part, element);
+  main.insertBefore(element, (next && drawn.get(next)?.element) ?? last);
+  drawn.set(part, { element, tree: made });
+}
+
+// Has a part that is there say where the show now stands.
+function follow(part: Part): void {
+  const there = drawn.get(part);
+  if (!there) return;
+  const next = shaped(part);
+  if (settle(there.element, there.tree, next)) there.tree = next;
+  else draw(part);
 }
 
 // A part of the page that an address names after `#` is no other address.
@@ -59,14 +73,14 @@ function show(): void {
   if (live === isLive()) return;
   live = isLive();
   drawn.clear();
-  last = live ? foot(start.planted) : null;
+  last = live ? build(foot(start.planted)) : null;
   link.href = live ? start.elsewhere : start.live;
   link.textContent = live ? 'Leave the show' : 'Go to the show';
   if (last) {
     main.replaceChildren(last);
     for (const part of order) draw(part);
   } else {
-    main.replaceChildren(el('h1', { class: 'title' }, 'Products'), el('p', { class: 'words' }, 'Nothing of the show is on this screen.'));
+    main.replaceChildren(build(tree('h1', { class: 'title' }, 'Products')), build(tree('p', { class: 'words' }, 'Nothing of the show is on this screen.')));
   }
 }
 
@@ -78,12 +92,16 @@ link.addEventListener('click', (event) => {
 });
 window.addEventListener('popstate', show);
 
-window.fakeWhatnot = (next) => {
+window.fakeWhatnot = (told) => {
   const before = changes;
-  changes = next;
+  changes = told.changes;
+  parts = partsOf(told.stand);
   turnTo(changes.names);
   if (!live) return;
-  for (const part of order) if (before.parts[part] !== changes.parts[part]) draw(part);
+  for (const part of order) {
+    if (before.parts[part] === changes.parts[part]) follow(part);
+    else draw(part);
+  }
 };
 
 show();

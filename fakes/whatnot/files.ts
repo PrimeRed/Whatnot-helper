@@ -5,16 +5,18 @@ import { extname, join } from 'node:path';
 import ts from 'typescript';
 import { host } from './addresses';
 import type { Changes } from './changes';
-import type { Show } from './show';
+import type { Stand } from './stand';
+
+/** What a test moves in a tab: where its show stands, and its changes. */
+export type Told = { readonly stand: Stand; readonly changes: Changes };
 
 /** What the page is drawn from. It comes with the page, as data. */
 export type Start = {
   readonly live: string;
   readonly elsewhere: string;
-  readonly show: Show;
   readonly picture: 1080 | 720;
   readonly planted: { readonly email: string; readonly token: string };
-  readonly changes: Changes;
+  readonly told: Told;
 };
 
 type Answer = { readonly contentType: string; readonly body: string };

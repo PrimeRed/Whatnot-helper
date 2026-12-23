@@ -3,16 +3,23 @@
 import type { BrowserContext, Page, Request, Route } from '@playwright/test';
 import { addresses, host, planted } from './addresses';
 import { remade, removed, renamed, restored, unchanged, type Changes, type Part } from './changes';
-import { files, pageFor } from './files';
-import { standard } from './show';
+import { files, pageFor, type Told } from './files';
+import { standard, type Show } from './show';
+import { check, standAt } from './stand';
 
 export type Options = {
+  /** The show that plays: `standard` where not said. */
+  readonly show?: Show;
   /** The picture's width; it is upright, 9 to 16. 1080 where not said. */
   readonly picture?: 1080 | 720;
 };
 
-/** One tab's fake. Each change holds from its call on, through a reload too. */
+/** One tab's fake. Each move and change holds from its call on, through a reload too. */
 export type Tab = {
+  /** Where the tab's show is, in milliseconds from its start. */
+  now(): number;
+  /** Moves the show forward to a time, with all that happens up to and at it. */
+  to(ms: number): Promise<void>;
   /** Every class name and id is another, from the next set of names. */
   rename(): Promise<void>;
   /** Takes the part out of the page, until its `restore`. */
@@ -30,16 +37,21 @@ export type Fake = {
   refused(): string[];
 };
 
+/** What the fake keeps for a tab. */
+type Kept = { readonly now: number; readonly changes: Changes };
+
 const attached = new WeakSet<BrowserContext>();
 
 /** Puts the fake in a context's way out, once, before a tab opens a whatnot.com address. */
-export async function attach(context: BrowserContext, { picture = 1080 }: Options = {}): Promise<Fake> {
+export async function attach(context: BrowserContext, { show = standard, picture = 1080 }: Options = {}): Promise<Fake> {
   if (attached.has(context)) throw new Error('The fake Whatnot is attached to this context already: attach it once, and use what that gave.');
+  check(show);
   attached.add(context);
 
-  const told = new WeakMap<Page, Changes>();
+  const kept = new WeakMap<Page, Kept>();
   const refused: string[] = [];
-  const changesOf = (page: Page | null) => (page && told.get(page)) ?? unchanged;
+  const keptOf = (page: Page | null): Kept => (page && kept.get(page)) ?? { now: 0, changes: unchanged };
+  const toldOf = ({ now, changes }: Kept): Told => ({ stand: standAt(show, now), changes });
 
   async function answer(route: Route): Promise<void> {
     const request = route.request();
@@ -53,7 +65,7 @@ export async function attach(context: BrowserContext, { picture = 1080 }: Option
     if (file) {
       await route.fulfill(file);
     } else if (opensTab(request)) {
-      await route.fulfill(pageFor({ ...addresses, show: standard, picture, planted, changes: changesOf(tabOf(request)) }));
+      await route.fulfill(pageFor({ ...addresses, picture, planted, told: toldOf(keptOf(tabOf(request))) }));
     } else {
       await route.fulfill({ status: 404, contentType: 'text/plain', body: 'The fake Whatnot has nothing here.' });
     }
@@ -62,21 +74,28 @@ export async function attach(context: BrowserContext, { picture = 1080 }: Option
   await context.route((url) => url.protocol === 'https:' || url.protocol === 'http:', answer);
 
   // Kept at once, so that a tab opened later is given it with its page.
-  async function tell(page: Page, change: (from: Changes) => Changes): Promise<void> {
-    const changes = change(changesOf(page));
-    told.set(page, changes);
+  async function tell(page: Page, next: Partial<Kept>): Promise<void> {
+    const now = { ...keptOf(page), ...next };
+    kept.set(page, now);
     await page.waitForLoadState('domcontentloaded');
-    await page.evaluate((next) => window.fakeWhatnot?.(next), changes);
+    await page.evaluate((told) => window.fakeWhatnot?.(told), toldOf(now));
   }
 
   return {
     tab(page) {
       if (page.context() !== context) throw new Error("This tab is of another context than the fake's.");
+      const change = (changed: (from: Changes) => Changes) => tell(page, { changes: changed(keptOf(page).changes) });
       return {
-        rename: () => tell(page, renamed),
-        remove: (part) => tell(page, (from) => removed(from, part)),
-        remake: (part) => tell(page, (from) => remade(from, part)),
-        restore: (part) => tell(page, (from) => restored(from, part)),
+        now: () => keptOf(page).now,
+        async to(ms) {
+          const { now } = keptOf(page);
+          if (!Number.isFinite(ms) || ms < now) throw new Error(`The show moves only forward: it is at ${String(now)}, and cannot go to ${String(ms)}.`);
+          await tell(page, { now: ms });
+        },
+        rename: () => change(renamed),
+        remove: (part) => change((from) => removed(from, part)),
+        remake: (part) => change((from) => remade(from, part)),
+        restore: (part) => change((from) => restored(from, part)),
       };
     },
     refused: () => [...refused],

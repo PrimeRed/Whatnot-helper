@@ -12,7 +12,7 @@ again.
 | [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 2 of 2 |
-| [`fake-whatnot`](modules/fake-whatnot.md) | fake | building | 1 |  | 2 of 4 |
+| [`fake-whatnot`](modules/fake-whatnot.md) | fake | building | 1 |  | 3 of 4 |
 | [`shell`](modules/shell.md) | extension | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 1 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | approved, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 1 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 1 of 2 |
@@ -76,13 +76,13 @@ again.
 
 ## Now
 
-`fake-whatnot` 3: the show's script: chat, joins and an auction on a
-clock (build, M).
+`fake-whatnot` 4: a saved copy's make drawn, with the show played into
+it (build, M).
 
 ## Next
 
-`fake-whatnot` 4: a saved copy's make drawn, with the show played into
-it (build, M), once that has landed.
+`types` look: the look over its design, which another slice's work
+affected (design, S), once that has landed.
 
 ## Parked
 
