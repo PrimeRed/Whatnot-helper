@@ -9,13 +9,14 @@ how to put things right.
 | The docs keep their format: front matter, sections, states, sizes, links and the generated index | `tools/nisse/nisse check` |
 | One home per fact. A decision lives in one table, and other docs point to it | prose only |
 | A module doc says what and why, never how to build it | prose only |
-| No logs. A fact that changes is edited where it lives, and a module's history is its own Built section | prose only |
+| No logs. A fact that changes is edited where it lives | prose only |
+| The slice that builds a module, its last build slice, rewrites the module's doc to say what is true now: it folds every Built entry, the design's among them, into the section it settles, and leaves under Built one short paragraph with the date and any `affects:` line | prose only |
 | TypeScript passes in strict mode | `pnpm -s typecheck` |
 | No lint warning, no unhandled promise, no empty `catch`, no check switched off in a file, no `@ts-ignore` (D19) | `pnpm -s lint` |
 | No skipped or `only` test, and no wait for a fixed time in a test (D19) | `pnpm -s lint` |
 | Whatnot's page is read or acted on only in a `page-*` module (L1) | `pnpm -s lint` |
 | The network is called only in `seller-api`, `obs-link` and `ai-vision`, and no beacon is sent (D3, D17) | `pnpm -s lint` |
-| The browser's storage is used only in `store` and `secrets`, never synced; `secrets` is imported only by the background part's modules and the settings page (D13, D17) | `pnpm -s lint` |
+| The browser's storage is used only in `store` and `secrets`, and in `log-store` for the show log (D20), never synced; `secrets` is imported only by the background part's modules and the settings page (D13, D17) | `pnpm -s lint` |
 | A message listener is set only in `router` (L23) | `pnpm -s lint` |
 | A listener, an observer or a timer is set only through `lifecycle` (L23) | `pnpm -s lint` |
 | No text is put into the page as HTML; no `eval` or its kin; no `javascript:` address (D15) | `pnpm -s lint` |

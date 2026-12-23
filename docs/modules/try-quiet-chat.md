@@ -153,7 +153,7 @@ from step 1 with the mended helper.
   `quiet-chat`, `questions`, `page-health`. That the make is of the
   owner's latest copy: `fake-from-capture`.
 - `shell`, `screen` and `questions`: what Interface asks of each.
-- A box to type in: `page-post`, in phase 5. The try that ends
+- A box to type in: `chat-box`, in phase 3. The try that ends
   phase 3: `try-run-next`.
 
 ## 3. Interface

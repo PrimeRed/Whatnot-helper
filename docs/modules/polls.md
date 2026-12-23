@@ -4,7 +4,7 @@ state: stub
 kind: feature
 phase: 5
 order: 7
-depends: [page-post, page-chat, schedules, risk-switches, screen]
+depends: [page-post, page-chat, approved-words, schedules, risk-switches, screen]
 files: [src/polls/**, e2e/polls/**]
 sources: [docs/sources/idea.md]
 connectors: []

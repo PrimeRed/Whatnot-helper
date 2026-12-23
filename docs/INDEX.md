@@ -31,7 +31,11 @@ again.
 | [`run-sheet`](modules/run-sheet.md) | feature | stub | 3 | `page-run`, `page-lineup`, `page-auction`, `store`, `screen` | 0 of 3 |
 | [`status-block`](modules/status-block.md) | feature | stub | 3 | `page-auction`, `screen` | 0 of 2 |
 | [`stop-all`](modules/stop-all.md) | feature | stub | 3 | `action-guard`, `store`, `screen` | 0 of 2 |
-| [`try-run-next`](modules/try-run-next.md) | walkthrough | stub | 3 | `action-guard`, `page-lineup`, `page-auction`, `page-run`, `run-sheet`, `status-block`, `stop-all` | 0 of 2 |
+| [`page-post`](modules/page-post.md) | page-actor | stub | 3 | `action-guard`, `page-health` | 0 of 2 |
+| [`chat-box`](modules/chat-box.md) | feature | stub | 3 | `page-post`, `screen` | 0 of 2 |
+| [`log-store`](modules/log-store.md) | background | stub, to be looked over | 3 | `types`, `router` | 0 of 3 |
+| [`show-log`](modules/show-log.md) | feature | stub, to be looked over | 3 | `log-store`, `page-chat`, `page-lineup`, `page-auction`, `store`, `screen` | 0 of 3 |
+| [`try-run-next`](modules/try-run-next.md) | walkthrough | stub | 3 | `action-guard`, `page-lineup`, `page-auction`, `page-run`, `run-sheet`, `status-block`, `stop-all`, `page-post`, `chat-box`, `log-store`, `show-log` | 0 of 2 |
 | [`secrets`](modules/secrets.md) | background | stub | 4 | `store`, `router` | 0 of 2 |
 | [`settings`](modules/settings.md) | page | stub | 4 | `secrets`, `store`, `shell` | 0 of 3 |
 | [`seller-api`](modules/seller-api.md) | link | stub | 4 | `secrets`, `router`, `types` | 0 of 3 |
@@ -40,11 +44,10 @@ again.
 | [`try-weight`](modules/try-weight.md) | walkthrough | stub | 4 | `secrets`, `settings`, `seller-api`, `weight`, `shortcuts` | 0 of 2 |
 | [`risk-switches`](modules/risk-switches.md) | feature | stub | 5 | `store`, `settings`, `screen` | 0 of 2 |
 | [`schedules`](modules/schedules.md) | background | stub | 5 | `store`, `router`, `types` | 0 of 2 |
-| [`approved-words`](modules/approved-words.md) | feature | stub | 5 | `store`, `settings` | 0 of 2 |
-| [`page-post`](modules/page-post.md) | page-actor | stub | 5 | `action-guard`, `page-health`, `approved-words`, `risk-switches` | 0 of 2 |
+| [`approved-words`](modules/approved-words.md) | feature | stub | 5 | `store`, `settings`, `page-post` | 0 of 2 |
 | [`page-givvy`](modules/page-givvy.md) | page-actor | stub | 5 | `action-guard`, `page-health` | 0 of 2 |
 | [`givvy-loop`](modules/givvy-loop.md) | feature | stub | 5 | `page-givvy`, `schedules`, `risk-switches`, `screen`, `stop-all` | 0 of 2 |
-| [`polls`](modules/polls.md) | feature | stub | 5 | `page-post`, `page-chat`, `schedules`, `risk-switches`, `screen` | 0 of 3 |
+| [`polls`](modules/polls.md) | feature | stub | 5 | `page-post`, `page-chat`, `approved-words`, `schedules`, `risk-switches`, `screen` | 0 of 3 |
 | [`quiz`](modules/quiz.md) | feature | stub | 5 | `page-post`, `page-chat`, `approved-words`, `risk-switches`, `screen` | 0 of 3 |
 | [`try-host`](modules/try-host.md) | walkthrough | stub | 5 | `risk-switches`, `schedules`, `approved-words`, `page-post`, `page-givvy`, `givvy-loop`, `polls`, `quiz` | 0 of 2 |
 | [`obs-link`](modules/obs-link.md) | link | stub | 6 | `secrets`, `router`, `settings`, `types` | 0 of 3 |
@@ -57,6 +60,10 @@ again.
 | [`privacy-notice`](modules/privacy-notice.md) | page | stub | 7 | `settings` | 0 of 2 |
 | [`store-listing`](modules/store-listing.md) | package | stub | 7 | `shell`, `privacy-notice` | 0 of 2 |
 | [`try-new-seller`](modules/try-new-seller.md) | walkthrough | stub | 7 | `first-run`, `privacy-notice`, `store-listing` | 0 of 2 |
+| [`playback`](modules/playback.md) | page | stub | 8 | `log-store`, `show-log`, `shell` | 0 of 3 |
+| [`show-search`](modules/show-search.md) | feature | stub | 8 | `log-store`, `playback` | 0 of 2 |
+| [`playback-video`](modules/playback-video.md) | feature | stub | 8 | `playback`, `obs-link` | 0 of 2 |
+| [`try-playback`](modules/try-playback.md) | walkthrough | stub | 8 | `log-store`, `show-log`, `playback`, `show-search`, `playback-video` | 0 of 2 |
 
 ## Now
 
@@ -77,6 +84,8 @@ None.
 |---|---|
 | [`sources/ai-note.md`](sources/ai-note.md) | `ai-vision` |
 | [`sources/architecture-note.md`](sources/architecture-note.md) | nothing points to it |
+| [`sources/chat-box-note.md`](sources/chat-box-note.md) | `page-post`, `chat-box` |
 | [`sources/idea.md`](sources/idea.md) | `screen`, `page-chat`, `quiet-chat`, `questions`, `page-run`, `run-sheet`, `weight`, `givvy-loop`, `polls`, `quiz`, `spot-watch` |
 | [`sources/obs-panel-note.md`](sources/obs-panel-note.md) | `obs-panel` |
+| [`sources/show-log-note.md`](sources/show-log-note.md) | `log-store`, `show-log`, `playback`, `show-search`, `playback-video`, `try-playback` |
 | [`sources/sketch-note.md`](sources/sketch-note.md) | `page-video`, `screen` |

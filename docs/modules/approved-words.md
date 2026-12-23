@@ -4,7 +4,7 @@ state: stub
 kind: feature
 phase: 5
 order: 3
-depends: [store, settings]
+depends: [store, settings, page-post]
 files: [src/approved-words/**, e2e/approved-words/**]
 sources: []
 connectors: []
@@ -19,7 +19,7 @@ slices:
 
 ## 1. Purpose
 
-Keeps the lines the host may post, each written or approved by the seller beforehand (D15, L22). The host posts nothing that is not here. Where AI drafts a line, such as a quiz question, it is a draft until the seller approves it (D4).
+Keeps the lines the host may post, each written or approved by the seller beforehand (D15, L22). The host posts nothing that is not here: it gives an approved line in the form that `page-post` takes. Where AI drafts a line, such as a quiz question, it is a draft until the seller approves it (D4).
 
 ## 2. Behaviour
 

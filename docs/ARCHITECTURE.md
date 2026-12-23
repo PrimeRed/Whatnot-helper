@@ -15,7 +15,7 @@ Whatnot's seller live page, a Chrome tab
 │    page-*      the only parts that read Whatnot's page or act on it
 │    lifecycle   the one place a listener, observer or timer is set
 │    screen      the helper's whole screen, in an open shadow root
-│    features    quiet-chat, questions, run-sheet, status-block, ...
+│    features    quiet-chat, questions, run-sheet, show-log, ...
 │        │
 │        │  typed messages (types), checked at the door (router)
 │        ▼
@@ -23,12 +23,14 @@ Whatnot's seller live page, a Chrome tab
 │    router      checks who sent a message, and its shape
 │    store       settings and state, closed to the page's script
 │    secrets     the token, the AI key, OBS's password
+│    log-store   each show's log, until the seller deletes it
 │    schedules   alarms that wake it
 │    seller-api  HTTPS to Whatnot's official Seller API
 │    obs-link    a local socket to OBS on the same computer
 │    ai-vision   HTTPS to the AI provider, with the seller's key
 │
-└─ the settings page (the extension's own page, where secrets go in)
+└─ the extension's own pages: settings, where secrets go in, and
+   later the playback of a past show
 ```
 
 | Part | Its job | Data reaches it |
@@ -39,6 +41,7 @@ Whatnot's seller live page, a Chrome tab
 | Features | Each is one thing the seller sees or presses. A feature never touches Whatnot's page: it asks a `page-*` part. | from `page-*` parts as events; from `store`, by message |
 | `router` | The one door of the background part: it checks the sender and the shape of each message, and refuses the rest (L23). | typed messages from the page's script |
 | `store`, `secrets` | Keep what must outlive a reload, in the seller's browser only (D3). A secret never leaves the background part (D13). | from the router; from the settings page |
+| `log-store` | Keeps each show's log, chat and sales with their times, in the seller's browser only, where the seller has turned it on (D20). | from `show-log`, by message; read by `playback` |
 | `schedules` | Keeps each timed job as its next time to fire, and wakes on an alarm (L14). | from features, by message |
 | `seller-api`, `obs-link`, `ai-vision` | The three links out, each alone in knowing its far side (L15, L16). | requests from features, by way of the router |
 
@@ -74,7 +77,8 @@ with their own key (D3, D9, D17).
   unclear answer (L3).
 - **What it may use.** Whatnot's page, only from a `page-*` module.
   The network, only from `seller-api`, `obs-link` and `ai-vision`.
-  The browser's storage, only from `store` and `secrets`. A
+  The browser's storage, only from `store`, `secrets` and, for the
+  show log, `log-store` (D20). A
   listener, an observer or a timer, only through `lifecycle`. AI,
   only by way of `ai-vision`, and only where its design says
   nothing programmed can do the job (D4). A new dependency needs a
@@ -102,7 +106,8 @@ that holds each.
   module (L1).
 - A call to the network outside `seller-api`, `obs-link` and
   `ai-vision`; a beacon anywhere (D3, D17).
-- A use of the browser's storage outside `store` and `secrets`;
+- A use of the browser's storage outside `store`, `secrets` and
+  `log-store`;
   synced storage anywhere; `secrets` imported by a part of the
   page's script (D13, D17).
 - A message listener outside `router` (L23).
