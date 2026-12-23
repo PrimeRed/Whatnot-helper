@@ -270,6 +270,9 @@ Decided: Yes, this look, with the shorter words: 214 hidden for the
 
 ### When you have scrolled back in the chat to read, when should it go back to the newest messages? While you read, new messages come in below, out of sight, and nothing you look at moves.
 
+Decided: By itself, two minutes after I last scrolled, by the owner, 23
+  December 2026.
+
 - Only when I go back myself (recommended): by a press of "Jump to
   newest", by the End key, or by scrolling down to the end. Nothing
   you read moves as messages come in, and the button says how many
