@@ -13,7 +13,7 @@ again.
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 2 of 2 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | built | 1 |  | 4 of 4 |
-| [`shell`](modules/shell.md) | extension | built, to be looked over | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 2 of 2 |
+| [`shell`](modules/shell.md) | extension | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 2 of 2 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 3 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | approved | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 1 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed, to be looked over | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
@@ -76,12 +76,12 @@ again.
 
 ## Now
 
-`shell` look: the look over its design, which another slice's work
-affected (design, S).
+`try-capture` 2: the walkthrough test (build, S).
 
 ## Next
 
-`try-capture` 2: the walkthrough test (build, S), once that has landed.
+`page-health` 2: the checks and their plain report (build, S), once that
+has landed.
 
 ## Parked
 
