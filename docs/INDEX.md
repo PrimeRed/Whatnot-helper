@@ -13,7 +13,7 @@ again.
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 3 of 3 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | built | 1 |  | 4 of 4 |
-| [`shell`](modules/shell.md) | extension | built, to be looked over | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 2 of 2 |
+| [`shell`](modules/shell.md) | extension | building | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 2 of 3 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 3 of 3 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 2 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | designed | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 2 |
@@ -76,8 +76,8 @@ again.
 
 ## Now
 
-`shell` look: the look over its design, which another slice's work
-affected (design, S).
+`shell` 3: its tests hold under the helper's screen, and with any item
+on `store`'s list (build, S).
 
 ## Next
 
