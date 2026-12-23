@@ -1,6 +1,6 @@
 ---
 module: store
-state: built
+state: building
 approved: 2026-12-17
 kind: background
 phase: 1
@@ -10,10 +10,11 @@ files: [src/store/**, e2e/store/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/store/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of store", size: S, state: landed}
   - {id: 2, kind: build, title: "saving and reading, closed to the page's script", size: M, state: landed}
+  - {id: 3, kind: build, title: "the page's script gets the asks alone, not the code that opens the storage", size: S, state: todo}
 ---
 
 # store: settings and state, behind the background part
@@ -126,6 +127,18 @@ refuses every `store.read` with `shape`, and `store.save` asks
 nothing and keeps nothing. A save that names no item is answered
 without a call of the area.
 
+**What goes into the page's script.** A part of it that imports
+`askRead` or `askSave` takes along what that one uses, `ask` among
+it, the items' checks, and with `askSave` the whole list, which holds
+no secret. The code that opens the storage stays out (D13), and comes
+only with what uses it: `shut`, `read`, `save` and `entries`. That is
+slice 3's. Until it lands, either ask brings that code along, since
+the face puts `entries` together as it is loaded, and the build keeps
+whatever is run then. `entries` is therefore marked for the build as
+a call that may be left out where nobody uses what it gives. Beside
+it only the items' checks are put together at the load, and they
+reach no storage.
+
 **What Chrome does with a value** was tried. Plain data came back
 as it went in. A date came back as an empty record, and a number
 that is none, a function and a field holding `undefined` were gone.
@@ -194,6 +207,8 @@ function askSave<I extends SavedOutside>(item: I, value: Kept<I>): Promise<Resul
 - The module is made for any list of items, and what it exports is
   that for the project's list. Its tests use lists of their own, so
   an item that another module's slice adds changes no test here.
+- There is one face for the page's script and the background part.
+  What each takes into its bundle is what it uses (Behaviour).
 - An answerer is a plain function, and a test calls it as one. A
   test of a module that keeps something calls `read` and `save` on
   WXT's stand-in for the area, and gives its own for the closing,
@@ -236,13 +251,14 @@ proved end to end where the extension is first loaded in a test:
 5. What is no longer on the list is removed after an update, and nothing else. With `store.tidied` at another version than the helper's, or never saved, `shut` removes each `item:` key that names no item on the list, leaves the listed items and every key of another's as they were, and then holds the helper's version. With `store.tidied` at the helper's version it asks for no list of keys and removes nothing. Where the removing fails it gives `failed`, and `store.tidied` stays as it was. Proved by a test of each, in `src/store/tidy.test.ts`.
 6. From outside, an item is saved only by whom its line names, and all or nothing. `entries` names `page` and `own`, and no other, for each of the two kinds. The answerer of `store.save` keeps each value that came, and leaves an item whose field holds nothing as it was. For a save from `page` that names an item only `own` may save, it answers `denied` and keeps none of it, another item of the same save among it; the same save from `own` is kept. The answerer of `store.read` gives an open item's value as `read` does, and `denied` for an item that is inside. `askRead` and `askSave` give the answer as it came, the door's `refused` and `unanswered` among it, and never throw. Through the door that `router` opens, a value goes there and back, and one that its item's `check` does not let through is refused with `shape`. Proved by a test of each, in `src/store/outside.test.ts`.
 7. The type check holds the list. A list passes with an inside item and open ones, each fitting. It does not pass with a value that is no plain data, a function or a sealed secret among them, or that may be nothing; with a `start` or a `renew` of another shape than the value; with an item that someone outside may save and no `check`, or a `check` wider than its value; or with open items other than those the two kinds name. A `save` or `askSave` with a value of another item's shape does not pass, and nor does a `read` of a name that is not on the list, an `askRead` of an inside item, or an `askSave` of an item that nobody outside may save. Proved by a test of each, in `src/store/list.test.ts`, that runs the type check on the module's own face with a list and two kinds of the test's.
+8. The page's script gets the asks and not the code that opens the storage (D13). Vite bundles, in memory, a piece of code that imports from this module's face and uses what it imported. With `askRead` alone, with `askSave` alone and with both, the bundle holds the ask's kind and nowhere names `chrome.storage`. With each of `shut`, `read`, `save` and `entries` it does name it, so that the words looked for are the build's own. Proved by a test of each, in `src/store/`, on the project's own list; the built helper is held to it by [shell.md](shell.md), acceptance line 7. Slice 3 builds it.
 
 ## 5. Decisions
 
-Each was taken by a helper: the last two by the one that built the
-module, on 2026-12-23, the others by the one that designed it, on
-2026-12-17. The module shows a person nothing, and each can be
-undone later.
+Each was taken by a helper: the last by a look, and the two before
+it by the one that built the module, all on 2026-12-23; the others
+by the one that designed it, on 2026-12-17. The module shows a
+person nothing, and each can be undone later.
 
 | Decision | Why | What else was considered |
 |---|---|---|
@@ -258,6 +274,7 @@ undone later.
 | Everything is kept for good, and nothing in memory alone. No word of a change is sent. Taken, and kept, as the owner answered on 22 December 2026. | Nothing asks for either yet. An item's line can later say where it lies, and a tell waits for `router`'s door for tells. | The area Chrome holds in memory, now, for what must not reach the disk (D17). A tell, now. |
 | Where Chrome refused the closing, the next call asks again. Taken, for review, on 2026-12-23. | Nothing is touched until Chrome agrees, so asking again risks nothing, and one refusal does not cost the seller every setting until the next waking. | Holding the refusal for as long as the waking lasts: one failed call, and nothing is read or kept for that long. |
 | A `renew` that throws counts as one that gives nothing, and its error goes to the browser. Taken, for review, on 2026-12-23. | A read never throws, and the item is usable at once. An error is never swallowed (ARCHITECTURE.md). | `failed`: it says that Chrome refused, and the item could not be read until something saved it anew. |
+| One face stays, and `entries` is marked as a call that the build may leave out. Taken, for review, on 2026-12-23. | Tried on the built helper, with `screen`'s item on the list and both asks in the page's script: with the mark that script held none of the code that opens the storage, the background part's did, and the end-to-end tests of `shell` and `page-capture` passed. Without it `shell`'s test of its line 7 failed. Line 8 fails the day the mark is lost. | A second face: lint and `pnpm -s rules` let a module be imported by its `index.ts` alone, so both would be widened, which is a coder's (D19). A module of its own for the asks: it needs the list, which `store` would then give out whole. |
 
 ## 6. Map
 
@@ -310,3 +327,10 @@ None.
 Built on 2026-12-23, in one build slice after the design of
 2026-12-17. What both settled is in the sections above.
 affects: types
+
+**The look after screen's (2026-12-23).** `screen` is the first whose
+part of the page's script asks this module. Its item, `screen.look`,
+fits the list as it is: tried with its line and its two kinds, the
+type check and every test here passed. What did not hold is that the
+asks can be imported there: slice 3, line 8, a paragraph of
+Behaviour and the last decision.
