@@ -1,6 +1,7 @@
 ---
 module: questions
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 2
 order: 7
@@ -216,16 +217,16 @@ presses is not among them: those are the open questions.
 
 | Decision | Why | What else was considered |
 |---|---|---|
-| A question is told by fixed rules of this module's own, from a message's words alone. Taken, for review; which rule is the second open question. | D4: plain logic, the same answer each time, and nothing of a stranger's goes to an AI (D15). Tried: 500 lines were told in 1.4 ms. | A mark set by `page-chat`: one reader would then decide for every feature. A list of the seller's own words, as "shipping": `settings`' to offer, later. |
-| Everything is held in the page alone: no item of `store`, and `depends` loses it. Taken, for review. | D17 has chat never saved, and `store` holds nothing that a stranger wrote ([store.md](store.md#2-behaviour)). Line 3 then holds by itself. | The area that Chrome holds in memory alone, for ticks that outlive a reload: names and words kept outside the page, and a slice of `store`. The third open question. |
-| At a `stood`, a line with the name and the words of a question held is that question. Taken, for review. | `page-chat` cannot know a line again, and a ticked question must not come back. The price is small: the same words asked again while the chat was lost stay ticked. | Beginning anew, as the quiet chat does: every tick lost. Taking nothing from a later `stood`: a question asked while the chat was lost is never listed. |
-| One row for one name and the same words while it is open. Taken, for review. | A viewer who is not answered asks again, and three rows of it are one question. Asked again after its tick, it is a new one. | A row for each line: the list fills with one viewer. |
-| The oldest is on top, a new one comes at the foot, and the list never scrolls by itself. A tick moves those below up, and the focus to the next. Taken, for review. | The one that waited longest is next (D1). Nothing moves under the eye but by the seller's own press, so there are no two states as the chat has. Tried: after a tick the next one's tick was under the pointer, and Space ticked on down the list. | Following the newest, as the chat: the oldest sinks out of sight. A gap left where the ticked one was: holes. |
-| `Undo` brings ticked questions back, the last first. Taken, for review. | A slip in mid-sale must not lose a question, which is what the list is for. The ticked ones are held for a `stood` in any case. | A switch that shows the ticked ones, each to be opened again: a second list in a small place. Nothing: the question is in the chat alone. |
-| It holds 500 questions, and the ticked ones go first. Taken, for review. | Tried: 440 were drawn in 24 ms, 60 more in 4.5 ms, and a `stood` of 505 lines with 500 held took 1.3 ms. Nobody reads 500 open questions, and no show ticks that many. | No cap: a chat left for a day. A cap for each kind. |
-| A question shows three lines at most, and no link. Taken, for review. | The place shows six rows, and one long line would take them all: tried, 3,000 characters stood 88 px high. The whole line is in the chat, where it shows whole. D15. | The whole line: the quiet chat's way, with room for it. One line: too little to answer from. |
-| Proved by unit tests and end to end; the done-check runs both; `depends` gains what it uses. Taken, for review. | Where the focus and the next tick stand, and what three lines cut, is Chromium's. That it reads the real chat is proved in the feature's own tests ([page-chat.md](page-chat.md#3-interface)). | Unit tests alone, on the tests' own lines. |
-| `e2e/questions/hands.ts` gives any module's test the open rows, and a row's tick. Taken, for review. | [try-quiet-chat](try-quiet-chat.md#5-decisions) ticks a question: a word of this module's held in its test would keep a slice here from landing. This module's tests use the hands, so one that finds nothing fails here first. | Finding them by role and name: the words in two places. |
+| A question is told by fixed rules of this module's own, from a message's words alone. Taken, and kept, as the owner answered on 23 December 2026; which rule is the second open question. | D4: plain logic, the same answer each time, and nothing of a stranger's goes to an AI (D15). Tried: 500 lines were told in 1.4 ms. | A mark set by `page-chat`: one reader would then decide for every feature. A list of the seller's own words, as "shipping": `settings`' to offer, later. |
+| Everything is held in the page alone: no item of `store`, and `depends` loses it. Taken, and kept, as the owner answered on 23 December 2026. | D17 has chat never saved, and `store` holds nothing that a stranger wrote ([store.md](store.md#2-behaviour)). Line 3 then holds by itself. | The area that Chrome holds in memory alone, for ticks that outlive a reload: names and words kept outside the page, and a slice of `store`. The third open question. |
+| At a `stood`, a line with the name and the words of a question held is that question. Taken, and kept, as the owner answered on 23 December 2026. | `page-chat` cannot know a line again, and a ticked question must not come back. The price is small: the same words asked again while the chat was lost stay ticked. | Beginning anew, as the quiet chat does: every tick lost. Taking nothing from a later `stood`: a question asked while the chat was lost is never listed. |
+| One row for one name and the same words while it is open. Taken, and kept, as the owner answered on 23 December 2026. | A viewer who is not answered asks again, and three rows of it are one question. Asked again after its tick, it is a new one. | A row for each line: the list fills with one viewer. |
+| The oldest is on top, a new one comes at the foot, and the list never scrolls by itself. A tick moves those below up, and the focus to the next. Taken, and kept, as the owner answered on 23 December 2026. | The one that waited longest is next (D1). Nothing moves under the eye but by the seller's own press, so there are no two states as the chat has. Tried: after a tick the next one's tick was under the pointer, and Space ticked on down the list. | Following the newest, as the chat: the oldest sinks out of sight. A gap left where the ticked one was: holes. |
+| `Undo` brings ticked questions back, the last first. Taken, and kept, as the owner answered on 23 December 2026. | A slip in mid-sale must not lose a question, which is what the list is for. The ticked ones are held for a `stood` in any case. | A switch that shows the ticked ones, each to be opened again: a second list in a small place. Nothing: the question is in the chat alone. |
+| It holds 500 questions, and the ticked ones go first. Taken, and kept, as the owner answered on 23 December 2026. | Tried: 440 were drawn in 24 ms, 60 more in 4.5 ms, and a `stood` of 505 lines with 500 held took 1.3 ms. Nobody reads 500 open questions, and no show ticks that many. | No cap: a chat left for a day. A cap for each kind. |
+| A question shows three lines at most, and no link. Taken, and kept, as the owner answered on 23 December 2026. | The place shows six rows, and one long line would take them all: tried, 3,000 characters stood 88 px high. The whole line is in the chat, where it shows whole. D15. | The whole line: the quiet chat's way, with room for it. One line: too little to answer from. |
+| Proved by unit tests and end to end; the done-check runs both; `depends` gains what it uses. Taken, and kept, as the owner answered on 23 December 2026. | Where the focus and the next tick stand, and what three lines cut, is Chromium's. That it reads the real chat is proved in the feature's own tests ([page-chat.md](page-chat.md#3-interface)). | Unit tests alone, on the tests' own lines. |
+| `e2e/questions/hands.ts` gives any module's test the open rows, and a row's tick. Taken, and kept, as the owner answered on 23 December 2026. | [try-quiet-chat](try-quiet-chat.md#5-decisions) ticks a question: a word of this module's held in its test would keep a slice here from landing. This module's tests use the hands, so one that finds nothing fails here first. | Finding them by role and name: the words in two places. |
 
 ## 6. Map
 
@@ -259,6 +260,8 @@ presses is not among them: those are the open questions.
 
 ### Is this the right look for the questions, and are these the right words? Under the chat, one row on top: the name "Questions", a count such as "3 open", and at its right a button "Undo", which shows only once you have ticked a question. Under it the open questions, the oldest on top: at the left of each a square button with a check mark, then the viewer's name in bold and their words. A press of the check mark takes the question off the list: the ones below move up, and the count is one less. "Undo" puts the one you ticked last back where it stood, and pressed again, the one before. A new question comes at the foot, and the list never moves by itself. Six questions show at a time on a 1920 by 1080 monitor, and the list scrolls for the rest. A long question shows its first three lines, ending in "…", and the whole of it is in the chat above. A viewer who asks the same thing again in the same words, while it is still open, shows once. When none is open: "No open questions." While the helper cannot find Whatnot's chat: "The chat is off. No new question shows here until the helper finds Whatnot's chat again." A screen reader calls the list "Open questions" and the check mark "Answered".
 
+Decided: Yes, this look and these words, by the owner, 23 December 2026.
+
 - Yes, this look and these words (recommended): the question that
   has waited longest is on top, next to be answered. One press
   takes it off, the next one comes under your pointer, and "Undo"
@@ -274,6 +277,9 @@ presses is not among them: those are the open questions.
 - Decides: the owner
 
 ### What should count as a question? The helper tells one by fixed rules, with no AI. A question mark is the sure sign, and in a fast chat many questions are typed without one.
+
+Decided: A question mark, or a beginning as a question has it, by the
+  owner, 23 December 2026.
 
 - A question mark, or a beginning as a question has it
   (recommended): this also lists "how much is shipping", "what size
@@ -291,6 +297,8 @@ presses is not among them: those are the open questions.
 - Decides: the owner
 
 ### After you reload the page in the middle of a show, should the questions you had ticked stay ticked? As designed the helper keeps no word of the chat anywhere but in the open page. So after a reload the list starts over: every question that Whatnot's chat still shows is open again, also those you had ticked.
+
+Decided: No, start over after a reload, by the owner, 23 December 2026.
 
 - No, start over after a reload (recommended): nothing of the chat
   is ever kept outside the page, as you settled for the whole

@@ -1,6 +1,7 @@
 ---
 module: quiet-chat
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 2
 order: 6
@@ -208,15 +209,15 @@ presses is not among them: those are the open questions.
 
 | Decision | Why | What else was considered |
 |---|---|---|
-| It draws a list of its own from `page-chat`'s lines, and leaves Whatnot's chat as it is. Taken, for review. | "It only changes what the seller sees" (Purpose): the least risk (LESSONS.md, "Whatnot's rules"). A feature never touches Whatnot's page. | Whatnot's own chat with its joins hidden by a style: a change in Whatnot's page, undone by its next drawing (L1). |
-| A join that is left out is held by its name, and the switch shows each where it came. The count is of the joins since the chat began. Taken, for review. | Line 2 says "again": a seller who turns it on sees who came in, among the messages. The count stays right through a turn. | Counting alone, and showing joins from the turn on. A count of the last minute. |
-| The state turns on where a scroll leaves the list, and on nothing else. Taken, for review. | Tried: the wheel and each key end in a scroll event, a key's in many; lines put in at the end, taken out above or put in between leave those in sight where they are. No timer, and no guess at what the seller looks at. | Reading for as long as the pointer is over the list: a pointer left there holds the chat still. A return by itself: the second open question. |
-| While following it puts itself at the end at each change of its size. Taken, for review. | Tried: a place made 158 px lower left the newest lines that far out of sight. With the screen taken down the list has no size and takes no scroll; lifted again it stood where it had, with no scroll event, and its size was told anew. | At each line alone: a quiet chat would stay short of its end. |
-| A `stood` begins anew, the count too. Taken, for review. | `page-chat` cannot know a line again, and nothing here may guess (D17). What stands is what Whatnot's chat shows: no line twice, and the count is that of the list. | The old lines kept above the new: most of them twice. A count kept through it: joins counted twice, or not at all. |
-| It holds 1,000 messages and notices and 1,000 joins, and 5,000 while reading. Taken, for review; the figure is the third open question. | Tried, with plain elements: a burst of 500 took 10 to 17 ms with 1,000 to 5,000 lines held, one line under 3 ms, and 500 joins left out 1.4 ms. A line in sight is not taken from under the seller's eye, short of a chat left for hours. | A cap that counts joins with the rest: where many come in, a hundred messages would be left. |
-| A name and a line's words are text, each a run of its own; no link is made, and a line shows whole. Taken, for review. | D15. Tried: with a sign that turns the writing in a name, `joined` stood to its right; markup added no element; a word of 3,000 characters wrapped, 1,566 px high. A stranger's address is not one press away in mid-sale (D1). | Addresses made links. A long line cut short, with a way to open it. |
-| The list is a log that takes the focus, and the lines stay while the chat is off. Taken, for review. | Keys then scroll it (D18), and a screen reader says new lines when it next pauses. What was said stays true, and the seller may be reading it (D10). | An empty place while the chat is off. |
-| Proved by unit tests and end to end; the done-check runs both; `depends` gains what it uses. Taken, for review. | Where a list stands after a scroll is Chromium's alone. `loaded` hands the fake no make (`docs/QUEUE.md`), so the tests of the chat use a bundle, and `loaded` proves the switch, which needs no chat. | Unit tests alone, on measures stood in for. |
+| It draws a list of its own from `page-chat`'s lines, and leaves Whatnot's chat as it is. Taken, and kept, as the owner answered on 23 December 2026. | "It only changes what the seller sees" (Purpose): the least risk (LESSONS.md, "Whatnot's rules"). A feature never touches Whatnot's page. | Whatnot's own chat with its joins hidden by a style: a change in Whatnot's page, undone by its next drawing (L1). |
+| A join that is left out is held by its name, and the switch shows each where it came. The count is of the joins since the chat began. Taken, and kept, as the owner answered on 23 December 2026. | Line 2 says "again": a seller who turns it on sees who came in, among the messages. The count stays right through a turn. | Counting alone, and showing joins from the turn on. A count of the last minute. |
+| The state turns on where a scroll leaves the list, and on nothing else. Taken, and kept, as the owner answered on 23 December 2026. | Tried: the wheel and each key end in a scroll event, a key's in many; lines put in at the end, taken out above or put in between leave those in sight where they are. No timer, and no guess at what the seller looks at. | Reading for as long as the pointer is over the list: a pointer left there holds the chat still. A return by itself: the second open question. |
+| While following it puts itself at the end at each change of its size. Taken, and kept, as the owner answered on 23 December 2026. | Tried: a place made 158 px lower left the newest lines that far out of sight. With the screen taken down the list has no size and takes no scroll; lifted again it stood where it had, with no scroll event, and its size was told anew. | At each line alone: a quiet chat would stay short of its end. |
+| A `stood` begins anew, the count too. Taken, and kept, as the owner answered on 23 December 2026. | `page-chat` cannot know a line again, and nothing here may guess (D17). What stands is what Whatnot's chat shows: no line twice, and the count is that of the list. | The old lines kept above the new: most of them twice. A count kept through it: joins counted twice, or not at all. |
+| It holds 1,000 messages and notices and 1,000 joins, and 5,000 while reading. Taken, and kept, as the owner answered on 23 December 2026; the figure is the third open question. | Tried, with plain elements: a burst of 500 took 10 to 17 ms with 1,000 to 5,000 lines held, one line under 3 ms, and 500 joins left out 1.4 ms. A line in sight is not taken from under the seller's eye, short of a chat left for hours. | A cap that counts joins with the rest: where many come in, a hundred messages would be left. |
+| A name and a line's words are text, each a run of its own; no link is made, and a line shows whole. Taken, and kept, as the owner answered on 23 December 2026. | D15. Tried: with a sign that turns the writing in a name, `joined` stood to its right; markup added no element; a word of 3,000 characters wrapped, 1,566 px high. A stranger's address is not one press away in mid-sale (D1). | Addresses made links. A long line cut short, with a way to open it. |
+| The list is a log that takes the focus, and the lines stay while the chat is off. Taken, and kept, as the owner answered on 23 December 2026. | Keys then scroll it (D18), and a screen reader says new lines when it next pauses. What was said stays true, and the seller may be reading it (D10). | An empty place while the chat is off. |
+| Proved by unit tests and end to end; the done-check runs both; `depends` gains what it uses. Taken, and kept, as the owner answered on 23 December 2026. | Where a list stands after a scroll is Chromium's alone. `loaded` hands the fake no make (`docs/QUEUE.md`), so the tests of the chat use a bundle, and `loaded` proves the switch, which needs no chat. | Unit tests alone, on measures stood in for. |
 
 ## 6. Map
 
@@ -246,6 +247,13 @@ presses is not among them: those are the open questions.
 
 ### Is this the right look for the quiet chat, and are these the right words? At the top of the chat's side, one row: a switch "Show joins", off to begin with, and beside it a count such as "214 joins hidden". Under it the chat, newest at the bottom: each message as the viewer's name in bold and then their words, and Whatnot's own notices, as who won a sale, a little dimmer. With the switch on, each join shows where it came, as "watchfan22 joined", and the count is gone. When you scroll back, a button "Jump to newest" shows at the chat's foot and counts what came since: "Jump to newest (37 new)". Before anyone has written: "No messages yet." While the helper cannot find Whatnot's chat: "The chat is off. Nothing new shows here until the helper finds Whatnot's chat again." When the switch could not be saved: "Not kept: the helper could not save this choice. It holds until this page is loaded again." A screen reader calls the list "Chat messages". There is no box to type in yet: to write in the chat you go to Whatnot's own screen, which is one press away.
 
+Decided: Yes, this look, with the shorter words: 214 hidden for the
+  count and 37 new for the button. The owner also wants to write in the
+  chat from the helper's own screen. That box is not part of this
+  module: it comes in phase 3, with the one-tap runs, and stays with
+  page-post as this doc has it. Until then the owner writes on Whatnot's
+  own screen, by the owner, 23 December 2026.
+
 - Yes, this look and these words (recommended): the count shows
   that the switch is at work, and how many came in, without a line
   for each. The name in bold makes it quick to see who wrote. The
@@ -262,6 +270,9 @@ presses is not among them: those are the open questions.
 
 ### When you have scrolled back in the chat to read, when should it go back to the newest messages? While you read, new messages come in below, out of sight, and nothing you look at moves.
 
+Decided: By itself, two minutes after I last scrolled, by the owner, 23
+  December 2026.
+
 - Only when I go back myself (recommended): by a press of "Jump to
   newest", by the End key, or by scrolling down to the end. Nothing
   you read moves as messages come in, and the button says how many
@@ -276,6 +287,11 @@ presses is not among them: those are the open questions.
 - Decides: the owner
 
 ### How far back should the chat let you scroll? Joins do not count in this, shown or not.
+
+Decided: The last 1,000 messages, as recommended. The owner also wants
+  the whole chat of each show kept, to search and play back later: that
+  is a module of its own, in phase 3, and not this list, which holds
+  what it held, by the owner, 23 December 2026.
 
 - The last 1,000 messages (recommended): far more than you scroll
   back in mid-show, and the screen stays quick however long the

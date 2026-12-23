@@ -1,6 +1,7 @@
 ---
 module: screen
-state: designed
+state: approved
+approved: 2026-12-23
 kind: screen
 phase: 2
 order: 4
@@ -245,14 +246,14 @@ presses is not among them: those are the open questions.
 
 | Decision | Why | What else was considered |
 |---|---|---|
-| The helper's screen is a dialog that Chrome lifts over the page, in the shadow root of one element at the page's root. Nothing in Whatnot's page is changed. Taken, for review. | Tried: while it is lifted, Whatnot's page takes no press and no Tab, is out of a screen reader's sight, and gets its focus back after. The video, lifted later, is drawn over it. A script's press still reaches a control beneath. The way back is to take one thing down (D10). | An element fixed over the page: Tab walks on beneath it, unless Whatnot's own elements are marked, which its framework may undo (L1). Whatnot's page hidden by styles: a slip leaves a blank window. |
-| Escape does not close it, and a close by another hand is a switch. Taken, for review. | Tried: three Escapes changed nothing. An Escape meant for a feature's box must not change the screen in mid-sale (D1). | Escape as the way out. |
-| One box, in the bottom left corner of both screens, holds the switch, `stop` and `tools`. Taken, for review. | "Stop everything" is in sight at all times (D16), and the way back is in one spot. The owner chose that corner for Capture, as free of Whatnot's. | The box at the actions' foot: it moves with a swap, and may cover a control of Whatnot's. |
-| The notice takes room at the top only while it has a line. Taken, for review. | Nothing covers the video (D8), and a show without faults gives the line no room. | A row kept free all show long. A line over the picture. |
-| The places are a closed list, each with one filler, which brings its own styles. `run` is the half of the actions' side nearest the video. Taken, for review. | One module lays out (D8), and the type check refuses a name not listed. D8's "nearest the video" then holds by the layout, on either side. | Features that place themselves. A shadow root for each place: the shared look many times over. |
-| The side and the screen last shown are one item of `store`, saved at each change, and the side is swapped by a button on the screen. Taken, for review. | Line 5 is phase 2's, and `settings` comes in phase 4. A reload in mid-show comes back to the same screen (D1). | The side on the settings page alone. Nothing kept. |
-| Keys pressed in the helper's screen are stopped at its element, and the switch's key is heard at the window. Taken, for review. | Tried: a listener of the page's on its document then hears none, one set at the window to hear first still does, and the key is heard on both screens. A shortcut of Whatnot's must not fire from a box of the helper's. | Letting them through. |
-| Proved end to end and by unit tests; the done-check runs both; `depends` gains `types`, `store` and `fake-whatnot`. Slice 2 builds `notice` too, and the screen is first started by slice 3. Taken, for review. | Layout, focus and the lift are Chromium's alone (tried). `page-capture` needs `fill` and `notice` to move, and its box must have moved before the screen is lifted over it. D10 holds at every landing. | The end-to-end tests alone. A screen landed with no way back, or over the Capture button. |
+| The helper's screen is a dialog that Chrome lifts over the page, in the shadow root of one element at the page's root. Nothing in Whatnot's page is changed. Taken, and kept, as the owner answered on 23 December 2026. | Tried: while it is lifted, Whatnot's page takes no press and no Tab, is out of a screen reader's sight, and gets its focus back after. The video, lifted later, is drawn over it. A script's press still reaches a control beneath. The way back is to take one thing down (D10). | An element fixed over the page: Tab walks on beneath it, unless Whatnot's own elements are marked, which its framework may undo (L1). Whatnot's page hidden by styles: a slip leaves a blank window. |
+| Escape does not close it, and a close by another hand is a switch. Taken, and kept, as the owner answered on 23 December 2026. | Tried: three Escapes changed nothing. An Escape meant for a feature's box must not change the screen in mid-sale (D1). | Escape as the way out. |
+| One box, in the bottom left corner of both screens, holds the switch, `stop` and `tools`. Taken, and kept, as the owner answered on 23 December 2026. | "Stop everything" is in sight at all times (D16), and the way back is in one spot. The owner chose that corner for Capture, as free of Whatnot's. | The box at the actions' foot: it moves with a swap, and may cover a control of Whatnot's. |
+| The notice takes room at the top only while it has a line. Taken, and kept, as the owner answered on 23 December 2026. | Nothing covers the video (D8), and a show without faults gives the line no room. | A row kept free all show long. A line over the picture. |
+| The places are a closed list, each with one filler, which brings its own styles. `run` is the half of the actions' side nearest the video. Taken, and kept, as the owner answered on 23 December 2026. | One module lays out (D8), and the type check refuses a name not listed. D8's "nearest the video" then holds by the layout, on either side. | Features that place themselves. A shadow root for each place: the shared look many times over. |
+| The side and the screen last shown are one item of `store`, saved at each change, and the side is swapped by a button on the screen. Taken, and kept, as the owner answered on 23 December 2026. | Line 5 is phase 2's, and `settings` comes in phase 4. A reload in mid-show comes back to the same screen (D1). | The side on the settings page alone. Nothing kept. |
+| Keys pressed in the helper's screen are stopped at its element, and the switch's key is heard at the window. Taken, and kept, as the owner answered on 23 December 2026. | Tried: a listener of the page's on its document then hears none, one set at the window to hear first still does, and the key is heard on both screens. A shortcut of Whatnot's must not fire from a box of the helper's. | Letting them through. |
+| Proved end to end and by unit tests; the done-check runs both; `depends` gains `types`, `store` and `fake-whatnot`. Slice 2 builds `notice` too, and the screen is first started by slice 3. Taken, and kept, as the owner answered on 23 December 2026. | Layout, focus and the lift are Chromium's alone (tried). `page-capture` needs `fill` and `notice` to move, and its box must have moved before the screen is lifted over it. D10 holds at every landing. | The end-to-end tests alone. A screen landed with no way back, or over the Capture button. |
 | `e2e/screen/hands.ts` gives any module's test the helper's screen and the switch. Taken, for review. | [try-quiet-chat](try-quiet-chat.md#5-decisions) presses the switch, and the owner may yet change its words: held in another module's test, a word would keep a slice of this one from landing. This module's tests use the hands, so one that finds nothing fails here first. | Each test finding them by role and name: the words in two places. |
 
 ## 6. Map
@@ -283,6 +284,12 @@ presses is not among them: those are the open questions.
 
 ### Is this the right layout for the helper's screen? In the middle: what is on sale, in a block 120 px high, and under it your video at the full height that is left, which is 467 by 830 on a 1920 by 1080 monitor. On the right: the actions, with "Run next" filling the half nearest the video, and the host's buttons in a strip along the bottom. On the left: the chat, and under it the questions. In the bottom left corner, on the helper's screen and on Whatnot's own alike: the button that switches between the two, "Capture", and later "Stop everything"; on the helper's screen also "Swap sides". Dark, with light text. A message of the helper's shows in a band across the top, only while there is one, and the video is a little smaller for as long. On Whatnot's own screen such a message shows above the corner's buttons, up to 480 px wide.
 
+Decided: Both 2 and 3: the actions on the left and the chat on the right
+  to begin with, and the video at the full height of the window, 534 by
+  950, with the block of what is on sale at the top of the actions side
+  and each side 67 px narrower. The rest of the layout is as the
+  question has it, by the owner, 23 December 2026.
+
 The figures for each area, and what happens in a smaller window, are
 under "The layout".
 
@@ -308,6 +315,8 @@ under "The layout".
 
 ### Are these the right words on the helper's screen? On the button that leaves it: "Whatnot's screen (F2)". On the button that comes back to it: "Helper's screen (F2)". On the button that puts the actions on the other side: "Swap sides". When a choice of yours could not be saved: "Not kept: the helper could not save this choice. It holds until this page is loaded again." And what a screen reader says: "Whatnot-helper" for the screen, and "Notice", "Status", "Video", "Chat", "Actions", "Helper" for its parts.
 
+Decided: Yes, but shorter buttons, by the owner, 23 December 2026.
+
 The key in the two buttons is the one the next question settles.
 
 - Yes, these words (recommended): each button says where it takes
@@ -324,6 +333,8 @@ The key in the two buttons is the one the next question settles.
 
 ### Which key should switch between the helper's screen and Whatnot's own? One press of it goes to Whatnot's screen and one comes back. It works on both screens, also while you are typing in a box.
 
+Decided: F2, by the owner, 23 December 2026.
+
 - F2 (recommended): Chrome uses it for nothing, and it types
   nothing, so it is safe while you type in the chat. If one of your
   OBS hotkeys is F2, pick another.
@@ -336,6 +347,8 @@ The key in the two buttons is the one the next question settles.
 - Decides: the owner
 
 ### When you open a show's page, which screen should you see first?
+
+Decided: The one you used last, by the owner, 23 December 2026.
 
 - The one you used last (recommended): after a reload in the middle
   of a show you are back on the helper's screen without a press.
@@ -352,6 +365,8 @@ The key in the two buttons is the one the next question settles.
 - Decides: the owner
 
 ### When the helper cannot find something on Whatnot's page, as the video or the chat, should it stay on its own screen or switch to Whatnot's by itself? As designed it stays, and the band across the top reads, for the video: "Off: the video. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it."
+
+Decided: Stay, and say so, by the owner, 23 December 2026.
 
 - Stay, and say so (recommended): the line names what is off, and
   you press "Whatnot's screen" when it suits you. Nothing changes
