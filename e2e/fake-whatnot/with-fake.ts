@@ -1,0 +1,67 @@
+// For this module's own tests: a browser whose only way out leads
+// nowhere, with the fake attached to its context.
+import { test as base, type Locator, type Page } from '@playwright/test';
+import { attach, nowhere, standard, type Fake, type Part } from '../../fakes/whatnot/index';
+
+export const test = base.extend<{ fake: Fake }>({
+  proxy: nowhere,
+  fake: async ({ context }, use) => {
+    await use(await attach(context));
+  },
+});
+
+/** The five parts, in the order they stand on the live screen. */
+export const parts = ['head', 'video', 'chat', 'auction', 'lineup'] as const satisfies readonly Part[];
+
+const names: Record<Part, string> = { head: standard.title, video: 'Picture', chat: 'Chat', auction: 'Auction', lineup: 'Line-up' };
+
+/** A part as the page first makes it, found by its role and label. */
+export function partOf(page: Page, part: Part): Locator {
+  return page.getByRole('region', { name: names[part], exact: true });
+}
+
+/** Whatever stands at a part's place, found by the order alone. */
+export function placeOf(page: Page, part: Part): Locator {
+  return page.locator('main > *').nth(parts.indexOf(part));
+}
+
+/** The address of each ask that the tab makes from now on. */
+export function asksOf(page: Page): string[] {
+  const asks: string[] = [];
+  page.on('request', (request) => asks.push(request.url()));
+  return asks;
+}
+
+/** The markup of the page's body, its class names, ids and pointers told apart from the rest. */
+export function readBody(page: Page): Promise<{ rest: string; classes: string[]; ids: string[]; loose: string[] }> {
+  return page.evaluate(() => {
+    const copy = document.body.cloneNode(true) as HTMLElement;
+    const all = [copy, ...copy.querySelectorAll('*')];
+    const classes = new Set(all.flatMap((element) => [...element.classList]));
+    const ids = new Set(all.map((element) => element.id).filter((id) => id !== ''));
+    const loose: string[] = [];
+    for (const element of all) {
+      for (const pointer of ['for', 'aria-labelledby', 'aria-describedby', 'aria-controls']) {
+        const id = element.getAttribute(pointer);
+        if (id !== null && !ids.has(id)) loose.push(`${pointer}=${id}`);
+        if (id !== null) element.setAttribute(pointer, '');
+      }
+      if (element.id !== '') element.id = '';
+      if (element.hasAttribute('class')) element.setAttribute('class', String(element.classList.length));
+    }
+    return { rest: copy.outerHTML, classes: [...classes].sort(), ids: [...ids].sort(), loose };
+  });
+}
+
+/** Each text in an element, in order, with how many elements are around it. */
+export function textsIn(place: Locator): Promise<{ words: string; depth: number }[]> {
+  return place.evaluate((top) => {
+    const found: { words: string; depth: number }[] = [];
+    const walk = (node: Node, depth: number): void => {
+      if (node instanceof Text) found.push({ words: node.data, depth });
+      for (const child of node.childNodes) walk(child, depth + 1);
+    };
+    walk(top, 0);
+    return found;
+  });
+}
