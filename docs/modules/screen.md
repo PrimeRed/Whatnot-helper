@@ -1,6 +1,7 @@
 ---
 module: screen
-state: designed
+state: approved
+approved: 2026-12-23
 kind: screen
 phase: 2
 order: 4
@@ -313,6 +314,8 @@ under "The layout".
 - Decides: the owner
 
 ### Are these the right words on the helper's screen? On the button that leaves it: "Whatnot's screen (F2)". On the button that comes back to it: "Helper's screen (F2)". On the button that puts the actions on the other side: "Swap sides". When a choice of yours could not be saved: "Not kept: the helper could not save this choice. It holds until this page is loaded again." And what a screen reader says: "Whatnot-helper" for the screen, and "Notice", "Status", "Video", "Chat", "Actions", "Helper" for its parts.
+
+Decided: Yes, but shorter buttons, by the owner, 23 December 2026.
 
 The key in the two buttons is the one the next question settles.
 
