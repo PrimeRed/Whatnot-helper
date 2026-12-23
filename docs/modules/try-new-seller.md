@@ -2,9 +2,9 @@
 module: try-new-seller
 state: stub
 kind: walkthrough
-phase: 7
-order: 4
-depends: [first-run, privacy-notice, store-listing]
+phase: 8
+order: 5
+depends: [first-run, print-helper-mac, privacy-notice, store-listing]
 files: [e2e/try-new-seller/**]
 sources: []
 connectors: []
@@ -15,7 +15,7 @@ slices:
   - {id: 2, kind: build, title: "the walkthrough test", size: S, state: todo}
 ---
 
-# try-new-seller: the seventh phase, walked through
+# try-new-seller: the eighth phase, walked through
 
 ## 1. Purpose
 

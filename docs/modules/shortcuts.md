@@ -2,7 +2,7 @@
 module: shortcuts
 state: stub
 kind: feature
-phase: 4
+phase: 5
 order: 5
 depends: [shell, screen, run-sheet, stop-all, settings]
 files: [src/shortcuts/**, e2e/shortcuts/**]

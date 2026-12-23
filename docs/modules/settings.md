@@ -2,7 +2,7 @@
 module: settings
 state: stub
 kind: page
-phase: 4
+phase: 5
 order: 2
 depends: [secrets, store, shell]
 files: [src/settings/**, e2e/settings/**]

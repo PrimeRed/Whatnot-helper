@@ -3,7 +3,7 @@ module: chat-box
 state: stub
 kind: feature
 phase: 3
-order: 9
+order: 10
 depends: [page-post, screen]
 files: [src/chat-box/**, e2e/chat-box/**]
 sources: [docs/sources/chat-box-note.md]

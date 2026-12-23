@@ -2,7 +2,7 @@
 module: givvy-loop
 state: stub
 kind: feature
-phase: 5
+phase: 6
 order: 6
 depends: [page-givvy, schedules, risk-switches, screen, stop-all]
 files: [src/givvy-loop/**, e2e/givvy-loop/**]

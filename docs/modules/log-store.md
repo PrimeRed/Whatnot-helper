@@ -3,7 +3,7 @@ module: log-store
 state: stub
 kind: background
 phase: 3
-order: 10
+order: 11
 depends: [types, router]
 files: [src/log-store/**, e2e/log-store/**]
 sources: [docs/sources/show-log-note.md]
@@ -16,11 +16,11 @@ slices:
   - {id: 3, kind: build, title: "deleting a show, and a full disk", size: S, state: todo}
 ---
 
-# log-store: each show's log, kept on the seller's computer
+# log-store: what holds viewers' names, kept on the seller's computer
 
 ## 1. Purpose
 
-Keeps the log of each show: its lines, each with its time, in the seller's own browser and nowhere else (D3, D20). It keeps a show until the seller deletes it, and loses nothing when Chrome puts the background part to sleep mid-show (L2). It is apart from `store`, which holds small settings and never what a stranger wrote.
+Keeps the log of each show: its lines, each with its time, in the seller's own browser and nowhere else (D3, D20). It keeps a show until the seller deletes it, and loses nothing when Chrome puts the background part to sleep mid-show (L2). It keeps for `buyers` the show's box numbers and the past buyers (D22). Viewers' names are kept here and nowhere else: `store` holds small settings and never what a stranger wrote.
 
 ## 2. Behaviour
 

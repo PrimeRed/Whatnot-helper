@@ -2,7 +2,7 @@
 module: seller-api
 state: stub
 kind: link
-phase: 4
+phase: 5
 order: 3
 depends: [secrets, router, types]
 files: [src/seller-api/**, e2e/seller-api/**]

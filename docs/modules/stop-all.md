@@ -3,7 +3,7 @@ module: stop-all
 state: stub
 kind: feature
 phase: 3
-order: 7
+order: 8
 depends: [action-guard, store, screen]
 files: [src/stop-all/**, e2e/stop-all/**]
 sources: []

@@ -4,7 +4,7 @@ setup: "pnpm -s install --frozen-lockfile && pnpm -s tools"
 quick_check: "pnpm -s quick"
 full_check: "pnpm -s full"
 screenshot: "pnpm -s screenshot"
-sensitive: ["src/secrets/**", "src/store/**", "src/log-store/**", "src/router/**", "src/settings/**", "src/seller-api/**", "src/ai-vision/**", "src/obs-link/**", "src/page-capture/**", "src/action-guard/**", "src/risk-switches/**", "src/entrypoints/**", "captures/**", ".github/**", "tools/checks/**", "eslint.config.js", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.json", "vitest.config.ts", "playwright.config.ts", "wxt.config.ts"]
+sensitive: ["src/secrets/**", "src/store/**", "src/log-store/**", "src/buyers/**", "src/print-link/**", "native/**", "src/router/**", "src/settings/**", "src/seller-api/**", "src/ai-vision/**", "src/obs-link/**", "src/page-capture/**", "src/action-guard/**", "src/risk-switches/**", "src/entrypoints/**", "captures/**", ".github/**", "tools/checks/**", "eslint.config.js", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.json", "vitest.config.ts", "playwright.config.ts", "wxt.config.ts"]
 extra_sections: ["Data and state", "Presentation"]
 limits: {module: 32 KB, must-read: 48 KB}
 ---

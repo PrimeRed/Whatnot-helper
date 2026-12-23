@@ -2,7 +2,7 @@
 module: weight
 state: stub
 kind: feature
-phase: 4
+phase: 5
 order: 4
 depends: [seller-api, page-lineup, run-sheet, screen]
 files: [src/weight/**, e2e/weight/**]

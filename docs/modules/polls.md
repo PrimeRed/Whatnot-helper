@@ -2,7 +2,7 @@
 module: polls
 state: stub
 kind: feature
-phase: 5
+phase: 6
 order: 7
 depends: [page-post, page-chat, approved-words, schedules, risk-switches, screen]
 files: [src/polls/**, e2e/polls/**]

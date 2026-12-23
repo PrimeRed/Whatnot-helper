@@ -2,7 +2,7 @@
 module: obs-link
 state: stub
 kind: link
-phase: 6
+phase: 7
 order: 1
 depends: [secrets, router, settings, types]
 files: [src/obs-link/**, e2e/obs-link/**]

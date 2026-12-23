@@ -3,8 +3,8 @@ module: show-log
 state: stub
 kind: feature
 phase: 3
-order: 11
-depends: [log-store, page-chat, page-lineup, page-auction, store, screen]
+order: 12
+depends: [log-store, page-chat, page-lineup, page-auction, page-sales, store, screen]
 files: [src/show-log/**, e2e/show-log/**]
 sources: [docs/sources/show-log-note.md]
 connectors: []

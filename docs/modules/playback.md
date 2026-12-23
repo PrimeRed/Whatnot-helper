@@ -2,7 +2,7 @@
 module: playback
 state: stub
 kind: page
-phase: 8
+phase: 9
 order: 1
 depends: [log-store, show-log, shell]
 files: [src/playback/**, e2e/playback/**]

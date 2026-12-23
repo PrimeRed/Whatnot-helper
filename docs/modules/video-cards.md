@@ -2,7 +2,7 @@
 module: video-cards
 state: stub
 kind: feature
-phase: 6
+phase: 7
 order: 4
 depends: [obs-link]
 files: [src/video-cards/**, e2e/video-cards/**]

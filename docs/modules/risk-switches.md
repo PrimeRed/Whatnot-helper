@@ -2,7 +2,7 @@
 module: risk-switches
 state: stub
 kind: feature
-phase: 5
+phase: 6
 order: 1
 depends: [store, settings, screen]
 files: [src/risk-switches/**, e2e/risk-switches/**]

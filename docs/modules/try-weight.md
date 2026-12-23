@@ -2,7 +2,7 @@
 module: try-weight
 state: stub
 kind: walkthrough
-phase: 4
+phase: 5
 order: 6
 depends: [secrets, settings, seller-api, weight, shortcuts]
 files: [e2e/try-weight/**]
@@ -15,7 +15,7 @@ slices:
   - {id: 2, kind: build, title: "the walkthrough test", size: S, state: todo}
 ---
 
-# try-weight: the fourth phase, walked through
+# try-weight: the fifth phase, walked through
 
 ## 1. Purpose
 

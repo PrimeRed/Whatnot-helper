@@ -3,7 +3,7 @@ module: page-post
 state: stub
 kind: page-actor
 phase: 3
-order: 8
+order: 9
 depends: [action-guard, page-health]
 files: [src/page-post/**, e2e/page-post/**]
 sources: [docs/sources/chat-box-note.md]
@@ -19,7 +19,7 @@ slices:
 
 ## 1. Purpose
 
-Posts one line in Whatnot's chat as the seller, through `action-guard`. It posts only a line that the seller typed or confirmed just now, or, from phase 5, one they approved beforehand (D15, D21). It cannot tell a line's origin from its words, so its face takes each kind as a type of its own: `chat-box` makes the first, `approved-words` will make the second.
+Posts one line in Whatnot's chat as the seller, through `action-guard`. It posts only a line that the seller typed or confirmed just now, or, from phase 6, one they approved beforehand (D15, D21). It cannot tell a line's origin from its words, so its face takes each kind as a type of its own: `chat-box` makes the first, `approved-words` will make the second.
 
 ## 2. Behaviour
 

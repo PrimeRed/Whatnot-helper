@@ -2,7 +2,7 @@
 module: schedules
 state: stub
 kind: background
-phase: 5
+phase: 6
 order: 2
 depends: [store, router, types]
 files: [src/schedules/**, e2e/schedules/**]

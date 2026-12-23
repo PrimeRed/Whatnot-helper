@@ -7,10 +7,10 @@ phase: 2
 order: 4
 depends: [types, shell, lifecycle, store, page-video, page-health, fake-whatnot]
 files: [src/screen/**, e2e/screen/**]
-sources: [docs/sources/idea.md, docs/sources/sketch-note.md]
+sources: [docs/sources/idea.md, docs/sources/sketch-note.md, docs/sources/video-drag-note.md]
 connectors: []
 done_check: "pnpm -s unit src/screen/ && pnpm -s e2e e2e/screen/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of screen", size: S, state: landed}
   - {id: 2, kind: build, title: "the layout round the vertical video, with its places", size: M, state: todo}

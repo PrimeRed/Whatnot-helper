@@ -107,6 +107,10 @@ decision or a fix. Only open lines stay.
   some 70 KB to change some 20 lines. The analyst proposed it at the
   close of run 14, and the owner said yes on 23 December 2026: a change
   to the process, made through adapt.
+- `screen` is to be looked over before it is built, for D23: dragging the video, by its edge or a grip and by keyboard (D18), the least width of each side, the place saved with the side in its item of `store`, and the double-click. The video lies over its place and takes no press there, so where the hand takes hold is the look's to say; `page-video` follows a place that moves already.
+- When `print-helper` is designed: what it is written in is a decision of its own (D19), since the project has no tools yet for a Windows program, and CI builds on Linux. Chrome's name for the way is native messaging. Windows warns of a program that is not signed, and signing costs money each year: the owner's to decide before other sellers install it (D2).
+- When `page-sales` is designed: whether Whatnot's page shows the seller a failed payment, a buy-now, an offer taken and a givvy's winner during the show is not known (L5). The owner sees NotBot mark a failed payment, so something of it is there. The owner's capture on a real show should be taken with sales in sight. The Seller API's orders could fill what the page lacks.
+- NotBot's own help pages, read as search excerpts: it prints for each sale, for each new buyer, or both; gives a buyer one box number a show; marks a payment that is pending; prints a box label again after some wins; and costs 30 dollars a month. Whether past buyers can be taken in from Whatnot's order reports, so that the first-time mark is right from the first show, is to be asked when `buyers` is designed.
 
 ## Defects
 

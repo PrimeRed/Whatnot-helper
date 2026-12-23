@@ -2,8 +2,8 @@
 module: store-listing
 state: stub
 kind: package
-phase: 7
-order: 3
+phase: 8
+order: 4
 depends: [shell, privacy-notice]
 files: [src/store-listing/**, e2e/store-listing/**]
 sources: []
