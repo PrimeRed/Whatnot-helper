@@ -4,10 +4,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { type Check, type Entry, record } from '@/router';
 import { startBackground } from '@/shell';
-import { entries } from '@/store';
+import { entries as store } from '@/store';
 import { ELSEWHERE, HELLO, HOST, ID, NOTHING, REFUSED, settled, SHOW, standIn } from './stand-ins.testing';
 
+type Others = Parameters<typeof startBackground>[0];
 type Shut = Parameters<typeof startBackground>[1];
+// `store`'s entries stand for every other module's. The cast is for the
+// type check, which wants an entry of each kind on the list in `types`:
+// these tests hold whatever kinds are on it.
+const entries = store as Others;
 const PAGE = { id: ID, url: SHOW, origin: HOST, frameId: 0, tab: { url: SHOW } };
 const OWN = { id: ID, url: `chrome-extension://${ID}/settings.html`, origin: `chrome-extension://${ID}` };
 
