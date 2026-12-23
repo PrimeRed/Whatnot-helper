@@ -257,6 +257,9 @@ Decided: When it sells, by the owner, 23 December 2026.
 
 ### When is that list of products on Whatnot's page? The helper can read it only while it is there. When it is not, the helper's notice reads after five seconds: "Off: the line-up. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it."
 
+Decided: All the time, also before I go live, by the owner, 23 December
+  2026.
+
 - All the time, also before I go live (recommended): then the line
   shows only when something is wrong, and nothing needs to change.
 - Only once I am live: before that you read the line for a while
