@@ -8,7 +8,7 @@ again.
 
 | Module | Kind | State | Phase | Depends on | Slices landed |
 |---|---|---|---|---|---|
-| [`types`](modules/types.md) | library | approved | 1 |  | 1 of 2 |
+| [`types`](modules/types.md) | library | built | 1 |  | 2 of 2 |
 | [`lifecycle`](modules/lifecycle.md) | library | approved | 1 |  | 1 of 2 |
 | [`router`](modules/router.md) | background | approved | 1 | `types` | 1 of 2 |
 | [`store`](modules/store.md) | background | approved | 1 | `types`, `router` | 1 of 2 |
@@ -76,12 +76,13 @@ again.
 
 ## Now
 
-`types` 2: the result, the messages and the events (build, S).
+`lifecycle` 2: setting and removing listeners, observers and timers
+(build, S).
 
 ## Next
 
-`lifecycle` 2: setting and removing listeners, observers and timers
-(build, S), once that has landed.
+`router` 2: checking the sender and the shape, and handing on (build,
+S), once that has landed.
 
 ## Parked
 
