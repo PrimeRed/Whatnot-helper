@@ -1,6 +1,6 @@
 ---
 module: store
-state: building
+state: built
 approved: 2026-12-17
 kind: background
 phase: 1
@@ -14,7 +14,7 @@ review: false
 slices:
   - {id: 1, kind: design, title: "the design of store", size: S, state: landed}
   - {id: 2, kind: build, title: "saving and reading, closed to the page's script", size: M, state: landed}
-  - {id: 3, kind: build, title: "the page's script gets the asks alone, not the code that opens the storage", size: S, state: todo}
+  - {id: 3, kind: build, title: "the page's script gets the asks alone, not the code that opens the storage", size: S, state: landed}
 ---
 
 # store: settings and state, behind the background part
@@ -131,13 +131,12 @@ without a call of the area.
 `askRead` or `askSave` takes along what that one uses, `ask` among
 it, the items' checks, and with `askSave` the whole list, which holds
 no secret. The code that opens the storage stays out (D13), and comes
-only with what uses it: `shut`, `read`, `save` and `entries`. That is
-slice 3's. Until it lands, either ask brings that code along, since
-the face puts `entries` together as it is loaded, and the build keeps
-whatever is run then. `entries` is therefore marked for the build as
-a call that may be left out where nobody uses what it gives. Beside
-it only the items' checks are put together at the load, and they
-reach no storage.
+only with what uses it: `shut`, `read`, `save` and `entries`. The face
+puts `entries` together as it is loaded, and the build keeps whatever
+is run then, so `entries` is marked for the build as a call that may
+be left out where nobody uses what it gives. Beside it only the
+items' checks are put together at the load, and they reach no
+storage.
 
 **What Chrome does with a value** was tried. Plain data came back
 as it went in. A date came back as an empty record, and a number
@@ -251,7 +250,7 @@ proved end to end where the extension is first loaded in a test:
 5. What is no longer on the list is removed after an update, and nothing else. With `store.tidied` at another version than the helper's, or never saved, `shut` removes each `item:` key that names no item on the list, leaves the listed items and every key of another's as they were, and then holds the helper's version. With `store.tidied` at the helper's version it asks for no list of keys and removes nothing. Where the removing fails it gives `failed`, and `store.tidied` stays as it was. Proved by a test of each, in `src/store/tidy.test.ts`.
 6. From outside, an item is saved only by whom its line names, and all or nothing. `entries` names `page` and `own`, and no other, for each of the two kinds. The answerer of `store.save` keeps each value that came, and leaves an item whose field holds nothing as it was. For a save from `page` that names an item only `own` may save, it answers `denied` and keeps none of it, another item of the same save among it; the same save from `own` is kept. The answerer of `store.read` gives an open item's value as `read` does, and `denied` for an item that is inside. `askRead` and `askSave` give the answer as it came, the door's `refused` and `unanswered` among it, and never throw. Through the door that `router` opens, a value goes there and back, and one that its item's `check` does not let through is refused with `shape`. Proved by a test of each, in `src/store/outside.test.ts`.
 7. The type check holds the list. A list passes with an inside item and open ones, each fitting. It does not pass with a value that is no plain data, a function or a sealed secret among them, or that may be nothing; with a `start` or a `renew` of another shape than the value; with an item that someone outside may save and no `check`, or a `check` wider than its value; or with open items other than those the two kinds name. A `save` or `askSave` with a value of another item's shape does not pass, and nor does a `read` of a name that is not on the list, an `askRead` of an inside item, or an `askSave` of an item that nobody outside may save. Proved by a test of each, in `src/store/list.test.ts`, that runs the type check on the module's own face with a list and two kinds of the test's.
-8. The page's script gets the asks and not the code that opens the storage (D13). Vite bundles, in memory, a piece of code that imports from this module's face and uses what it imported. With `askRead` alone, with `askSave` alone and with both, the bundle holds the ask's kind and nowhere names `chrome.storage`. With each of `shut`, `read`, `save` and `entries` it does name it, so that the words looked for are the build's own. Proved by a test of each, in `src/store/`, on the project's own list; the built helper is held to it by [shell.md](shell.md), acceptance line 7. Slice 3 builds it.
+8. The page's script gets the asks and not the code that opens the storage (D13). Vite bundles, in memory, a piece of code that imports from this module's face and uses what it imported. With `askRead` alone, with `askSave` alone and with both, the bundle holds the ask's kind and nowhere names `chrome.storage`. With each of `shut`, `read`, `save` and `entries` it does name it, so that the words looked for are the build's own. Proved by a test of each, in `src/store/bundle.test.ts`, on the project's own list; the built helper is held to it by [shell.md](shell.md), acceptance line 7.
 
 ## 5. Decisions
 
@@ -324,13 +323,8 @@ None.
 
 ## 8. Built
 
-Built on 2026-12-23, in one build slice after the design of
-2026-12-17. What both settled is in the sections above.
-affects: types
-
-**The look after screen's (2026-12-23).** `screen` is the first whose
-part of the page's script asks this module. Its item, `screen.look`,
-fits the list as it is: tried with its line and its two kinds, the
-type check and every test here passed. What did not hold is that the
-asks can be imported there: slice 3, line 8, a paragraph of
-Behaviour and the last decision.
+Built on 2026-12-23, in two build slices after the design of
+2026-12-17 and a look at it. What they settled is in the sections
+above. `screen`'s doc still asks for a second face here, which it no
+longer needs.
+affects: types, screen
