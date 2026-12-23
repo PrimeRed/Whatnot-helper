@@ -374,6 +374,9 @@ among them: those are the open questions.
 
 ### Is this the right look for "Run next", and are these the right words? From the top: "Next" and the product's name; under it your settings, as "Starts at 1 · 30 s · late bids back to 10 s · Sudden Death off"; then the big button "Run next", and under it a smaller one, "Run next 3". Under the buttons one line says what goes on, as "On sale now: Seiko 5", "Next in 8 s: Seiko 5" or "Done: 3 of 3." Then the two products after the next, and a button "Change settings", which opens four boxes: "Starting bid", "Seconds", "Late bids back to" and "Sudden Death". An empty box means "As listed". While three are running, "Run next 3" reads "Stop after this one", and between two of them "Stop here". When a start fails, a red line across the top says what happened and what to do, as "Not started: an auction is running." or "Seiko 5 may have started, but the helper did not see it. Look at Whatnot's own screen before you press again."
 
+Decided: Yes, but with a dollar sign, as "Starts at $1", by the owner,
+  23 December 2026.
+
 Every other line, one for each thing that can go wrong, is under
 "Presentation".
 
