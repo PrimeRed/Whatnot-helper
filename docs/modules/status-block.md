@@ -1,6 +1,7 @@
 ---
 module: status-block
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 3
 order: 7
@@ -227,6 +228,8 @@ are not among them: those are the open question's.
 ## 7. Open questions
 
 ### Is this the right look for what is on sale now, and are these the right words? It is a block across the top of the actions' side. In its top row: the item's name at the left, and at the right how many are watching, as "41 watching". Under that, in figures about 1 cm high: "Time left" over "0:30" at the left, and "Price" over "$17" at the right. The price is the top bid, or the opening price before anyone has bid. When it sells: "Sold for" over "$17". When nobody bid: "Not sold". Between two auctions: "Nothing on sale". While the helper cannot read the auction, the figures go at once, so that you never trust an old one, and it reads "Waiting for Whatnot's page."; after five seconds, "Off for now. Watch the auction on Whatnot's own screen." When it cannot find how many are watching: "– watching", which a screen reader says as "Number watching not known".
+
+Decided: Yes, this look and these words, by the owner, 23 December 2026.
 
 - Yes, this look and these words (recommended): the two figures you
   need while selling are the biggest thing in the block, and each stays

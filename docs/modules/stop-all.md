@@ -1,6 +1,7 @@
 ---
 module: stop-all
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 3
 order: 8
@@ -258,6 +259,9 @@ things start again are not among them: those are the open questions.
 
 ### Is this the right "Stop everything" button, and are these the right words? It is a red button, "Stop everything (F8)", at the very bottom left corner, on the helper's screen and on Whatnot's own alike. Beside it come "Capture", then the button that switches screens, then "Swap sides"; in a smaller window some of those move to a row above, but the red one never moves. One press stops all that the helper does by itself. A message then shows for ten seconds: "Stopped: Run next 3. An auction that is running goes on." or, if nothing was running by itself, "Stopped. Nothing starts by itself now. An auction that is running goes on." If the helper could not remember the stop: "Stopped, but the helper could not save that. After you load this page again, look whether anything has started by itself."
 
+Decided: Yes, this button and these words, by the owner, 23 December
+  2026.
+
 - Yes, this button and these words (recommended): it is the only red
   button and always in the same spot, so you can hit it without
   looking. The message also tells you that your running auction is
@@ -274,6 +278,8 @@ things start again are not among them: those are the open questions.
 
 ### Which key should press "Stop everything"? It works on both screens, also while you are typing in a box. It works only while Chrome is the program in front, not while you are clicking in OBS.
 
+Decided: F8, by the owner, 23 December 2026.
+
 - F8 (recommended): Chrome uses it for nothing and it types nothing.
   It is well away from F2, which switches screens, and from F5, which
   reloads the page. If one of your OBS hotkeys is F8, pick another.
@@ -287,6 +293,8 @@ things start again are not among them: those are the open questions.
 - Decides: the owner
 
 ### After "Stop everything", how should things start again? This matters once givvy loops and timed posts are built. "Run next" and "Run next 3" always work at once, whatever you choose here.
+
+Decided: Each one by its own button, by the owner, 23 December 2026.
 
 - Each one by its own button (recommended): the stop turns every loop
   and timed post off, and you turn on again just the ones you want.

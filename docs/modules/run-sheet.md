@@ -1,6 +1,7 @@
 ---
 module: run-sheet
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 3
 order: 6
@@ -374,6 +375,9 @@ among them: those are the open questions.
 
 ### Is this the right look for "Run next", and are these the right words? From the top: "Next" and the product's name; under it your settings, as "Starts at 1 · 30 s · late bids back to 10 s · Sudden Death off"; then the big button "Run next", and under it a smaller one, "Run next 3". Under the buttons one line says what goes on, as "On sale now: Seiko 5", "Next in 8 s: Seiko 5" or "Done: 3 of 3." Then the two products after the next, and a button "Change settings", which opens four boxes: "Starting bid", "Seconds", "Late bids back to" and "Sudden Death". An empty box means "As listed". While three are running, "Run next 3" reads "Stop after this one", and between two of them "Stop here". When a start fails, a red line across the top says what happened and what to do, as "Not started: an auction is running." or "Seiko 5 may have started, but the helper did not see it. Look at Whatnot's own screen before you press again."
 
+Decided: Yes, but with a dollar sign, as "Starts at $1", by the owner,
+  23 December 2026.
+
 Every other line, one for each thing that can go wrong, is under
 "Presentation".
 
@@ -395,6 +399,9 @@ Every other line, one for each thing that can go wrong, is under
 
 ### Which of your last settings should "Run next" use in place of what the product's own listing has? You set them once in the helper, and they hold for every product until you change them, also after a restart. What you set on Whatnot's own screen the helper does not see.
 
+Decided: All that you have filled in, the starting bid too, by the
+  owner, 23 December 2026.
+
 - All that you have filled in, the starting bid too (recommended): a
   box you leave empty stays as each product is listed, and at first
   all are empty. So you choose: fill in 1 and every product starts at
@@ -413,6 +420,8 @@ Every other line, one for each thing that can go wrong, is under
 
 ### When three products run one after the other, how long should the helper wait between them? The time counts from the end of one auction to the start of the next. You see the seconds count down, a press of "Run next" starts the next one at once, and "Stop here" ends it.
 
+Decided: 10 seconds, by the owner, 23 December 2026.
+
 - 10 seconds (recommended): time to put one watch down and take up the
   next. Whatnot's own word of who won has a moment to show.
 - 5 seconds: quicker, if the watches lie ready.
@@ -424,6 +433,8 @@ Every other line, one for each thing that can go wrong, is under
 - Decides: the owner
 
 ### When nobody bids on a product, what should "Run next" run after it? On Whatnot such a product stays on top of your list.
+
+Decided: The same one again, by the owner, 23 December 2026.
 
 - The one after it (recommended): the show moves on, and the product
   stays in your list. When all the others have had their turn, it

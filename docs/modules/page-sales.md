@@ -344,6 +344,8 @@ and in which words, is not among them: that is the open questions'.
 
 ### Are these the right words for when the helper cannot find your sales on Whatnot's page? "Off: the sales. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it." With another part off too, it reads "Off: the auction, the sales." and goes on in the same way. The line is the one you settled for the other parts, and only "the sales" is new.
 
+Decided: Yes, "the sales", by the owner, 23 December 2026.
+
 - Yes, "the sales" (recommended): short, like the chat and the
   auction, and true for buy-nows and givvys as well.
 - "who bought what": says more plainly what is missing, and is longer

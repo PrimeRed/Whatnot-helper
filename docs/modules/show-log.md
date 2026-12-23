@@ -1,6 +1,7 @@
 ---
 module: show-log
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 3
 order: 12
@@ -392,6 +393,9 @@ of file are not among them: those are the open questions'.
 
 ### Is this the right switch for the show log on the helper's screen, and are these the right words? It is a row above the chat: a switch that reads "Show log: off", or in green "Show log: on", and beside it a button "Past shows". When you turn it on, this opens under it first: "From now on the helper writes down each show: every chat line and who wrote it, who joined, what was on sale, who bought it and for how much. The chat and the sales that are on the page now are kept too. It is all kept in Chrome on this computer, and sent nowhere. Each show stays until you delete it under Past shows. Removing the helper from Chrome deletes them all." with the buttons "Turn on" and "Not now". Turning it off takes one press. With the same show open in two tabs, the second reads "Show log: on, in another tab". When something could not be written down, the switch reads "Show log: on, not writing", and a red line across the top says "The show log has no room left, so this show is not being written down. Press Past shows and delete a show you no longer need." or "The show log could not write something down. It tries again with what comes next, and the log shows where something is missing."
 
+Decided: Yes, this switch and these words, by the owner, 23 December
+  2026.
+
 The four other red lines, for a choice that could not be read or saved
 and a page that did not open, are under "Presentation".
 
@@ -412,6 +416,9 @@ and a page that did not open, are under "Presentation".
 
 ### Is it right that your past shows open in a tab of their own, and are these the right words there? They cannot be on the helper's screen, since that lies on Whatnot's page, and Whatnot's page must never be able to read your logs. The tab is headed "Past shows", and under that "Kept in Chrome on this computer until you delete them. Removing the helper from Chrome deletes them all." Each show reads like "23 December 2026 at 19:04, Vintage Seiko night. Last line at 21:40. 4,310 lines." with the buttons "Save as a file" and "Delete". "Delete" asks once: "Delete the log of this show? It cannot be brought back." with "Delete the log" and "Keep it". With none: "No shows yet. Turn on Show log on the helper's screen, and your next show is written down." When something fails: "The helper could not read your shows. Load this page again.", "Not saved: the helper could not read this show. Try again." or "Not deleted: something went wrong. Try again."
 
+Decided: Yes, a tab of its own and these words, by the owner, 23
+  December 2026.
+
 The few words left, as "No title" and "Saving", are under "Presentation".
 
 - Yes, a tab of its own and these words (recommended): the logs stay out
@@ -426,6 +433,9 @@ The few words left, as "No title" and "Saving", are under "Presentation".
 - Decides: the owner
 
 ### What kind of file should "Save as a file" give you? It holds the whole show, one line for each thing that happened, with your viewers' names in it.
+
+Decided: A table that opens in Excel or Google Sheets, by the owner, 23
+  December 2026.
 
 - A table that opens in Excel or Google Sheets (recommended): the columns
   are "Time", "What", "Name", "Words", "Item", "Number", "Price", "How"

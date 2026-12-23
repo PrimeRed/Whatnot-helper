@@ -237,6 +237,8 @@ the open questions.
 
 ### On Whatnot's own screen, when does a product leave the list of what is coming up in your show? The helper works out from that list which product is next, and your saved copies of Whatnot's page hold no words, so the builders cannot see whether a sold product still stands in it.
 
+Decided: When it sells, by the owner, 23 December 2026.
+
 - When it sells (recommended): it stays in the list while its
   auction runs, goes when it is sold, and stays if nobody bids. It
   is what the builders took for the test page, and one tap if it is
@@ -254,6 +256,9 @@ the open questions.
 - Decides: the owner
 
 ### When is that list of products on Whatnot's page? The helper can read it only while it is there. When it is not, the helper's notice reads after five seconds: "Off: the line-up. The helper cannot find what it needs for it on Whatnot's page. Use Whatnot's own screen for it."
+
+Decided: All the time, also before I go live, by the owner, 23 December
+  2026.
 
 - All the time, also before I go live (recommended): then the line
   shows only when something is wrong, and nothing needs to change.

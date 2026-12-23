@@ -29,13 +29,13 @@ again.
 | [`page-auction`](modules/page-auction.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-sales`](modules/page-sales.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-run`](modules/page-run.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`run-sheet`](modules/run-sheet.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`status-block`](modules/status-block.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`stop-all`](modules/stop-all.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `screen`, `run-sheet`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`run-sheet`](modules/run-sheet.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
+| [`status-block`](modules/status-block.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`stop-all`](modules/stop-all.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `screen`, `run-sheet`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`page-post`](modules/page-post.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`chat-box`](modules/chat-box.md) | feature | designed | 3 | `types`, `lifecycle`, `shell`, `screen`, `page-post`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`log-store`](modules/log-store.md) | background | designed | 3 | `types`, `router`, `shell` | 1 of 3 |
-| [`show-log`](modules/show-log.md) | feature | designed | 3 | `types`, `lifecycle`, `router`, `shell`, `store`, `log-store`, `screen`, `page-health`, `page-chat`, `page-auction`, `page-sales`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
+| [`chat-box`](modules/chat-box.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `screen`, `page-post`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`log-store`](modules/log-store.md) | background | approved | 3 | `types`, `router`, `shell` | 1 of 3 |
+| [`show-log`](modules/show-log.md) | feature | approved | 3 | `types`, `lifecycle`, `router`, `shell`, `store`, `log-store`, `screen`, `page-health`, `page-chat`, `page-auction`, `page-sales`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`try-run-next`](modules/try-run-next.md) | walkthrough | approved | 3 | `shell`, `fake-whatnot`, `fake-from-capture`, `screen`, `action-guard`, `page-lineup`, `page-auction`, `page-sales`, `page-run`, `run-sheet`, `status-block`, `stop-all`, `page-post`, `chat-box`, `log-store`, `show-log` | 1 of 2 |
 | [`buyers`](modules/buyers.md) | background | stub, to be looked over | 4 | `types`, `log-store`, `router` | 0 of 3 |
 | [`label-maker`](modules/label-maker.md) | library | stub | 4 | `types` | 0 of 2 |
