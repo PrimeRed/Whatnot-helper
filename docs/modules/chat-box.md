@@ -1,6 +1,7 @@
 ---
 module: chat-box
-state: designed
+state: approved
+approved: 2026-12-23
 kind: feature
 phase: 3
 order: 10
@@ -268,6 +269,8 @@ a line is on its way are not among them: those are the open questions'.
 ## 7. Open questions
 
 ### Is this the right box for writing in the chat, and are these the right words? It sits right under the chat, above the questions: one line to type in, with "Write in the chat" in it while it is empty, and beside it a button "Send", which reads "Sending" while your line is on its way. Enter sends too. When your line shows in Whatnot's chat, the box empties and you can type the next one. When it did not go, your words stay in the box, and a red line above it says why. For a line such as /raid: "Not sent: a line that begins with / is a command to Whatnot. Type it on Whatnot's own screen." When something is missing on Whatnot's page: "Not sent: the helper cannot find Whatnot's chat box. Write it on Whatnot's own screen." Or: "Not sent: the helper cannot read Whatnot's chat, so it could not see your line arrive. Write it on Whatnot's own screen." When you left words in Whatnot's own box: "Not sent: there are other words in the chat box on Whatnot's own screen. Send or clear them there, then press Enter here again." When it is too long, with a number that falls as you shorten it: "Not sent: 12 characters too long for Whatnot. Shorten it, then press Enter again." When another line is still on its way: "Not sent: the helper was still busy with another line. Press Enter again." After "Stop everything": "Not sent: you pressed "Stop everything". Press Enter again to send it." For any other hitch: "Not sent: it did not work this time. Press Enter again, or write it on Whatnot's own screen." And when the helper cannot tell: "This may have been sent, but the helper did not see it in the chat. Look there before you press Enter again." If you have gone to Whatnot's own screen before a line failed, a message there says: "Your chat line was not sent. It is still in the box on the helper's screen, with the reason." Or: "Your chat line may have been sent, but the helper did not see it in the chat. Look there before you send it again."
+
+Decided: Yes, this box and these words, by the owner, 23 December 2026.
 
 - Yes, this box and these words (recommended): you write where you
   read, and each line tells you what to do next. Nothing under your
