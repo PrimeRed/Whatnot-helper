@@ -294,6 +294,8 @@ Decided: F8, by the owner, 23 December 2026.
 
 ### After "Stop everything", how should things start again? This matters once givvy loops and timed posts are built. "Run next" and "Run next 3" always work at once, whatever you choose here.
 
+Decided: Each one by its own button, by the owner, 23 December 2026.
+
 - Each one by its own button (recommended): the stop turns every loop
   and timed post off, and you turn on again just the ones you want.
   Nothing starts that you did not press.
