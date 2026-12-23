@@ -1,6 +1,6 @@
 ---
 module: shell
-state: building
+state: built
 approved: 2026-12-22
 kind: extension
 phase: 1
@@ -15,7 +15,7 @@ slices:
   - {id: 1, kind: design, title: "the design of shell", size: S, state: landed}
   - {id: 2, kind: build, title: "the extension loads on the seller page and nowhere else", size: M, state: landed}
   - {id: 3, kind: build, title: "its tests hold under the helper's screen, and with any item on `store`'s list", size: S, state: landed}
-  - {id: 4, kind: build, title: "its tests hold with any kind on the door's list, and take what a later module adds to the manifest from one list", size: S, state: todo}
+  - {id: 4, kind: build, title: "its tests hold with any kind on the door's list, and take what a later module adds to the manifest from one list", size: S, state: landed}
 ---
 
 # shell: the extension itself, on Whatnot's seller page
@@ -150,7 +150,7 @@ type PagePart = (life: Life, show: URL) => void
 // The background part: called in its first turn, with every other module's entries and `store`'s `shut`.
 function startBackground(others: Omit<Table, 'shell.hello'>, shut: () => Promise<unknown>): Close
 
-// e2e/shell/added.ts, which slice 4 writes: what later modules add to the manifest.
+// e2e/shell/added.ts: what later modules add to the manifest.
 const added: readonly Added[]    // empty until the first of them
 type Added = {
   by: string                     // the module
@@ -210,7 +210,9 @@ type Loaded = {
   `pnpm -s manifest` lets through, and as its own line on `added`,
   with its module and its decision. `added` is this module's face,
   as the two lists are: the test of line 2 stays exact, and nobody
-  edits it. The first may be `log-store`'s `unlimitedStorage`
+  edits it. An entry that is there already, by the table or by
+  another module's line, gets no second line: the manifest has it
+  once. The first may be `log-store`'s `unlimitedStorage`
   ([its open question](log-store.md#7-open-questions)).
 - A unit test of another module needs nothing of this one: it calls
   its part with a life of `lifecycle`'s. An end-to-end test imports
@@ -252,22 +254,20 @@ the parts' list and its item on `store`'s (tried with a rough
   in the page after the reload, having seen one before it. It knows
   one by its shadow root: the fake has none.
 
-Two of them do not hold yet once another module adds a kind or a
-permission (tried with a rough kind of `log-store`'s and with
-`unlimitedStorage`; all the others held). Slice 4 puts them right,
-and changes tests alone:
+They hold as well, with no edit, once another module adds a kind or
+something to the manifest (tried with a rough kind of `log-store`'s
+and with `unlimitedStorage`, and without them):
 
 - The unit tests of line 10 hand `startBackground` the entries of
-  `store` and no other, which the type check refuses once the list in
-  `types` has a kind of another module's. They are to hold whatever
-  kinds are on it, with no edit when one is added: a cast in one
-  place does it (tried, with such a kind and without).
+  `store` for every other module's, by one cast: the type check wants
+  an entry of each kind on the list in `types`.
 - The end-to-end test of line 2 holds the whole manifest to
-  Behaviour's table. It is to stay as exact, with what `added` holds
-  on top: something in the manifest that is in neither fails it, and
-  so does a line of `added` that the manifest lacks. Two lines may add
-  to one list of the manifest. A test shows each, on a made-up manifest
-  and list.
+  Behaviour's table with what `added` holds on top. Something in the
+  manifest that is in neither fails it, and so does a line of `added`
+  that the manifest lacks, or one that sets a field of the table's
+  anew or one of the four lists whole. Two lines may add to one list of the manifest, or to the
+  addresses after `connect-src`, and the order there says nothing. A
+  test shows each, on a made-up manifest and list.
 
 1. Loaded in Chrome, it starts on Whatnot's seller live page and on no other page. A tab that opens `addresses.live` gets the mark `on`. A tab that opens `addresses.elsewhere`, or another address of the host, has the script's world and no mark. A tab at a page of another host, which a route of the test's answers, has no world of the script. From the script's world on the live screen, a line that the show adds at a `to` is found in the page. With `loaded` told a make that the test wrote, an element that this make alone holds is found there too. Proved by a test of each, in `e2e/shell/where-it-starts.spec.ts`.
 2. Its built manifest asks for whatnot.com alone (D14). The manifest that the build wrote is, row for row, as Behaviour's table has it. On Chromium, Whatnot's own world has no `chrome.runtime` to send by. A fetch of the background part to another address fails, and the fake's `refused` does not hold it, while a fetch of the helper's own manifest is answered. A socket of the background part to another address fails, and the background part gets Chrome's word that the policy stopped it: a `securitypolicyviolation` event that names `connect-src`. A fetch from the script's world to another host is found in `refused`. Proved by a test of each, in `e2e/shell/what-it-asks.spec.ts`.
@@ -335,7 +335,8 @@ what a person types or reads, and each can be undone later.
   `virtual/background-entrypoint`, which calls the background
   part's `main` in the first turn.
 - In `e2e/shell/`: `loaded.ts`, and what it drives Chrome with,
-  `background.ts` and `script.ts`.
+  `background.ts` and `script.ts`; `added.ts`, and what puts it on top
+  of the table, `manifest.ts`.
 - The shelf holds nothing for this module.
 
 ## 7. Open questions
@@ -383,15 +384,10 @@ Decided: It comes back by itself within seconds, by the owner, 22
 
 ## 8. Built
 
-Built on 2026-12-23, in two build slices after the design of
-2026-12-22 and two looks at it, the second set off by `screen`'s
-design. The second build slice, `shell` 3, changed tests alone. What
-they settled is in the sections above.
-
-**The look after `log-store` 1 (2026-12-23).** The design stands. Two
-tests stop that module, as it says, and slice 4 is added for them
-(Acceptance). One thing is otherwise than that design has it:
-`log-store` 2 itself asks for `unlimitedStorage` after a yes, by a line
-on `added`, and no slice here does.
-
+Built on 2026-12-23, in three build slices after the design of
+2026-12-22 and three looks at it. The second and the third, `shell` 3
+and 4, changed tests alone. What they settled is in the sections
+above. One thing is otherwise than `log-store`'s design has it: its
+slice 2 itself asks for `unlimitedStorage` after a yes, by a line on
+`added`, and no slice here does.
 affects: log-store
