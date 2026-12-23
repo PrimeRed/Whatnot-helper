@@ -121,3 +121,4 @@ decision or a fix. Only open lines stay.
 ## Defects
 
 Each line names its module: `- <module>: <what is wrong>`.
+- page-capture: `cleanCapture` in `tools/checks/rules.mjs`, whose patterns this module repeats, finds an address with no scheme, as `//real.example/a`, only where a letter or a digit stands right before it: its pattern begins with `\b`, so one after a quote or a space passes. `src/page-capture/clean.ts` repeats the pattern as it is. The scrubber's own lists let no such address through, so nothing leaks today; the second check is weaker than it looks. Both are to change together (D12, D19).

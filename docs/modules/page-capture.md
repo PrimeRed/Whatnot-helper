@@ -1,6 +1,6 @@
 ---
 module: page-capture
-state: approved
+state: building
 approved: 2026-12-22
 kind: page-reader
 phase: 1
@@ -13,7 +13,7 @@ done_check: "pnpm -s unit src/page-capture/ && pnpm -s e2e e2e/page-capture/"
 review: false
 slices:
   - {id: 1, kind: design, title: "the design of page-capture", size: S, state: landed}
-  - {id: 2, kind: build, title: "the scrubber: structure kept, every text replaced", size: M, state: todo}
+  - {id: 2, kind: build, title: "the scrubber: structure kept, every text replaced", size: M, state: landed}
   - {id: 3, kind: build, title: "the capture button and the saved file", size: S, state: todo}
 ---
 
@@ -46,10 +46,10 @@ copy is a word from the helper's own closed lists, or made up.
 | a text | a made-up text. White space alone is left out |
 | `script`, `style`, `link`, `meta`, `base`, `noscript`, `template`; a comment | left out, with all inside |
 | a picture: `img`, `canvas`, `video`, and what is not HTML, as `svg` | the element alone, with nothing inside |
-| kept as it is: `role`, `type`, `dir`, `contenteditable`, and the states `aria-hidden`, `-expanded`, `-selected`, `-checked`, `-pressed`, `-disabled`, `-busy`, `-modal`, `-atomic`, `-live`, `-haspopup`, `-current`, `-orientation` | the words of its value that are on that attribute's own list. With none, left out |
+| kept as it is: `role`, `type`, `dir`, `contenteditable`, and the states `aria-hidden`, `-expanded`, `-selected`, `-checked`, `-pressed`, `-disabled`, `-busy`, `-modal`, `-atomic`, `-live`, `-haspopup`, `-current`, `-orientation` | the words of its value that are on that attribute's own list, each once. With none, left out. An empty `contenteditable`, which says `true`, stays empty |
 | a flag: `hidden`, `disabled`, `checked`, `selected`, `readonly`, `required`, `multiple`, `open`, `inert` | the flag, with no value |
 | a small number: `tabindex`, `aria-level`, `colspan`, `rowspan` | a whole number of three digits at most, with a minus or without, or left out |
-| a label: `aria-label`, `-description`, `-placeholder`, `-roledescription`, `-valuetext`, `-valuenow`, `-valuemin`, `-valuemax`, `alt`, `title`, `placeholder`, `value`, `label` | the attribute, with a made-up text. An empty one stays empty |
+| a label: `aria-label`, `-description`, `-placeholder`, `-roledescription`, `-valuetext`, `-valuenow`, `-valuemin`, `-valuemax`, `alt`, `title`, `placeholder`, `value`, `label` | the attribute, with a made-up text. An empty one, or one of white space alone, stays empty |
 | `href` of an `a` or an `area` | `https://example.invalid/` |
 | `id` | a made-up one, `id-1`, `id-2` and so on, where something in the copy points to it. Otherwise left out |
 | a pointer: `for`, `list`, `form`, `headers`, `aria-labelledby`, `-describedby`, `-controls`, `-owns`, `-activedescendant`, `-details`, `-errormessage` | the made-up ids of what it finds, or left out |
@@ -84,7 +84,10 @@ page nests what HTML forbids, as a `div` in a `p` (tried).
 each `script` and `on…` attribute; `pictures`, each picture of the
 table; `ids`; `others`, every other attribute, element and comment
 left out; and `unread`, each `iframe` and shadow root, whose inside
-it did not read.
+it did not read. The inside of what is left out, as of an `svg`, is
+counted too: its scripts, addresses, ids and frames as such, and
+each other element, attribute and comment under `others`. A text in
+there is not counted, for none stands in its place.
 
 **The file.** `fileOf` puts the top before the lines, as one
 comment, and names the file (Presentation). It is plain text, all
@@ -147,8 +150,10 @@ the button and its line leave with the life.
 
 ## 3. Interface
 
-Its face is `src/page-capture/index.ts`. The build slices write it,
-and link each name here to its source.
+Its face is [src/page-capture/index.ts](../../src/page-capture/index.ts).
+`scrub`, `Copy` and `Took` are there, from
+[scrub.ts](../../src/page-capture/scrub.ts). The rest is slice 3's,
+which links each name here to its source.
 
 ```ts
 function capture(seat?: FindSeat): PagePart     // its line in shell's list of the page's parts: `capture()` until `screen` is on it
@@ -253,8 +258,9 @@ the button has `screen`'s seat.
 
 ## 5. Decisions
 
-Each was taken by a helper, at the design on 2026-12-22 or, the
-last, at a look on 2026-12-23, and each can be undone later. What a
+Each was taken by a helper, and each can be undone later: at the
+design on 2026-12-22 but for the last two, that of the button's seat
+at a look and that of the counts in slice 2, both on 2026-12-23. What a
 person reads, and where the button sits, is not among them: those
 the owner settled, under Open questions.
 
@@ -269,6 +275,7 @@ the owner settled, under Open questions.
 | Until `screen` is built, the button is in a box of this module's own. Taken, and kept, as the owner answered on 22 December 2026. | Phase 1 has no screen, and phase 2 is built on the copies. | No button before phase 2. |
 | Proved by unit tests and end to end, and the done-check runs both. `depends` gains `fake-whatnot`. Taken, and kept, as the owner answered on 22 December 2026. | A download, a real press and a form's stand-in fields are Chromium's alone (tried). | The unit tests alone, as the done-check stood. |
 | The button takes its seat from outside, and slice 3 builds it so. `screen` is not in `depends`, and no slice is added for the move. Taken, for review, on 2026-12-23. | `screen` stands on this module already, by way of `page-video` and `fake-from-capture`: naming it in `depends` closes a ring, in which the kit starts nothing (tried on its planner). Higher code hands in the place, as with `store`'s `shut` in [shell](shell.md#5-decisions). The move and the screen then land together, with no order to keep. | A slice of its own between `screen`'s 2 and 3, as `screen`'s design has it: with no `depends` to hold it, the kit hands it out as phase 2 starts, before there is a place to fill (tried). `screen` drawing the button: this module's words in two places. |
+| The counts take in what lies inside a part that is left out, by name alone, and a picture counts only where the copy has its place. Taken, for review, on 2026-12-23. | The file's top says what was taken out, and a drawing's inside was. A picture's line there says that its place is kept. | Counting a left-out part as one: the top would say less than was taken. |
 
 ## 6. Map
 
@@ -280,7 +287,11 @@ the owner settled, under Open questions.
 - [tools/checks/rules.mjs](../../tools/checks/rules.mjs):
   `cleanCapture`, whose four patterns `fileOf` repeats. No file in
   `src/` may import it, and no `.ts` file can: an end-to-end test
-  hands it the saved file in a `node` of its own (tried).
+  hands it the saved file in a `node` of its own (tried). The four
+  are repeated in [clean.ts](../../src/page-capture/clean.ts), which
+  `scrub` asks of each element's name.
+- [lists.ts](../../src/page-capture/lists.ts): the closed lists, a
+  row of the copy's table to each. A name or a word is added there.
 - [shell.md](shell.md): the list of the page's parts, the mark,
   `loaded` and its `inScript`. [lifecycle.md](lifecycle.md): a
   life, `after`, `atEnd`. [types.md](types.md): a result.
@@ -386,3 +397,19 @@ rest holds, read against `screen`'s design and what `shell` and
 `fake-whatnot` have built since.
 
 affects: screen
+
+**2, the scrubber (2026-12-23).** `scrub` and what it stands on. It
+reads the page once into plain data, in `read.ts`, which alone
+touches the page and asks the page's classes, not the element, for
+each thing; the made-up ids and the lines are made from that.
+Settled: a text's digits may have white space between them, and a
+sign goes before a number and `%`, `K`, `M` or `+` after; of two
+elements with one id a pointer finds the first; `for`, `list`,
+`form` and `aria-activedescendant` name one id, the other pointers,
+and an `output`'s `for`, a list; an attribute of another namespace
+is left out. Lines 1 to 5 are proved, in their order, by
+`words.test.ts`, `taken-out.test.ts`, `structure.test.ts`,
+`nothing-written.test.ts` and `reads-only.test.ts`. Tried by hand in
+the project's Chromium: a form whose fields are named as in line 8
+is copied whole, and the page stood still for 0.1 s at 15,000
+elements and 0.4 s at 90,000. One line went to `docs/QUEUE.md`.
