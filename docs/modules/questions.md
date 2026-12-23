@@ -259,6 +259,8 @@ presses is not among them: those are the open questions.
 
 ### Is this the right look for the questions, and are these the right words? Under the chat, one row on top: the name "Questions", a count such as "3 open", and at its right a button "Undo", which shows only once you have ticked a question. Under it the open questions, the oldest on top: at the left of each a square button with a check mark, then the viewer's name in bold and their words. A press of the check mark takes the question off the list: the ones below move up, and the count is one less. "Undo" puts the one you ticked last back where it stood, and pressed again, the one before. A new question comes at the foot, and the list never moves by itself. Six questions show at a time on a 1920 by 1080 monitor, and the list scrolls for the rest. A long question shows its first three lines, ending in "…", and the whole of it is in the chat above. A viewer who asks the same thing again in the same words, while it is still open, shows once. When none is open: "No open questions." While the helper cannot find Whatnot's chat: "The chat is off. No new question shows here until the helper finds Whatnot's chat again." A screen reader calls the list "Open questions" and the check mark "Answered".
 
+Decided: Yes, this look and these words, by the owner, 23 December 2026.
+
 - Yes, this look and these words (recommended): the question that
   has waited longest is on top, next to be answered. One press
   takes it off, the next one comes under your pointer, and "Undo"
