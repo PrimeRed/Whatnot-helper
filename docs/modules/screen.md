@@ -10,7 +10,7 @@ files: [src/screen/**, e2e/screen/**]
 sources: [docs/sources/idea.md, docs/sources/sketch-note.md, docs/sources/video-drag-note.md]
 connectors: []
 done_check: "pnpm -s unit src/screen/ && pnpm -s e2e e2e/screen/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of screen", size: S, state: landed}
   - {id: 2, kind: build, title: "the layout round the vertical video, with its places", size: M, state: todo}
@@ -42,13 +42,16 @@ It reads nothing of Whatnot's page, and changes nothing else in it.
 Each press goes from the one screen to the other at once, loading
 nothing. A held key's repeats are no presses, on the switch and
 `Swap sides` neither, and until it is let go those of the key that
-switched do not reach Whatnot's page (tried). The key with Ctrl,
-Alt, Shift or the Windows key is not this module's. To Whatnot's
-own: the placing of the video is ended first
-([page-video](page-video.md#2-behaviour)), then the helper's screen
-is taken down, and the focus is back where it was in Whatnot's page
-(tried). To the helper's: the screen is lifted, the video placed,
-and the focus is on the switch. What the features drew stays in
+switched reach neither Whatnot's page nor a box of the helper's
+(tried). The key with Ctrl, Alt, Shift or the Windows key is not
+this module's. To Whatnot's own: the placing of the video is ended
+first ([page-video](page-video.md#2-behaviour)), then the helper's
+screen is taken down, and the focus is back where it was in
+Whatnot's page (tried). To the helper's: the screen is lifted, the
+video placed, and the focus is back in the box to type in that had
+it at the key's press, or that a press of the switch took it from,
+the cursor where it was. With no such box, or with it gone, the
+focus is on the switch (all tried). What the features drew stays in
 their places, out of sight, and they go on. The key is heard on both
 screens, also while the seller types in a box, where it types
 nothing. Escape does not take the helper's screen down; should
@@ -72,7 +75,7 @@ the centre:
 | the notice | across the top | the window's width, and as high as its lines. With no line, nothing | the lines |
 | the video's place | the middle | 534 by 950: all the height under the notice, and 9:16 of it wide | the picture, which `page-video` lifts over it |
 | the actions' side | on the left to begin with | 693 wide | `status` across its top, 120 high; under it `run` in the half nearest the video, the outer half being for the places of later modules; the host's strip along its foot, 72 high |
-| the chat's side | on the right to begin with | 693 wide | `chat` in its upper two thirds, `questions` under it |
+| the chat's side | on the right to begin with | 693 wide | `questions` in its lowest third, `chat` in the rest, above it |
 | the box | the bottom left corner, on both screens | 56 high; 104 where its buttons need two rows | from the corner on: `stop`; `tools`; the switch; `Swap sides`, on the helper's screen alone |
 
 The two sides share what the video leaves, equally until the seller
@@ -135,13 +138,19 @@ root alone. A place has one filler: a second is answered `taken`.
 With no screen started, `fill` answers `none`. When the life ends
 the place is empty again, and its styles are gone. A place that
 nobody fills shows nothing. A module whose design needs a place adds
-its name to the list, with its area and its order there, in the
-slice that builds it.
+its name to the list, with its area, its order there and its part in
+lines 1, 3 and 6 of Acceptance, in the slice that builds it. The
+first is `write` of [chat-box](chat-box.md#3-interface), between
+`chat` and `questions`. It is as high as what it holds, and takes
+that from `chat` alone, so `questions` stays where it is. Where the
+side is too low even without `chat`, it scrolls within itself
+(tried).
 
 Whatnot's styles do not reach inside the shadow root, and the
 element itself is held against them (tried). Every place gets the
 shared look, colours, sizes and the focus ring, as custom
-properties that the source lists.
+properties that the source lists, the notice's red and grey among
+them.
 
 **The notice** holds lines, each plain text (D15), in two tones: a
 `fault`, and `news`. `page-health`'s line, which this module hears
@@ -171,9 +180,8 @@ the page, and Whatnot's page is as it was.
 - `page-capture`: its button and its two lines. Slice 3 hands them a
   seat, made of `fill` with `tools`, `notice` and `own`, where it
   puts `screen` on the list of the page's parts
-  ([page-capture](page-capture.md#2-behaviour)). Its box, in the same
-  corner, then never opens. Where `fill` gives no place it hands no
-  seat, and that box stands.
+  ([page-capture](page-capture.md#2-behaviour)). Where `fill` gives
+  no place it hands no seat, and that module's own box stands.
 - The parts that act on Whatnot's page beneath the helper's screen:
   a script's press reaches a control there, and a field takes no
   focus (tried, `docs/QUEUE.md`).
@@ -205,8 +213,7 @@ function theSwitch(page: Page): Locator      // the switch in sight, on whicheve
 - `PagePart` is `shell`'s; `Life` and `Stop` are `lifecycle`'s;
   `Result` and `PageEvent` are `types`'.
 - The video's place is no name on the list: this module hands it to
-  `page-video`'s `place` itself, in a part of its own life. The same
-  element is the handle by which the video is moved.
+  `page-video`'s `place` itself, in a part of its own life.
 - A filler's unit test starts the real `screen` with a life first,
   with stand-ins for what jsdom lacks: a dialog's lift, and `ask`.
 - The hands give Playwright's locators, and hold this module's
@@ -265,20 +272,17 @@ from a bundle in a world of its own, as
 that list, before `page-capture`'s line, and hands that one its seat
 in the same landing; it proves its lines through `shell`'s `loaded`.
 Slice 4 builds line 11, with line 8's fault for a move. Slice 2
-writes `helperScreen` and slice 3 `theSwitch`, and this module's own end-to-end tests find the screen
-and the switch by them. `shots.spec.ts` saves a picture of the
-helper's screen with each side, of it with two lines in the notice,
-of Whatnot's own screen with the box and, from slice 4, of the video
-dragged aside.
+writes `helperScreen` and slice 3 `theSwitch`, by which this
+module's own end-to-end tests find the two. `shots.spec.ts` saves a
+picture of the helper's screen with each side, of it with two lines
+in the notice, of Whatnot's own screen with the box and, from slice
+4, of the video dragged aside.
 
-Once `screen` is on the list, the helper's screen lies over the
-fake's live screen, and a click there does not reach the fake: a
-test presses the fake's own link by a script
-([shell](shell.md#3-interface)), as those of `shell` and
-`page-capture` do.
+Once `screen` is on the list, a test presses the fake's own link by
+a script ([shell](shell.md#3-interface)): a click does not reach it.
 
 1. On a 1920 by 1080 monitor in a normal Chrome window, everything fits with no scrolling and nothing covers the video. With the helper's screen showing: its box is the window's; neither it nor any area has more to scroll than it shows; each area is where the table of the layout has it and of its size, within a pixel, and no two overlap; the picture of the screen shows the fake's picture at nine points of the video's place, for 1080 by 1920 and 720 by 1280. The same in a window 1280 by 590 and 900 by 480, by the layout's rule. In each of the three, on both screens and after `Swap sides`, with a button 187 px wide that the test put into `stop`: it is 8 px from the window's left edge and foot, within a pixel, Capture is next to it, the box has two rows at most, none cut off, and the switch has the same box on both screens. With `stop` empty, Capture is at the corner. These clauses on the box are slice 3's. In a window 800 by 400 the screen scrolls, and each control is brought into sight by keys alone. Proved by a test of each.
-2. One press, or one key, goes to Whatnot's own screen, and one comes back. After a press of the switch on the helper's screen: the picture of the screen shows the fake's page, the `video` bears nothing of the helper's and has the box it had before any placing, the fake's own link takes a press, the switch reads as Presentation has it, `helperScreen` is out of sight, and `theSwitch` is the one switch in sight. After the next press the helper's screen is back, `helperScreen` in sight, with the video in its place. Through both the `video` hears no `pause`, and the fake is asked for no page. The key does the same from each screen, also with the cursor in the fake's chat box, where nothing is typed. The key held for ten repeats, and Enter held on the switch, switch once, and the fake's chat box, which has the focus back, hears none of the repeats; the key with Ctrl, Alt or Shift does nothing. While the helper's screen shows, a press at the point of the fake's link does nothing there, three Escapes change nothing, and the wheel does not move the fake's page. Proved by a test of each.
+2. One press, or one key, goes to Whatnot's own screen, and one comes back. After a press of the switch on the helper's screen: the picture of the screen shows the fake's page, the `video` bears nothing of the helper's and has the box it had before any placing, the fake's own link takes a press, the switch reads as Presentation has it, `helperScreen` is out of sight, and `theSwitch` is the one switch in sight. After the next press the helper's screen is back, `helperScreen` in sight, with the video in its place. Through both the `video` hears no `pause`, and the fake is asked for no page. The key does the same from each screen, also with the cursor in the fake's chat box, where nothing is typed. The key held for ten repeats, and Enter held on the switch, switch once, and the fake's chat box, which has the focus back, hears none of the repeats; the key with Ctrl, Alt or Shift does nothing. With the cursor within the words of a box that the test put into `chat`, the key pressed twice leaves the words and the cursor as they were, and so does a click on the switch and the key; with the switch held by Enter for the way back, that box has the focus and hears no repeat; with the box taken out meanwhile, the focus is on the switch: from slice 2's bundle. While the helper's screen shows, a press at the point of the fake's link does nothing there, three Escapes change nothing, and the wheel does not move the fake's page. Proved by a test of each.
 3. Every control is reached by keyboard alone, with focus that shows (D18). On the helper's screen, Tab reaches each button of the box and a button that the test put into each place, and no element of the fake's; Shift and Tab go back. Each shows a ring at least 3 px wide while it has the focus, and Enter and Space press it. On Whatnot's own screen, Tab reaches the box's buttons. The accessibility check finds nothing in the helper's element, on either screen. After a switch the focus is where Behaviour says. Proved by a test of each.
 4. Whatnot's own styles do not change how it looks, and its sizes are in px (L12). With a sheet that the test adds to the fake's page, which sets the root's font size to 10 px and to 30 px, gives every element a colour, a font, a border and a margin marked `!important`, and hides every `div`: each area's box, font size and colour are as without it. Styles handed to `fill` are among the shadow root's sheets and not the page's: by a unit test. `pnpm -s rules` holds the px. Proved by a test of each.
 5. Which side the actions sit on is the seller's choice, since it depends on their mouse hand. At first the actions are on the left. After a press of `Swap sides` each side is where the other was, and the box is where it was. Enter held on it swaps once. The side is as it was left after a reload, and after `again`. Where the save gives `failed` or `unanswered`, the sides swap all the same: by a unit test. Proved by a test of each.
@@ -293,26 +297,28 @@ test presses the fake's own link by a script
 
 Each was taken by a helper, at the design on 2026-12-23 or at a
 look since, and each can be undone later. What a person sees and
-presses is the owner's, under Open questions, but for the last six:
-the look for D23 took four, and the look after `stop-all` two.
+presses is the owner's, under Open questions, but for those marked
+"for review".
 
 | Decision | Why | What else was considered |
 |---|---|---|
-| The helper's screen is a dialog that Chrome lifts over the page, in the shadow root of one element at the page's root. Nothing in Whatnot's page is changed. Taken, and kept, as the owner answered on 23 December 2026. | Tried: while it is lifted, Whatnot's page takes no press and no Tab, is out of a screen reader's sight, and gets its focus back after. The video, lifted later, is drawn over it. A script's press still reaches a control beneath. The way back takes one thing down (D10). | An element fixed over the page: Tab walks on beneath it, unless Whatnot's own elements are marked, which its framework may undo (L1). Whatnot's page hidden by styles: a slip leaves a blank window. |
-| Escape does not close it, and a close by another hand is a switch. Taken, and kept, as the owner answered on 23 December 2026. | Tried: three Escapes changed nothing. An Escape meant for a feature's box must not change the screen in mid-sale (D1). | Escape as the way out. |
-| One box, in the bottom left corner of both screens, holds the switch, `stop` and `tools`. Taken, and kept, as the owner answered on 23 December 2026. | "Stop everything" is in sight at all times (D16), and the way back is in one spot. The owner chose that corner for Capture, as free of Whatnot's. | The box at the actions' foot: it moves with a swap, and may cover a control of Whatnot's. |
-| The notice takes room at the top only while it has a line. Taken, and kept, as the owner answered on 23 December 2026. | Nothing covers the video (D8), and a show without faults gives the line no room. | A row kept free all show long. A line over the picture. |
-| The places are a closed list, each with one filler, which brings its own styles. `run` is the half of the actions' side nearest the video. Taken, and kept, as the owner answered on 23 December 2026. | One module lays out (D8), and the type check refuses a name not listed. D8's "nearest the video" then holds by the layout, on either side. | Features that place themselves. A shadow root for each place: the shared look many times over. |
-| The side and the screen last shown are one item of `store`, saved at each change, and the side is swapped by a button on the screen. Taken, and kept, as the owner answered on 23 December 2026. | Line 5 is phase 2's, and `settings` comes in phase 5. A reload in mid-show comes back to the same screen (D1). | The side on the settings page alone. Nothing kept. |
-| Keys pressed in the helper's screen are stopped at its element, and the switch's key is heard at the window. Taken, and kept, as the owner answered on 23 December 2026. | Tried: a listener of the page's on its document then hears none, one set at the window to hear first still does, and the key is heard on both screens. A shortcut of Whatnot's must not fire from a box of the helper's. | Letting them through. |
-| Proved end to end and by unit tests; the done-check runs both; `depends` gains `types`, `store` and `fake-whatnot`. Slice 2 builds `notice` too, and the screen is first started by slice 3. Taken, and kept, as the owner answered on 23 December 2026. | Layout, focus and the lift are Chromium's alone (tried). `page-capture`'s seat needs `fill` and `notice`. D10 holds at every landing. | The end-to-end tests alone. A screen landed with no way back, or over the Capture button. |
-| `e2e/screen/hands.ts` gives any module's test the helper's screen and the switch. Taken, and kept, as the owner answered on 23 December 2026. | [try-quiet-chat](try-quiet-chat.md#5-decisions) presses the switch, and the owner may yet change its words: held in another module's test, a word would keep a slice of this one from landing. This module's tests use the hands, so one that finds nothing fails here first. | Each test finding them by role and name: the words in two places. |
-| The picture itself is the handle, with no grip drawn: 6 px before it moves, a double-click or Enter for the centre, 16 px to an arrow. Taken, for review, on 2026-12-23. | The owner's word is that the window itself can "be dragged". Tried in a lifted dialog under a lifted `video`: the place heard the press, the drag and the double-click, and the `video` neither paused nor heard a click. A press alone still does nothing, as the owner settled for the picture. It takes no width of the sides, and one handle serves mouse and keys (D18). | A grip or a bar at the video's edge: in sight, but thin to hit in mid-sale (D1), and a strip off both sides. |
-| Each side is 360 wide at least. Where the box's buttons need it they take two rows. Taken, for review, on 2026-12-23. | Tried: in a side 315 wide, the narrowest there is, the box's buttons took two rows, none cut off. No filler is built yet to measure by: one that needs more says so in its design, and the figure is one number. | A least width for each side: nothing yet to set it by. |
+| The helper's screen is a dialog that Chrome lifts over the page, in the shadow root of one element at the page's root. Nothing in Whatnot's page is changed. Taken, and kept, as the owner answered on 23 December 2026. | Tried: Whatnot's page is then out of a screen reader's sight too, and the video, lifted later, is drawn over it. The way back takes one thing down (D10). | An element fixed over the page: Tab walks on beneath it, unless Whatnot's own elements are marked, which its framework may undo (L1). Whatnot's page hidden by styles: a slip leaves it blank. |
+| Escape does not close it, and a close by another hand is a switch. Taken, and kept, as the owner answered on 23 December 2026. | An Escape meant for a feature's box must not change the screen in mid-sale (D1). | Escape as the way out. |
+| One box, in the bottom left corner of both screens, holds the switch, `stop` and `tools`. Taken, and kept, as the owner answered on 23 December 2026. | "Stop everything" is in sight at all times (D16), and the way back is in one spot. The owner chose that corner for Capture, as free of Whatnot's. | The box at the actions' foot: it moves with a swap. |
+| The notice takes room at the top only while it has a line. Taken, and kept, as the owner answered on 23 December 2026. | Nothing covers the video (D8). | A row kept free all show. A line over the picture. |
+| The places are a closed list, each with one filler, which brings its own styles. `run` is the half of the actions' side nearest the video. Taken, and kept, as the owner answered on 23 December 2026. | One module lays out (D8), and the type check refuses a name not listed. D8's "nearest the video" then holds by the layout, on either side. | Features that place themselves. |
+| The side and the screen last shown are one item of `store`, saved at each change, and the side is swapped by a button on the screen. Taken, and kept, as the owner answered on 23 December 2026. | `settings` comes in phase 5. A reload in mid-show comes back to the same screen (D1). | The side on the settings page alone. Nothing kept. |
+| Keys pressed in the helper's screen are stopped at its element, and the switch's key is heard at the window. Taken, and kept, as the owner answered on 23 December 2026. | A shortcut of Whatnot's must not fire from a box of the helper's. | Letting them through. |
+| Proved end to end and by unit tests; the done-check runs both; `depends` gains `types`, `store` and `fake-whatnot`. Slice 2 builds `notice` too, and the screen is first started by slice 3. Taken, and kept, as the owner answered on 23 December 2026. | Layout, focus and the lift are Chromium's alone (tried). `page-capture`'s seat needs `fill` and `notice`. D10 holds at every landing. | The end-to-end tests alone. A screen landed with no way back. |
+| `e2e/screen/hands.ts` gives any module's test the helper's screen and the switch. Taken, and kept, as the owner answered on 23 December 2026. | [try-quiet-chat](try-quiet-chat.md#5-decisions) presses the switch: its word, held in another module's test, would keep a slice that changes it from landing. | Each test finding them by role and name: the words in two places. |
+| The picture itself is the handle, with no grip drawn: 6 px before it moves, a double-click or Enter for the centre, 16 px to an arrow. Taken, for review, on 2026-12-23. | The owner's word is that the window itself can "be dragged". Tried: the place heard the press, the drag and the double-click, and the `video` neither paused nor heard a click. It takes no width of the sides, and one handle serves mouse and keys (D18). | A grip or a bar at the video's edge: thin to hit in mid-sale (D1), and a strip off both sides. |
+| Each side is 360 wide at least. Where the box's buttons need it they take two rows. Taken, for review, on 2026-12-23. | Tried: in a side 315 wide, the narrowest there is, two rows held them. A filler that needs more says so in its design. | A least width for each side. |
 | The actions' share is what is kept, and `Swap sides` takes each side's width along. Taken, for review, on 2026-12-23. | The seller made the chat or the actions wide, not the left or the right. A share fits any window. | The video's place in px: wrong in the next window. The video left where it is at a swap: the widths change owners. |
-| The handle is a separator with its share as its value, named as Presentation has it. Taken, for review, on 2026-12-23. | It is the role for what divides two areas and moves, and a screen reader then says how to move it. | A slider. The name `Video` alone: nothing would say that it moves. |
-| The box's order is `stop`, `tools`, the switch, `Swap sides`, and a second row goes above the first. The rows break alike on both screens. Taken, for review, on 2026-12-23. | [stop-all](stop-all.md#presentation) asks for it: the hand finds "Stop everything" in one spot without looking (D16). Tried: so it does in each window, with Capture in the lowest tenth, as [its line 9](page-capture.md#4-acceptance) asks, and the switch in one spot on both screens. `stop-all`'s first open question shows the owner this order. | The switch first and the second row below, as it was: in a smaller window "Stop everything" then stands elsewhere. Rows of its own on Whatnot's screen: the switch jumps at a press. |
-| A held key switches or swaps once, and its repeats are kept from Whatnot's page. The key with another held is not the switch's. Taken, for review, on 2026-12-23. | Tried: both F2 and Enter repeat while held, so the screens would flicker in mid-sale (D1), and an Enter held on the switch sent the draft in the page's box nine times, the focus being back there. Held back, none. `stop-all`'s key has the same rule. | Each repeat a press. |
+| The handle is a separator with its share as its value, named as Presentation has it. Taken, for review, on 2026-12-23. | It is the role for what divides two areas and moves. | A slider. |
+| The box's order is `stop`, `tools`, the switch, `Swap sides`, and a second row goes above the first. The rows break alike on both screens. Taken, for review, on 2026-12-23. | [stop-all](stop-all.md#presentation) asks for it: the hand finds "Stop everything" in one spot without looking (D16). Tried: so it does in each window, with Capture in the lowest tenth, as [its line 9](page-capture.md#4-acceptance) asks. | The switch first and the second row below: in a smaller window "Stop everything" then stands elsewhere. |
+| A held key switches or swaps once, and its repeats are kept from Whatnot's page. The key with another held is not the switch's. Taken, for review, on 2026-12-23. | Tried: the screens would flicker in mid-sale (D1), and an Enter held on the switch sent the draft in the page's box nine times, the focus being back there. Held back, none. | Each repeat a press. |
+| Back on the helper's screen, the cursor is in the box the seller was typing in; else the focus is on the switch. Taken, for review, on 2026-12-23. | `chat-box` keeps a half-written line through the switch. On the switch, the Enter meant to send it would leave the screen again. | Always the switch, as it was. The focus back on any control: a press by habit could then start an auction (D16). |
+| A place that grows with what it holds takes the room from `chat`. Taken, for review, on 2026-12-23. | Tried with `write` at its highest, in each window of line 1, on either side: `questions` stood still, and `chat` had 90 px left at the least. Only in the smallest, over the corner's box and under a notice at its highest, was the room 16 px short. | A share from each: what is under the hand moves. |
 
 ## 6. Map
 
@@ -333,7 +339,7 @@ the look for D23 took four, and the look after `stop-all` two.
   [content.ts](../../src/entrypoints/content.ts), a sensitive path;
   `scrub` and its `own`.
 - [try-quiet-chat.md](try-quiet-chat.md): the walkthrough that the
-  hands are for.
+  hands are for. [chat-box.md](chat-box.md): the place `write`.
 - [fake-whatnot.md](fake-whatnot.md): the live screen, `remove` and
   `restore`, the two addresses.
 - [eslint.config.js](../../eslint.config.js): what `src/screen/`
@@ -448,25 +454,22 @@ Decided: Stay, and say so, by the owner, 23 December 2026.
 ## 8. Built
 
 **1, the design of screen (2026-12-23).** What the doc gives as
-tried, but for what the looks below tried, was tried outside the
-repository, in Chromium 159, on a made-up page with the hostile
-styles of line 4.
+tried was tried outside the repository in Chromium 159, here on a
+made-up page with the hostile styles of line 4.
 
 affects: page-capture
 
-**The looks since (2026-12-23).** After `try-quiet-chat` 1:
-`hands.ts`. After `page-capture`'s: its seat, from slice 3, and the
-video's moving (D23), tried on the built helper and the fake with a
-rough `screen` and a rough lift of the video, but for a drag under a
-line in the notice. After `store` 3: its one face is enough, tried
-on the built helper with `screen.look` on its list.
+**The looks since (2026-12-23).** `hands.ts`; `page-capture`'s seat;
+the video's moving (D23), tried on the built helper with a rough
+`screen`, but for a drag under a line in the notice.
 
 affects: shell, page-capture, store
 
-**The look after stop-all 1 (2026-12-23).** The last two decisions.
-Tried in Chromium 159 on a throwaway box, 16 px text and buttons 40
-px high, 8 px apart, in the windows of line 1, in one 1280 by 720
-and in a side 360 wide. Not tried: the real `screen`, and the font
-of the owner's computer.
+**The look after stop-all 1 (2026-12-23).** The box's order and the
+held key, tried on a rough box. Not tried: the font of the
+owner's computer.
 
 affects: try-quiet-chat
+
+**The look after chat-box 1 (2026-12-23).** The last two decisions,
+tried on a rough lifted screen. Not tried: the real `screen`.
