@@ -1,0 +1,103 @@
+/* The page's look, in px. Each class goes by a word here, and by a
+   made-up name on the page: `names` swaps them. */
+body {
+  margin: 0;
+  background: #f2f3f5;
+  color: #1b1f23;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 16px;
+  background: #fff;
+}
+
+.top-link {
+  margin-right: auto;
+}
+
+.screen {
+  display: grid;
+  grid-template: auto auto 1fr auto / 280px 360px minmax(280px, 1fr);
+  grid-template-areas: 'head video chat' 'auction video chat' 'lineup video chat' 'foot foot foot';
+  gap: 16px;
+  padding: 16px;
+}
+
+.part {
+  padding: 12px;
+  background: #fff;
+}
+
+.head {
+  grid-area: head;
+}
+
+.video {
+  grid-area: video;
+}
+
+.chat {
+  grid-area: chat;
+}
+
+.auction {
+  grid-area: auction;
+}
+
+.lineup {
+  grid-area: lineup;
+}
+
+.foot {
+  grid-area: foot;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.words {
+  margin: 4px 0;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+}
+
+.lines {
+  height: 480px;
+  overflow-y: auto;
+}
+
+.line {
+  margin: 0;
+  padding: 4px 0;
+}
+
+.who {
+  margin-right: 8px;
+  font-weight: 600;
+}
+
+.entry {
+  display: flex;
+  gap: 8px;
+}
+
+.box {
+  flex: 1;
+}
+
+.waiting {
+  margin: 0;
+  padding-left: 20px;
+}

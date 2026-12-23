@@ -1,6 +1,6 @@
 ---
 module: fake-whatnot
-state: approved
+state: building
 approved: 2026-12-22
 kind: fake
 phase: 1
@@ -13,7 +13,7 @@ done_check: "pnpm -s e2e e2e/fake-whatnot/"
 review: false
 slices:
   - {id: 1, kind: design, title: "the design of fake-whatnot", size: S, state: landed}
-  - {id: 2, kind: build, title: "a hand-made seller page and its server for tests", size: M, state: todo}
+  - {id: 2, kind: build, title: "a hand-made seller page and its server for tests", size: M, state: landed}
   - {id: 3, kind: build, title: "the show's script: chat, joins and an auction on a clock", size: M, state: todo}
   - {id: 4, kind: build, title: "a saved copy's make drawn, with the show played into it", size: M, state: todo}
 ---
@@ -134,7 +134,7 @@ reload and a move: a part until its `restore`, new names for good.
 | Told | The page then |
 |---|---|
 | `rename` | Every class name and id is another, and what points to an id follows it. Nothing else differs. Each call gives a next set of names, the same in every run |
-| `remove` a part | The part is not in the page. The show goes on without it |
+| `remove` a part | The part is not in the page, whatever `remake` is told. The show goes on without it |
 | `remake` a part of words: `head`, `chat`, `auction` or `lineup` | Its words are there in the same order, in other elements: each a plain `div` or `span` with no role, no label and no attribute but its class, all one level deeper, and no box to type in. What the show adds comes in the same make |
 | `restore` a part | It is as the page first made it, with the show where it stands |
 
@@ -165,12 +165,13 @@ and no word that stood in a label.
 
 ## 3. Interface
 
-Its face is `fakes/whatnot/index.ts`, which the next slice writes,
-and the build links each name here to its source. An end-to-end
-test imports it by its path, and nothing in `src/` may.
+Its face is [fakes/whatnot/index.ts](../../fakes/whatnot/index.ts).
+An end-to-end test imports it by its path, and nothing in `src/`
+may. Slice 3 adds `show`, `now`, `to` and the rest of `standard`,
+which has its start alone; slice 4 adds `make`.
 
 ```ts
-const addresses: { live: string; elsewhere: string }   // made up: put right here alone
+const addresses: { live: string; elsewhere: string }   // made up
 const nowhere: { server: string }     // for the browser's `proxy` setting: it leads nowhere
 const planted: { email: string; token: string }
 const standard: Show
@@ -214,17 +215,15 @@ type Happening = { at: number } & (
 
 Each line is proved by end-to-end tests in `e2e/fake-whatnot/`, run
 in Playwright's own Chromium with no extension loaded, behind
-`nowhere`; the build names each test's file. Lines 1 to 4 are the
-page's: slice 2 builds them, with the page as the show's start has
-it. Lines 5 to 8 are the show's, and slice 3's. Line 9 is slice 4's,
-on makes that its tests write. What needs an
-extension was tried by hand (Built, entry 1), and is proved where
-`shell` first loads one in a test.
+`nowhere`. Lines 1 to 4 are proved, with the page as the show's
+start has it. Lines 5 to 8 are slice 3's. Line 9 is slice 4's, on
+makes that its tests write. What needs an extension was tried by
+hand (Built, entry 1), and is proved where `shell` first loads one.
 
-1. A test can open it at a whatnot.com address without the network. In a browser whose only way out is `nowhere`, with the fake attached: a tab that opens `addresses.live` gets the fake's page at that address, as a secure page of `https://www.whatnot.com`, with its style, its script and its pictures. An ask for anything else at that host gets 404. An ask for another host, for `whatnot.com` without `www`, or by plain `http`, fails, and `refused` gives its address; with no such ask, `refused` is empty after the page has opened. A route set after `attach` answers in the fake's place. A second `attach` to the context throws. Without the fake, the same tab opens nothing. Proved by a test of each.
-2. It has the live screen and another, and moves between them without a reload. `addresses.live` draws the five parts. `addresses.elsewhere`, and any other address at the host that a tab opens, draws none of them. A press of the link in the page's top, Back and Forward each change the address and the screen while the fake is asked for nothing. The parts drawn on the way back are other elements, and those from before are in no page. A reload draws its address's screen. Proved by a test of each.
-3. The live screen is a page worth saving a copy of. Each of the five parts holds what its line of the table says, as the show's start has it, and the chat's box takes typing. The picture plays: its `video` is not paused, has not ended, and its time moves on, at 1080 by 1920, and at 720 by 1280 where `attach` was told so. Each thing that Behaviour says a saved copy must not keep is there at least once, both of `planted` as words and in an attribute. Proved by a test of each.
-4. It can be told to change its structure (L1). After `rename`, `remove`, `remake` and `restore` the page is as the table of changes says, and for the rest as it was: its roles, labels, words and nesting after a `rename`, with each label still finding its control, and its other parts after a `remove`. A second `rename` gives a third set of names, and two runs give the same sets. Each holds when told before the tab opens and when told while it is open, with no reload, and a reload keeps it. Proved by a test of each.
+1. A test can open it at a whatnot.com address without the network. In a browser whose only way out is `nowhere`, with the fake attached: a tab that opens `addresses.live` gets the fake's page at that address, as a secure page of `https://www.whatnot.com`, with its style, its script and its pictures. An ask for anything else at that host gets 404. An ask for another host, for `whatnot.com` without `www`, or by plain `http`, fails, and `refused` gives its address; with no such ask, `refused` is empty after the page has opened. A route set after `attach` answers in the fake's place. A second `attach` to the context throws. Without the fake, the same tab opens nothing. Proved by a test of each, in `opening.spec.ts`.
+2. It has the live screen and another, and moves between them without a reload. `addresses.live` draws the five parts. `addresses.elsewhere`, and any other address at the host that a tab opens, draws none of them. A press of the link in the page's top, Back and Forward each change the address and the screen while the fake is asked for nothing. The parts drawn on the way back are other elements, and those from before are in no page. A reload draws its address's screen. Proved by a test of each, in `screens.spec.ts`.
+3. The live screen is a page worth saving a copy of. Each of the five parts holds what its line of the table says, as the show's start has it, and the chat's box takes typing. The picture plays: its `video` is not paused, has not ended, and its time moves on, at 1080 by 1920, and at 720 by 1280 where `attach` was told so. Each thing that Behaviour says a saved copy must not keep is there at least once, both of `planted` as words and in an attribute. Proved by a test of each, in `live-screen.spec.ts`.
+4. It can be told to change its structure (L1). After `rename`, `remove`, `remake` and `restore` the page is as the table of changes says, and for the rest as it was: its roles, labels, words and nesting after a `rename`, with each label still finding its control, and its other parts after a `remove`. A second `rename` gives a third set of names, and two runs give the same sets. Each holds when told before the tab opens and when told while it is open, with no reload, and a reload keeps it. Proved by a test of each, in `changes.spec.ts`.
 5. It plays the same show every time, driven by the test's clock alone. After `to`, every happening up to and at that time is on the page, in order, and `now` gives that time. A tab moved to a time in one step and a tab moved there in many show the same page, element for element. Through a whole show the page calls for no timer, no frame and no time, counted by the test. With no `to`, the page is the show's start. A `to` back in time throws and changes nothing. A reload shows the page as it was, and so does a move to the other screen and back; a `to` while on the other screen, or before the tab opens, shows when the live screen is next drawn. Proved by a test of each.
 6. The standard show has chat lines, "joined" lines, questions and an auction that starts, counts down and sells. Moved through the times of its table, the page shows each row, and the line of markup shows as its own characters and adds no element. In the first auction the time left reads 30 at 0:20, one less at each second, and 1 at 0:49; each bid shows as the top bid with its bidder; at 0:50 the part says that the item sold, to whom and for how much, the chat names the winner, and two products wait; at 0:55 nothing is on sale. The second ends unsold at 1:25, and its product still waits. The number watching is the show's own and one more for each join so far. `standard` holds, as data, every name and every word the page shows of it, and each `say` that asks is marked; of the messages, two of those alone hold a question mark. Proved by a test of each; how a message begins, by `questions`' line 1.
 7. A test can give a show of its own. With `attach` given one, the page shows that show's start and plays its happenings. 500 lines at one same time are all in the chat, in the list's order, after one `to`. `attach` refuses a show that cannot happen, and names the happening, for each of the five ways Behaviour lists, a bid at the very time its auction ends among them. A start at that time is taken, and the winner's notice stands above that time's lines. Proved by a test of each.
@@ -250,6 +249,7 @@ undone later.
 | Proved end to end alone, and the done-check stays. The face gives `nowhere`. Taken, and kept, as the owner answered on 22 December 2026. | It lies outside `src/`, where alone unit tests are looked for. One proxy setting, said once, for every test that must reach nothing real (L5). | Unit tests of the show's data: the runner's settings would have to change, which are a coder's (D19). |
 | Given a make, the fake draws it and adds only class names: no link, nothing planted. A kind that the make lacks is drawn as on the hand-made page, marked as a guess. Taken, and kept, as the owner answered on 23 December 2026. | `fake-from-capture` leaves the drawing here, and its line 1 lets the page hold no more than a copy never keeps. No copy shows an item just sold, and a show with a sale must play; the mark keeps a reader off the guess (L1). | A show refused where its kind lacks. Nothing drawn there: a show poorer in silence. |
 | Of the standard show's three questions, one alone has no mark. Taken, and kept, as the owner answered on 23 December 2026. | `questions`' line 1 names one such, whichever rule the owner chooses. | Two without. |
+| The page's script is TypeScript, made plain as it is served, by the compiler the project has. Taken, for review, on 2026-12-23. | Lint and the type check hold it, and nothing is built first. | Plain JavaScript: no check reads it. |
 
 ## 6. Map
 
@@ -268,6 +268,9 @@ undone later.
   [page-capture.md](page-capture.md): the first to use it.
   [fake-from-capture.md](fake-from-capture.md): the make, and how
   it is drawn.
+- [attach.ts](../../fakes/whatnot/attach.ts): what is answered, and
+  what is kept for a tab. [page/](../../fakes/whatnot/page/main.ts):
+  the page's files; one put there is served.
 - The shelf holds nothing for this module.
 
 ## 7. Open questions
@@ -282,10 +285,11 @@ outside the repository, on Chromium 159 with Playwright 1.63.0,
 behind a proxy that led nowhere. A throwaway extension's script saw
 500 lines that one step added, and its asks passed the route.
 
-**The look after fake-from-capture 1 (2026-12-22).** For the make
-that it leaves the fake to draw: "A make", `make` in the face,
-line 9, the tenth decision, slice 4; the eighth lost a clause.
+**The looks after fake-from-capture 1 and questions 1.** "A make",
+line 9 and slice 4; the standard show's questions.
 
-**The look after questions 1 (2026-12-23).** Its line 1 holds the
-standard show to its rule: the row on the messages, line 6, the
-last decision.
+**2, the page and its server (2026-12-23).** Lines 1 to 4.
+`addresses.live` has the shape the owner gave in `shell`'s first
+open question. The page's pictures stand in its top alone, so that
+a move asks for none. What looks private stands under the parts, in
+none of them.
