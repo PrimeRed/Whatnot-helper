@@ -20,14 +20,14 @@ again.
 | [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | built | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 2 of 2 |
 | [`screen`](modules/screen.md) | screen | built | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 4 of 4 |
-| [`page-chat`](modules/page-chat.md) | page-reader | parked | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`page-chat`](modules/page-chat.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | approved | 3 | `types`, `lifecycle` | 1 of 2 |
 | [`page-lineup`](modules/page-lineup.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 4 |
 | [`page-auction`](modules/page-auction.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 4 |
-| [`page-sales`](modules/page-sales.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 4 |
+| [`page-sales`](modules/page-sales.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 4 |
 | [`page-run`](modules/page-run.md) | page-actor | approved | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`run-sheet`](modules/run-sheet.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`status-block`](modules/status-block.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
@@ -76,22 +76,16 @@ again.
 
 ## Now
 
-Nothing is ready. `tools/nisse/nisse status` says what each module waits
-for.
+`page-chat` 2: reading the lines and telling their kinds (build, M).
 
 ## Next
 
-Nothing.
+`quiet-chat` 2: the chat, the joins left out, the switch (build, M),
+once that has landed.
 
 ## Parked
 
-- `page-chat`: The chat reader is built and works by your answer: a join
-  is a line that reads exactly "joined 👋". But the practice page that
-  the builders test on still writes joins as "joined", without the hand,
-  and the plan says the practice page is to be put right as well. May
-  the chat reader go in before that is done?. It holds back
-  `quiet-chat`, `questions`, `try-quiet-chat`, `page-post`, `show-log`,
-  `polls`, `quiz`.
+None.
 
 ## The shelf
 
