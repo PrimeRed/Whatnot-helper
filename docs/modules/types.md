@@ -10,7 +10,7 @@ files: [src/types/**, e2e/types/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/types/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of types", size: S, state: landed}
   - {id: 2, kind: build, title: "the result, the messages and the events", size: S, state: landed}
@@ -55,9 +55,9 @@ answered or told.
 something, by two kinds: `store.read` and `store.save`. The slice
 that opens an item of `store` to the outside adds to those two lines
 and puts no new kind on the list; what it adds is in
-[store.md](store.md#3-interface). Until the first item is open,
-`store.read` asks for a name of which there is none, written
-`never`: the type check then lets nobody write that ask.
+[store.md](store.md#3-interface). A value that both lines hold is
+named once above the list, for them alone, and is not exported:
+`screen.look`, the first item opened, went in that way.
 
 **The events.** This module gives the shape alone. Which events a
 page reader gives out is that reader's own design, written once
@@ -188,7 +188,9 @@ be undone later.
   promise, says who may send each ask, and names the door's own
   reasons.
 - [store.md](store.md): answers two of the asks, says what a slice
-  that opens an item adds to them, and keeps plain data alone.
+  that opens an item adds to them, and keeps plain data alone. For
+  this module two parts of it are enough: "From outside the
+  background part" and Interface.
 - [secrets.md](secrets.md): seals and opens a `Secret`.
 - [RULES.md](../RULES.md) and
   [eslint.config.js](../../eslint.config.js): the lint rules that
@@ -214,4 +216,5 @@ None.
 
 Built on 2026-12-23, in one build slice after the design of
 2026-12-16. What both settled is in the sections above. Looked over
-on 2026-12-23, after `store` put its two kinds on the list.
+on 2026-12-23, after `store` put its two kinds on the list, and on
+2026-12-24, after `screen` opened the first item in them.
