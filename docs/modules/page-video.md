@@ -10,7 +10,7 @@ files: [src/page-video/**, e2e/page-video/**]
 sources: [docs/sources/sketch-note.md]
 connectors: []
 done_check: "pnpm -s unit src/page-video/ && pnpm -s e2e e2e/page-video/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of page-video", size: S, state: landed}
   - {id: 2, kind: build, title: "finding the video and placing it", size: M, state: todo}
@@ -29,10 +29,13 @@ words of its own, keeps nothing and sends nothing.
 
 **The place** is an element of the helper's own that `screen` hands
 it: where the picture is to show. **The picture** is the one `video`
-element of Whatnot's page, known by its name alone. With no `video`
-in the page, and with two, there is none: nothing here picks one
-(L1). The first open question asks whether the picture alone is
-what should show.
+element of Whatnot's page that has a picture: whose own width and
+height, as Chrome gives them, are not 0. Whatnot's page holds two
+`video`s, and a copy does not say which of them plays (Decisions).
+One without a picture counts for nothing. With no `video` that has
+one, and with two that have, there is none: nothing here picks one
+(L1). The first open question asks whether the picture alone is what
+should show.
 
 **A placing** is one call of `place`, and stands for as long as its
 life does. It sets a need for the part `video` with
@@ -42,8 +45,13 @@ picture and says when it is lost and when it is back.
 | The picture | On the page | `hear` is told |
 |---|---|---|
 | is not found | Nothing of this module's. After five seconds of that, `page-health`'s line names the video (Presentation) | not placed |
-| is found once | Lifted into the place, as below | placed, with the picture's own width and height |
+| is found once | Lifted into the place, as below | placed, with the picture's own width and height, neither of them 0 |
 | is lost, or becomes another element | The placing of the old element is undone, first. A new one is lifted as soon as it is found: within a second, with no reload | not placed, then placed |
+
+A `video` that stays in the page and gets its picture, or loses it,
+as when Whatnot's player empties it, does so with no word of the page:
+it is found, or lost, within a second. One whose stream has ended
+keeps its last picture, and its place (tried).
 
 **Lifted** means that Chrome draws the `video` above everything on
 the page, the helper's screen among it, with its box the place's
@@ -118,10 +126,10 @@ and opens no second player. It touches no sound.
   (D8). When to place and when to give way: `screen`'s (D10).
 - The line, its words and its five seconds: `page-health`'s. Where
   it shows: `screen`'s.
-- A picture that Whatnot plays inside a frame, or a page with more
-  than one `video`: nothing is found, and the part is off. The
-  outline says so before slice 2 builds (line 6): a design's to
-  mend.
+- A picture that Whatnot plays inside a frame, or two `video`s that
+  have a picture at one time, as a guest's beside the seller's may be:
+  nothing is found, and the part is off. A design's to mend, once a
+  show has it.
 - Cards on the stream's picture: `video-cards`, through OBS.
 
 ## 3. Interface
@@ -148,9 +156,10 @@ type Video = PageEvent<'video', { placed: boolean; wide: number; high: number }>
   on that list, and calls `place` with a part of its own life.
 - Its part with `page-health` is `video`, which that list has
   already. The finder gives, under the name `picture`, every `video`
-  of the page it is handed.
+  of the page it is handed that has a picture.
 - A unit test of another module that calls `place` uses the real
-  module, and gives a stand-in for the lift, which jsdom lacks.
+  module, and gives stand-ins for the lift, which jsdom lacks, and for
+  the picture's sizes, which are always 0 there.
 
 ## Presentation
 
@@ -165,9 +174,10 @@ picture yet.
 
 ## 4. Acceptance
 
-Lines 1 to 5 are proved end to end in `e2e/page-video/`, in
+Lines 1 to 6 are proved end to end in `e2e/page-video/`, in
 Playwright's own Chromium with no extension loaded, behind
-`nowhere`, on the fake's live screen. No part of the helper calls
+`nowhere`, on the fake's live screen, which line 6 has drawn from
+the project's own make. No part of the helper calls
 `place` before `screen` is built, so the test does: it has Vite
 bundle a small file of its own that imports `@/page-video` and
 `@/lifecycle`, and runs the bundle in a world of its own, as an
@@ -186,28 +196,28 @@ first calls `place` (`docs/QUEUE.md`).
 2. The picture is Whatnot's own player, moved: it keeps playing, and nothing of the helper's is drawn over it. From before the placing to after it the `video` is the same element, the same child of the same parent; an observer of the test's own on the page's root, for elements, attributes and texts, sees the two attributes set on it and nothing else; and the page's own world sees one sheet more. The `video` hears no `pause` and no `emptied`, is not paused, and its time moves on. With an element of the test's laid over the place at the highest `z-index`, the picture of the screen still shows the fake's picture at the nine points. A press in the place is heard by the place and not by the `video`. Proved by a test of each.
 3. Back on Whatnot's own screen, the video is where Whatnot had it. After the function that `place` gave back is called: the `video` bears the attributes it bore before and no other, the page's own world has the sheets it had, the `video`'s box is the box it had before the placing, to the pixel, and it plays on with no `pause` heard. The same after the life has ended. After the fake's move to the other screen nothing of the module's is on the page, and back on the live screen a new placing lifts the new `video`. Proved by a test of each.
 4. It holds the place. With the window made 1280 by 720, with the place made narrower, and with the place moved and not resized: the `video`'s box is the place's again, to the pixel, which the test waits to see. After the test moves the `video` to another parent in the page, after it ends the lift from the page's own world, and after it takes the `popover` attribute away there: the `video` is lifted again, at the place's box, which the test waits to see. Proved by a test of each.
-5. When the video cannot be found it places nothing, and it comes back without a reload. After the fake's `remove` of the video: `hear` is told not placed. After `restore`: the new `video` is lifted and plays, `hear` is told placed, and the fake was asked for no page. With a second `video` put into the page: `hear` is told not placed, and neither bears an attribute of the helper's. A `video` that bears a `popover` of the page's own is left as it is. A `video` with a width in its own `style` is lifted all the same; one whose `style` holds a width marked `!important` is not, and bears nothing of the helper's after. Proved by a test of each.
-6. It finds the video of Whatnot's real page. Slice 2 first reads `fakes/captured/outline.txt`, and its entry under Built says how many `video` elements Whatnot's page holds, where, and how many frames a copy left unread. With exactly one it builds, and an end-to-end test, with the project's own make handed to the fake, sees that `video` lifted and playing. With none, with more than one, or with no outline, it builds nothing and reports the slice blocked: which `video` is the picture is then a design's to say. That it is so on a real show is the owner's try that ends phase 2. By hand.
-7. It tells what stands, as plain data. With one `video` in the page, `hear` is called within `place`, placed, with the picture's sizes; with none, not placed, with 0 and 0. When the picture's size changes, `hear` is told the new one. With no `video`, `health` hears the part `video` off once the clock has moved five seconds. When the `video` is taken out and another put in, `hear` is told not placed, then placed, and the old element bears nothing of the helper's before the new one is lifted. What `hear` is handed comes back the same from a structured clone. Proved by a test of each.
+5. When the video cannot be found it places nothing, and it comes back without a reload. After the fake's `remove` of the video: `hear` is told not placed. After `restore`: the new `video` is lifted and plays, `hear` is told placed, and the fake was asked for no page. With a second `video` put into the page: nothing changes while it has no picture; once it plays the fake's picture too, `hear` is told not placed, and neither bears an attribute of the helper's. After the one `video` is emptied, by its stream taken from it: the same; and once it has the stream again it is lifted again. After the stream's tracks are stopped the `video` stays lifted, and `hear` is told nothing. A `video` that bears a `popover` of the page's own is left as it is. A `video` with a width in its own `style` is lifted all the same; one whose `style` holds a width marked `!important` is not, and bears nothing of the helper's after. Proved by a test of each.
+6. It finds the video of Whatnot's real page. On the fake drawn from the project's own make, which holds Whatnot's two `video`s and plays the picture in the first: that one is lifted and playing, and the other bears nothing of the helper's. With the picture taken from the first and played in the second, the second is lifted and playing, and the first bears nothing. Proved by a test of each. That it is so on a real show is the owner's try that ends phase 2. By hand.
+7. It tells what stands, as plain data. With one `video` that has a picture, `hear` is called within `place`, placed, with the picture's sizes; with no `video`, and with one whose sizes are 0, not placed, with 0 and 0. When the picture's size changes, `hear` is told the new one; when it comes to be 0, not placed, within a second and never placed with a 0. A `video` that gets its sizes with no change of the page is lifted within a second. With no `video`, `health` hears the part `video` off once the clock has moved five seconds. When the `video` is taken out and another put in, `hear` is told not placed, then placed, and the old element bears nothing of the helper's before the new one is lifted. What `hear` is handed comes back the same from a structured clone. Proved by a test of each.
 8. A lift that does not hold is undone, and said. Where the stand-in refuses the lift, and where the box it gives is not the place's: the `video` bears neither attribute, the page has no sheet of the helper's, `hear` is told not placed, `whole` says no for `video`, the error reaches the `error` event of the script's own world, once, and `health` hears the part off at five seconds. The same for a `video` that bears a `popover` of the page's own, which keeps it. Where a lift that has ended is refused when made again: neither attribute, no sheet, `hear` is told not placed, and the error reaches that event, once. A second `place` while one stands is answered `taken` and changes nothing; after the first has ended, a new one is placed. On a life that is over `place` sets nothing and calls nothing. Proved by a test of each.
 9. It leaves with its life, and leaves nothing. After the function it gave back is called, and after the life has ended: the `video` bears neither attribute, the page has no sheet of the helper's, `hear` is not called again though the page changes and the clock moves a minute, no finder is called, and nothing of the module's is set in `lifecycle`. Proved by a test of each.
 
 ## 5. Decisions
 
-Each was taken by the helper that designed the module, on
-2026-12-23, and each can be undone later. What the place shows of
-Whatnot's player, that a press on the picture does nothing, and
-what is said where the page has no picture, are not among them:
-those are the open questions.
+Each was taken by a helper, at the design on 2026-12-23 or at a look
+where the row gives another day, and each can be undone later. What
+the place shows of Whatnot's player, that a press on the picture does
+nothing, and what is said where the page has no picture, are not
+among them: those are the open questions.
 
 | Decision | Why | What else was considered |
 |---|---|---|
 | The `video` is lifted into Chrome's top layer where it stands, and never leaves its place in Whatnot's page. Taken, and kept, as the owner answered on 23 December 2026. | Tried: lifted, it played on with no `pause`, lay above an element at the highest `z-index`, and a page drawn by React made it anew and took it out with no error. The top layer is above every `z-index` and outside whatever clips or shifts its parents, of which no builder knows anything (L5). Chrome has it since version 114. | Moving the element into the helper's screen: it played on, and the page went blank with an uncaught error when React next took it out, or put an element before it (tried, D10). Fixed in place at a high `z-index`: inside a parent that clips and shifts, it was drawn under the helper's screen at all nine points (tried). A second `video` fed from the first: a copy of the picture, which the Purpose rules out. |
 | Its box and fit come from one sheet of the helper's, which the page adopts, for the marked element alone. Nothing is written into its `style`. Taken, and kept, as the owner answered on 23 December 2026. | Tried: the page's framework drew the `video` again with another width in its `style`, and the box held. Undoing is two attributes and one sheet, with no value of Whatnot's to remember and put back. The sheet adds no element to Whatnot's page. | Its `style` written with each value marked `!important`: the framework's next write of a value takes ours away. A `style` element: one more element in a page that is not ours. |
-| The picture is the page's one `video`, known by its name. Taken, and kept, as the owner answered on 23 December 2026. | An element's name is the anchor least likely to change (L1), a copy keeps it, and nothing else is known of the page before the copies (D12). Two that fit are none: `page-health`'s rule. | Telling the stream's `video` from another by its shape, its size or whether it plays: guesses, and a seller's picture need not be upright. |
+| The picture is the page's one `video` that has a picture. Taken, for review, on 2026-12-24, in place of "the page's one `video`, known by its name", which the owner had kept. | Each of the owner's eleven copies holds [two](../../fakes/captured/outline.txt): one with `aria-hidden`, a picture and canvases beside it, under what Whatnot draws over the picture; and after that one with a label, beside an `audio`. A copy keeps neither a picture nor a size, so none says which one plays. That a `video` has a picture is what a seller sees of it, and no guess about Whatnot's page; whichever of the two it is, it is found, also after Whatnot changes its attributes (L1). Two that fit are none: `page-health`'s rule, and its line tells the seller. | The one with `aria-hidden`, by its place under what Whatnot draws, as the fake's map takes it: likely, but should it be the other, an empty box is lifted and nothing says so. That one where both have a picture: a guess about what the other is, which the owner's try can settle. Shape, size on the page, or whether it plays: a seller's picture need not be upright, and a paused one is still the picture. |
 | `screen` hands the place, the picture fills it whole, and `hear` gives the picture's own size. Taken, and kept, as the owner answered on 23 December 2026. | One module lays out (D8): this one makes no shape of its own, and line 1 holds for any picture, a wide one too. By the size `screen` can tell that a picture is there, and its shape. | A 9:16 box made here: two modules laying out one screen. |
 | A lift that does not hold is undone and thrown from `each`. One placing stands at a time. Taken, and kept, as the owner answered on 23 December 2026. | It is `page-health`'s one way to a part that is off, with its line (L18): a picture left under the helper's screen would be the silent break (L1). Two placings of one element would each undo the other's. | Leaving it lifted wrongly. The later call taking the picture over. |
-| Proved on Chromium by tests of its own, with no extension; the done-check runs them, and `depends` gains `fake-whatnot` and `fake-from-capture`. Taken, and kept, as the owner answered on 23 December 2026. | jsdom has no layout, no top layer and no playing picture (tried), and lines 1 to 3 are those. Vite, on the list (D19), bundled a module with its imports in 0.2 s, and it ran in a world of its own (tried). The outline is read before the build, so that it is not built on a guess, and a later copy that loses the `video` fails this module's own test (L1). | Unit tests alone, and Chromium left to `screen`: a module called built with its three first lines unproved. A part of the test's own on `shell`'s list. |
+| Proved on Chromium by tests of its own, with no extension; the done-check runs them, and `depends` gains `fake-whatnot` and `fake-from-capture`. Taken, and kept, as the owner answered on 23 December 2026. | jsdom has no layout, no top layer and no playing picture (tried), and lines 1 to 3 are those. Vite, on the list (D19), bundled a module with its imports in 0.2 s, and it ran in a world of its own (tried). The project's own make holds Whatnot's `video`s as the copies show them, so that it is not built on a guess, and a later copy that loses them fails this module's own test (L1). | Unit tests alone, and Chromium left to `screen`: a module called built with its three first lines unproved. A part of the test's own on `shell`'s list. |
 
 ## 6. Map
 
@@ -227,7 +237,9 @@ those are the open questions.
 - [fake-whatnot.md](fake-whatnot.md): the `video` part, `picture`,
   `remove` and `restore`, the two screens, a make, `nowhere`.
   [fake-from-capture.md](fake-from-capture.md): "The outline", and
-  `fakes/captured/make.json`.
+  `fakes/captured/make.json`;
+  [outline.txt](../../fakes/captured/outline.txt) shows the two
+  `video`s where they stand.
   [page-capture.md](page-capture.md): what a copy keeps of a
   `video`, and that it leaves out both of this module's attributes.
 - [eslint.config.js](../../eslint.config.js): what a `page-*` module
@@ -307,3 +319,17 @@ hold what the design added. `depends` gained `fake-whatnot` and
 `fake-from-capture`, and the done-check the end-to-end tests. Two
 lines left `docs/QUEUE.md`, taken in here, two there were put
 right, and three went there.
+
+**The look after `fake-from-capture` 2 (2026-12-24).** The design took
+Whatnot's page to hold one `video`, and it holds two, so slice 2 could
+not have been built. The picture is now the one that has a picture
+(Behaviour, Decisions), with lines 5, 6 and 7 to match, and slice 2 no
+longer waits for the outline. Each copy left two parts unread: one is a
+hidden `iframe` at the page's end, and which the other is no copy says.
+Tried on Chromium 159 and 153, on the project's own make: of the two
+`video`s the first alone had a size; lifted, it stood at the place's
+box and played on; the second, given the same stream, had the same size;
+a `video` whose stream was taken from it read 0 at once, and had its
+size again with the stream back; and one whose stream's tracks were
+stopped kept its size. The rest of the design stands. One line
+left `docs/QUEUE.md`, taken in here, and two went there.
