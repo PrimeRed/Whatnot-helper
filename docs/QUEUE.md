@@ -170,6 +170,12 @@ decision or a fix. Only open lines stay.
   flagged look cost only 1.41 dollars. The analyst proposed it at the
   close of run 99, and the owner said yes on 24 December 2026: a change
   to the process, made through adapt.
+- have the kit check the size of the docs before the full check and
+  state the cap in bytes (its KB is 1000), since 3 slices ran into the
+  cap on a doc, and one of them took five rounds of cuts and one more
+  finish to fit. The analyst proposed it at the close of run 99, and the
+  owner said yes on 24 December 2026: a change to the process, made
+  through adapt.
 
 ## Defects
 
