@@ -36,7 +36,7 @@ again.
 | [`chat-box`](modules/chat-box.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `screen`, `page-post`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`log-store`](modules/log-store.md) | background | approved | 3 | `types`, `router`, `shell` | 1 of 3 |
 | [`show-log`](modules/show-log.md) | feature | approved, to be looked over | 3 | `types`, `lifecycle`, `router`, `shell`, `store`, `log-store`, `screen`, `page-health`, `page-chat`, `page-auction`, `page-sales`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`try-run-next`](modules/try-run-next.md) | walkthrough | approved, to be looked over | 3 | `shell`, `fake-whatnot`, `fake-from-capture`, `screen`, `action-guard`, `page-lineup`, `page-auction`, `page-sales`, `page-run`, `run-sheet`, `status-block`, `stop-all`, `page-post`, `chat-box`, `log-store`, `show-log` | 1 of 2 |
+| [`try-run-next`](modules/try-run-next.md) | walkthrough | approved | 3 | `shell`, `fake-whatnot`, `fake-from-capture`, `screen`, `action-guard`, `page-lineup`, `page-auction`, `page-sales`, `page-run`, `run-sheet`, `status-block`, `stop-all`, `page-post`, `chat-box`, `log-store`, `show-log` | 1 of 2 |
 | [`buyers`](modules/buyers.md) | background | stub, to be looked over | 4 | `types`, `log-store`, `router` | 0 of 3 |
 | [`label-maker`](modules/label-maker.md) | library | stub | 4 | `types` | 0 of 2 |
 | [`print-helper`](modules/print-helper.md) | program | stub, to be looked over | 4 | `types` | 0 of 3 |
@@ -76,12 +76,12 @@ again.
 
 ## Now
 
-`try-run-next` look: the look over its design, which another slice's
-work affected (design, S).
+Nothing is ready. `tools/nisse/nisse status` says what each module waits
+for.
 
 ## Next
 
-Nothing more is ready after that.
+Nothing.
 
 ## Parked
 
