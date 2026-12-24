@@ -10,7 +10,7 @@ files: [src/page-auction/**, e2e/page-auction/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-auction/ && pnpm -s e2e e2e/page-auction/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of page-auction", size: S, state: landed}
   - {id: 2, kind: build, title: "reading the running auction", size: S, state: todo}
