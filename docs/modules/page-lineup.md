@@ -1,6 +1,7 @@
 ---
 module: page-lineup
-state: designed
+state: approved
+approved: 2026-12-24
 kind: page-reader
 phase: 3
 order: 2
@@ -274,6 +275,13 @@ Decided: All the time, also before I go live, by the owner, 23 December
 - Decides: the owner
 
 ### How does one product read in that list, from its first word to its last? The helper gives your products by their names, and has to know which of the words in a row is the name.
+
+Decided: The name first, then the smaller things: how many are left, as
+  "915 Available", then a line of description, then the price, as
+  "Starting price: $2", then the button "Product Actions". The price
+  line is not always there: it is gone while an auction runs. Every row
+  under the tab "Auction" is a product to auction; buy-now products have
+  a tab of their own, by the owner, 24 December 2026.
 
 - The name first, then the smaller things, as a price or how many
   are left (recommended): every row is a product to auction, and
