@@ -176,6 +176,8 @@ decision or a fix. Only open lines stay.
   finish to fit. The analyst proposed it at the close of run 99, and the
   owner said yes on 24 December 2026: a change to the process, made
   through adapt.
+- page-sales: Two sales that stood before the reader looked could be told as new ones, and later print labels nobody wants. The second review of its look of 24 December 2026 found it, and pull request 115 was merged before the fix was in; the owner said yes to closing it. For `docs/modules/page-sales.md`, Behaviour and acceptance lines 1, 8 and 9, before slice 2 is built: where the auction's place is first seen after `read`, the sale that it shows is `stood`, not `came`; and where the list is empty when it is first seen, `stood` waits one second and takes in the rows that come in it.
+- The kit's `next` says `land` while the helper is still in its turn after `finish`, once the checks are green. Pull request 115 was merged so while its helper was mending what a second review had found, and the second `finish` found the branch gone. `next` could wait until the helper is idle: the kit's, through adapt.
 
 ## Defects
 
