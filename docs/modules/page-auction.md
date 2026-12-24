@@ -307,6 +307,13 @@ Decided: The item has a number too: "$5 As Seen" in the list reads "$5
 
 ### When an auction ends, what does Whatnot show in that place? The helper says whether the item sold, and for how much, only when Whatnot's page says so there. It never works it out from the clock, since a late bid may add time.
 
+Decided: Only a sale shows in words. When it sells: "<buyer> won!" above
+  the item, the item with its number, the price, "Bids: 1", no time, and
+  a button "Unpin Product" underneath. When nobody bids: no word says
+  that it did not sell. The time and the number after the name go, and
+  the name, the description, the price and how many are left, as "642
+  Available", stand there, by the owner, 24 December 2026.
+
 - Both ends show for a few seconds (recommended): that it sold and
   for how much, or that nobody bid, and the two look different. It is
   what the builders took for the test page.
