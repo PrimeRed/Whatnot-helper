@@ -1,6 +1,6 @@
 ---
 module: page-chat
-state: approved
+state: parked
 approved: 2026-12-23
 kind: page-reader
 phase: 2
@@ -275,6 +275,20 @@ Decided: The chat is there before I go live, by the owner, 23 December
   show. Should Whatnot change its page so that the helper never
   finds the chat, you see an empty chat and no word why.
 - Blocks the build: no
+- Can be undone: yes
+- Decides: the owner
+
+### The chat reader is built and works by your answer: a join is a line that reads exactly "joined 👋". But the practice page that the builders test on still writes joins as "joined", without the hand, and the plan says the practice page is to be put right as well. May the chat reader go in before that is done?
+
+- Yes, put it in now, and the practice page right after (recommended):
+  until then the reader's own tests play each join as a line that reads
+  "joined 👋", which is how you say Whatnot shows it. Nothing you see on
+  a show depends on the order, and the next parts can go on.
+- No, put the practice page right first: the reader waits, finished,
+  until the practice page writes "joined 👋" by itself. Its tests then
+  need no stand-in for a join, but the quiet chat and the questions list
+  wait too.
+- Blocks the build: yes
 - Can be undone: yes
 - Decides: the owner
 

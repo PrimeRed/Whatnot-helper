@@ -20,7 +20,7 @@ again.
 | [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | approved, to be looked over | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`screen`](modules/screen.md) | screen | approved | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 4 |
-| [`page-chat`](modules/page-chat.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`page-chat`](modules/page-chat.md) | page-reader | parked | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
@@ -76,16 +76,23 @@ again.
 
 ## Now
 
-`page-chat` 2: reading the lines and telling their kinds (build, M).
+`page-video` look: the look over its design, which another slice's work
+affected (design, S).
 
 ## Next
 
-`page-video` look: the look over its design, which another slice's work
-affected (design, S), once that has landed.
+`page-video` 2: finding the video and placing it (build, M), once that
+has landed.
 
 ## Parked
 
-None.
+- `page-chat`: The chat reader is built and works by your answer: a join
+  is a line that reads exactly "joined 👋". But the practice page that
+  the builders test on still writes joins as "joined", without the hand,
+  and the plan says the practice page is to be put right as well. May
+  the chat reader go in before that is done?. It holds back
+  `quiet-chat`, `questions`, `try-quiet-chat`, `page-post`, `show-log`,
+  `polls`, `quiz`.
 
 ## The shelf
 
