@@ -13,14 +13,18 @@ export type Layout = {
   readonly root: ShadowRoot;
   readonly dialog: HTMLDialogElement;
   readonly notice: HTMLElement;
+  /** All under the notice: the two sides, the video's place between them and the box. */
+  readonly areas: HTMLElement;
   /** Where the picture is to show. */
   readonly video: HTMLElement;
+  /** What fills that place, and hears the seller take hold of the picture. */
+  readonly handle: HTMLElement;
   /** The switch between the two screens. */
   readonly turn: HTMLButtonElement;
   readonly swap: HTMLButtonElement;
   readonly places: Readonly<Record<Place, HTMLElement>>;
   /** Puts the two sides where these say. */
-  put(sides: Sides): void;
+  readonly put: (sides: Sides) => void;
   /** Draws the notice and the box on the helper's screen, or in the corner of Whatnot's own. */
   readonly drawOn: (screen: 'helper' | 'whatnot') => void;
 };
@@ -52,6 +56,17 @@ function buttonOf(className: string): HTMLButtonElement {
   return button;
 }
 
+/** The picture as a handle: what divides the two sides, and moves. */
+function handleOf(): HTMLElement {
+  const handle = document.createElement('div');
+  handle.className = 'handle';
+  handle.tabIndex = 0;
+  handle.setAttribute('role', 'separator');
+  handle.setAttribute('aria-orientation', 'vertical');
+  handle.setAttribute('aria-label', 'Video. The left and right arrows move it, Enter centres it.');
+  return handle;
+}
+
 export function layOut(): Layout {
   const places = Object.fromEntries(PLACES.map((place) => [place, emptyPlace(place)])) as Record<Place, HTMLElement>;
   const turn = buttonOf('turn');
@@ -61,7 +76,8 @@ export function layOut(): Layout {
   const notice = areaOf('Notice', 'notice');
   // There before it has a line: a screen reader says what comes into it.
   notice.setAttribute('aria-live', 'polite');
-  const video = areaOf('Video', 'video');
+  const handle = handleOf();
+  const video = areaOf('Video', 'video', handle);
   const box = areaOf('Helper', 'box', boxOf('row', places.stop, places.tools, turn, swap));
   // The box comes after them: in the order in which Tab goes through all.
   const areas = boxOf(
@@ -109,13 +125,16 @@ export function layOut(): Layout {
     root,
     dialog,
     notice,
+    areas,
     video,
+    handle,
     turn,
     swap,
     places,
     put({ actions, share }) {
       areas.dataset.actions = actions;
       areas.style.setProperty('--share', String(share));
+      handle.setAttribute('aria-valuenow', String(Math.round(share * 100)));
       // The box takes the foot of whichever side is on the left.
       box.style.setProperty('--left', String(actions === 'left' ? share : 1 - share));
     },

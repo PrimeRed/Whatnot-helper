@@ -4,7 +4,7 @@
 import { expect, type Page } from '@playwright/test';
 import { addresses } from '../../fakes/whatnot/index';
 import { helperScreen, theSwitch } from './hands';
-import { area, boxOf, corner, helpersOwn, swapSides, videoStands } from './with-screen';
+import { area, boxOf, corner, drag, helpersOwn, swapSides, videoStands } from './with-screen';
 import { expectHelper, follow, openLive, test } from './with-helper';
 
 const captureOf = (page: Page) => page.getByRole('button', { name: 'Capture', exact: true });
@@ -40,6 +40,25 @@ test('5. the side is as it was left after a reload, and after a restart', async 
   const page = await openLive(next);
   await expectHelper(page);
   expect(await actionsAreLeft(page)).toBe(false);
+  await next.close();
+});
+
+test('11. the video stands where it was left after a reload, and after a restart', async ({ helper, live }) => {
+  const { left } = await boxOf(area(live, 'Video'));
+  await drag(live, 200);
+  const stands = async (page: Page) => {
+    await expect.poll(async () => Math.abs((await boxOf(area(page, 'Video'))).left - left - 200)).toBeLessThanOrEqual(1);
+    expect(await videoStands(page)).toBe(true);
+  };
+  await stands(live);
+  await expect.poll(() => helper.inBackground("chrome.storage.local.get('item:screen.look').then((all) => all['item:screen.look']?.value?.share ?? 0)")).toBeGreaterThan(0.6);
+  await live.reload();
+  await expectHelper(live);
+  await stands(live);
+  const next = await helper.again();
+  const page = await openLive(next);
+  await expectHelper(page);
+  await stands(page);
   await next.close();
 });
 

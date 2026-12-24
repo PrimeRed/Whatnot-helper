@@ -3,7 +3,7 @@
 // own it is reached by keys, and has the notice above it.
 import { expect, type Page } from '@playwright/test';
 import { helperScreen, theSwitch } from './hands';
-import { area, type Box, boxOf, corner, cornerButton, faultsOf, fillAll, near, swapSides, test as trial } from './with-screen';
+import { area, type Box, boxOf, corner, cornerButton, drag, faultsOf, fillAll, near, swapSides, test as trial } from './with-screen';
 import { expectHelper, linkOf, test } from './with-helper';
 
 const captureOf = (page: Page) => page.getByRole('button', { name: 'Capture', exact: true });
@@ -21,8 +21,13 @@ const putStop = (page: Page) => captureOf(page).evaluate((button) => {
 const whole = ({ left, top, width, height }: Box, box: Box): boolean =>
   left >= box.left && top >= box.top && left + width <= box.left + box.width && top + height <= box.top + box.height;
 
-for (const [wide, high] of [[1920, 950], [1280, 590], [900, 480]] as const) {
-  test(`1. in a window ${String(wide)} by ${String(high)} the box is in one spot on both screens and after a swap`, async ({ live }) => {
+// How far the video is dragged first, and how wide the left side then is.
+const [CENTRED, ASIDE] = [['1. ', 0], ['11. with the video as far to the left as it goes, ', -2000]] as const;
+for (const [wide, high, [name, by], side] of [
+  [1920, 950, CENTRED, 693], [1280, 590, CENTRED, 474], [900, 480, CENTRED, 315],
+  [1920, 950, ASIDE, 360], [1280, 590, ASIDE, 360], [900, 480, ASIDE, 315],
+] as const) {
+  test(`${name}in a window ${String(wide)} by ${String(high)} the box is in one spot on both screens and after a swap`, async ({ live }) => {
     await live.setViewportSize({ width: wide, height: high });
     await expectHelper(live);
     const atCorner = await boxOf(captureOf(live));
@@ -42,8 +47,11 @@ for (const [wide, high] of [[1920, 950], [1280, 590], [900, 480]] as const) {
       spots.push(turn);
     };
     // With the actions on the one side, and then on the other.
-    for (const side of ['Actions', 'Chat'] as const) {
-      expect((await boxOf(area(live, side))).left).toBe(0);
+    for (const onLeft of ['Actions', 'Chat'] as const) {
+      await drag(live, by);
+      const { left, width } = await boxOf(area(live, onLeft));
+      expect(left).toBe(0);
+      expect(Math.abs(width - side)).toBeLessThanOrEqual(1);
       await look([await boxOf(swapSides(live))]);
       await live.keyboard.press('F2');
       await expect(helperScreen(live)).toBeHidden();

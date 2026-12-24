@@ -17,6 +17,8 @@ export type Trial = {
   unsay(line: string): void;
   /** From now on a save is answered as done. Without it there is no one to answer. */
   keeps(): void;
+  /** What was saved since then, in order. */
+  saves(): unknown[];
   /** Ends the part's life. */
   end(): void;
 };
@@ -32,6 +34,7 @@ function aLife(): { life: Life; end: Stop } {
 
 const fillers = new Map<Place, Stop>();
 const said = new Map<string, Stop>();
+const saved: unknown[] = [];
 
 /** Fills a place with what `make` makes in the filler's life. */
 function fillWith(place: Place, make: (life: Life) => HTMLElement, styles?: string): string {
@@ -69,8 +72,13 @@ const trial: Trial = {
   },
   unsay: (line) => said.get(line)?.(),
   keeps() {
-    Object.assign(globalThis, { chrome: { runtime: { sendMessage: () => Promise.resolve({ ok: true, value: null }) } } });
+    const sendMessage = (asked: Record<string, unknown>) => {
+      saved.push(asked['screen.look']);
+      return Promise.resolve({ ok: true, value: null });
+    };
+    Object.assign(globalThis, { chrome: { runtime: { sendMessage } } });
   },
+  saves: () => saved,
   end: () => undefined,
 };
 Object.assign(globalThis, { trial });

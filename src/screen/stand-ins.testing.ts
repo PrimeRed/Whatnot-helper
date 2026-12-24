@@ -1,6 +1,7 @@
 // What the tests of this module share: a stage with a life, the fake
 // clock and the errors of the script's own world, and stand-ins for
-// what jsdom lacks: a dialog's lift, and the background part's answers.
+// what jsdom lacks: a dialog's lift, the boxes that Chrome lays out, and
+// the background part's answers.
 // It is this module's own: no other may import it.
 import { afterEach, beforeEach, expect, vi } from 'vitest';
 import { type Life, start, type Stop } from '@/lifecycle';
@@ -39,6 +40,25 @@ function standInForDialog(): void {
   });
 }
 
+// The window of these tests: the video is 500 px of it wide, and the
+// least that a side gets is 360, as styles.ts has it.
+const WINDOW_PX = 1500;
+const VIDEO_PX = 500;
+const LEAST_PX = 360;
+
+/** Has the areas and the video's place lie as Chrome lays them out. */
+function standInForBoxes(): void {
+  Object.assign(HTMLElement.prototype, { setPointerCapture: () => undefined });
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function boxOf(this: HTMLElement) {
+    if (this.matches('.areas')) return new DOMRect(0, 0, WINDOW_PX, 900);
+    const areas = this.closest<HTMLElement>('.areas');
+    if (!areas || !this.matches('.video')) return new DOMRect();
+    const free = WINDOW_PX - VIDEO_PX;
+    const actions = Math.min(Math.max(free * Number(areas.style.getPropertyValue('--share')), LEAST_PX), free - LEAST_PX);
+    return new DOMRect(areas.dataset.actions === 'left' ? actions : free - actions, 0, VIDEO_PX, 900);
+  });
+}
+
 /** An empty page and the fake clock for each test. An error no test asked for fails it. */
 export function useStage(): Stage {
   let seen: unknown[] = [];
@@ -64,6 +84,7 @@ export function useStage(): Stage {
   beforeEach(() => {
     vi.useFakeTimers();
     standInForDialog();
+    standInForBoxes();
     document.body.replaceChildren();
     stage.answers = { read: { ok: true, value: looks('left') }, save: DONE };
     stage.asked = [];
@@ -152,4 +173,23 @@ export function pressKey(held: KeyboardEventInit = {}): void {
   const how = { key: 'F2', code: 'F2', bubbles: true, ...held };
   document.body.dispatchEvent(new KeyboardEvent('keydown', how));
   document.body.dispatchEvent(new KeyboardEvent('keyup', how));
+}
+
+function handle(): HTMLElement {
+  const found = inside().querySelector<HTMLElement>('[role="separator"]');
+  if (!found) throw new Error('no handle');
+  return found;
+}
+/** Where the middle of the video's place is. The window's own is at 750. */
+export function middle(): number {
+  const { left, width } = area('Video').getBoundingClientRect();
+  return left + width / 2;
+}
+/** What the mouse does on the video's place. */
+export function mouse(type: string, clientX: number, how: PointerEventInit = {}): void {
+  handle().dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, clientX, ...how }));
+}
+/** Presses a key, or lets it go, with the focus on the video's place. */
+export function keyOnVideo(type: 'keydown' | 'keyup', key: string, how: KeyboardEventInit = {}): void {
+  handle().dispatchEvent(new KeyboardEvent(type, { key, code: key, bubbles: true, cancelable: true, ...how }));
 }

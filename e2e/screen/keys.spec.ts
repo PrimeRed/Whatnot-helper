@@ -4,16 +4,19 @@ import { expect, type Locator } from '@playwright/test';
 import { helperScreen, theSwitch } from './hands';
 import { area, boxOf, buttonOf, faultsOf, fillAll, focused, PLACES, swapSides, test, walk } from './with-screen';
 
+// The video's place, which is no button.
+const VIDEO = "the helper's div";
+
 test("3. Tab reaches each control and nothing of the page's, and Shift and Tab go back", async ({ page, helper }) => {
   await fillAll(helper);
   expect(await focused(page)).toBe("the helper's dialog");
   const all = [...PLACES, 'Whatnot (F2)', 'Swap sides'];
   const on = await walk(page, 'Tab', 20);
-  expect(on.slice(0, 8)).toEqual(['status', 'run', 'chat', 'questions', 'stop', 'tools', 'Whatnot (F2)', 'Swap sides']);
+  expect(on.slice(0, 9)).toEqual(['status', 'run', VIDEO, 'chat', 'questions', 'stop', 'tools', 'Whatnot (F2)', 'Swap sides']);
   expect(on.filter((one) => one.startsWith("the page's"))).toEqual([]);
   await swapSides(page).focus();
-  const back = await walk(page, 'Shift+Tab', 7);
-  expect(back).toEqual(['Whatnot (F2)', 'tools', 'stop', 'questions', 'chat', 'run', 'status']);
+  const back = await walk(page, 'Shift+Tab', 8);
+  expect(back).toEqual(['Whatnot (F2)', 'tools', 'stop', 'questions', 'chat', VIDEO, 'run', 'status']);
   expect((await walk(page, 'Shift+Tab', 12)).filter((one) => one.startsWith("the page's"))).toEqual([]);
   expect(all.every((name) => on.includes(name))).toBe(true);
 });

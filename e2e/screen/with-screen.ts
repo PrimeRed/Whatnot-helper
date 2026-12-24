@@ -42,7 +42,7 @@ async function runTrial(page: Page, code: string): Promise<Helper> {
   const call = <K extends keyof Trial>(name: K) => async (...given: Parameters<Trial[K]>) =>
     (await run(`trial.${name}(${given.map((one) => (one === undefined ? 'undefined' : JSON.stringify(one))).join()})`)) as ReturnType<Trial[K]>;
   return {
-    fill: call('fill'), write: call('write'), leave: call('leave'), say: call('say'), unsay: call('unsay'), keeps: call('keeps'), end: call('end'),
+    fill: call('fill'), write: call('write'), leave: call('leave'), say: call('say'), unsay: call('unsay'), keeps: call('keeps'), saves: call('saves'), end: call('end'),
     early: async () => (await run('early')) as string,
   };
 }
@@ -113,6 +113,25 @@ export const corner = (page: Page, name: 'Notice' | 'Helper'): Locator => page.g
 export const cornerButton = (page: Page, name: string): Locator => corner(page, 'Helper').getByRole('button', { name, exact: true });
 export const swapSides = (page: Page): Locator => helperScreen(page).getByRole('button', { name: 'Swap sides', exact: true });
 export const buttonOf = (page: Page, name: string): Locator => helperScreen(page).getByRole('button', { name, exact: true });
+
+/** The video's place, as what the seller drags. */
+export const handle = (page: Page): Locator =>
+  helperScreen(page).getByRole('separator', { name: 'Video. The left and right arrows move it, Enter centres it.', exact: true });
+
+/** Takes hold of the picture and drags it that far, right or left, in ten steps. The mouse stays down. */
+export async function pull(page: Page, by: number): Promise<void> {
+  const { left, top, width, height } = await boxOf(area(page, 'Video'));
+  const [x, y] = [left + width / 2, top + height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + by, y, { steps: 10 });
+}
+
+/** Drags the picture that far, and lets it go. */
+export async function drag(page: Page, by: number): Promise<void> {
+  await pull(page, by);
+  await page.mouse.up();
+}
 
 export function boxOf(locator: Locator): Promise<Box> {
   return locator.evaluate((element) => {

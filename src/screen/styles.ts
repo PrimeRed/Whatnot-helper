@@ -141,10 +141,14 @@ dialog:focus-visible {
 }
 
 /* In a window higher than it is wide the sides keep the least they
-   have in any other, and the picture has room above it and below. */
+   have in any other, and the picture has room above it and below.
+   Wherever the seller drags the video, neither side gets narrower than
+   the least, or than half of what there is. */
 .areas {
   --video: min(56.25cqh, 100cqw - 630px);
-  --actions: calc((100cqw - var(--video)) * var(--share));
+  --free: calc(100cqw - var(--video));
+  --least: min(360px, var(--free) / 2);
+  --actions: clamp(var(--least), var(--free) * var(--share), var(--free) - var(--least));
   display: grid;
   height: 100%;
   grid-template-rows: minmax(0, 1fr) auto;
@@ -163,6 +167,29 @@ dialog:focus-visible {
 .video {
   grid-area: video;
   background: #000000;
+  /* Over the sides, for the ring. */
+  position: relative;
+  z-index: 1;
+}
+
+/* The picture lies over it, and lets every press through to it. */
+.handle {
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* On the sides' edges, since the picture hides all within the place.
+   The outline shows where the seller's own colours leave no shadow. */
+.handle:focus-visible {
+  outline-color: transparent;
+  box-shadow: calc(-1 * var(--ring-wide)) 0 var(--ring), var(--ring-wide) 0 var(--ring);
+}
+
+/* Wherever the mouse is, once the video has stopped at the least. */
+.areas[data-dragged],
+.areas[data-dragged] * {
+  cursor: grabbing;
 }
 
 .side {
@@ -251,7 +278,9 @@ dialog:focus-visible {
 .row {
   --wide: max(900px, 100cqw);
   --high: max(480px, 100vh);
-  --side: calc((var(--wide) - min(0.5625 * var(--high), var(--wide) - 630px)) * var(--left, 0.5));
+  --free: calc(var(--wide) - min(0.5625 * var(--high), var(--wide) - 630px));
+  --least: min(360px, var(--free) / 2);
+  --side: clamp(var(--least), var(--free) * var(--left, 0.5), var(--free) - var(--least));
   display: flex;
   flex-wrap: wrap-reverse;
   gap: var(--gap);
