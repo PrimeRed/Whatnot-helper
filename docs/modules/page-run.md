@@ -1,6 +1,7 @@
 ---
 module: page-run
-state: designed
+state: approved
+approved: 2026-12-24
 kind: page-actor
 phase: 3
 order: 5
@@ -353,6 +354,10 @@ Decided: More, in a panel headed "Auction Settings". From top to bottom:
 - Decides: the owner
 
 ### Are two more saved copies of Whatnot's page in the project: one with the product's menu open, and one with the form open that starts an auction? The builders know Whatnot's page only from your copies, and a copy holds only what is open at that moment. The Capture button may close the menu when you press it, so a way to save it open is built first.
+
+Decided: Both are in: the menu in the copy of 23 December 2026 at
+  20:58:40, the form in that of 20:58:45, by the owner, 24 December
+  2026.
 
 - Both are in (recommended): you answer this once a conversation has
   told you that you can save them, and then that both files are in
