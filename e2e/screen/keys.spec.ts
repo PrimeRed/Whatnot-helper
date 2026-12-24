@@ -1,39 +1,33 @@
 // Acceptance line 3 of docs/modules/screen.md, while the helper's
 // screen shows: everything is reached by keyboard alone (D18).
-import { expect, type Locator, type Page } from '@playwright/test';
-import { helperScreen } from './hands';
-import { area, boxOf, buttonOf, faultsOf, fillAll, PLACES, swapSides, test } from './with-screen';
-
-/** What has the focus: the words of a button of the helper's, or what else it is. */
-const focused = (page: Page): Promise<string> => page.evaluate(() => {
-  let at = document.activeElement;
-  const inHelper = Boolean(at?.shadowRoot);
-  while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement;
-  if (at === document.body || at === document.documentElement) return 'nothing';
-  return inHelper ? (at?.localName === 'button' ? at.textContent : `the helper's ${at?.localName ?? ''}`) : `the page's ${at?.localName ?? ''}`;
-});
-
-async function walk(page: Page, key: string, steps: number): Promise<string[]> {
-  const seen: string[] = [];
-  for (let step = 0; step < steps; step += 1) {
-    await page.keyboard.press(key);
-    seen.push(await focused(page));
-  }
-  return seen;
-}
+import { expect, type Locator } from '@playwright/test';
+import { helperScreen, theSwitch } from './hands';
+import { area, boxOf, buttonOf, faultsOf, fillAll, focused, PLACES, swapSides, test, walk } from './with-screen';
 
 test("3. Tab reaches each control and nothing of the page's, and Shift and Tab go back", async ({ page, helper }) => {
   await fillAll(helper);
   expect(await focused(page)).toBe("the helper's dialog");
-  const all = [...PLACES, 'Swap sides'];
+  const all = [...PLACES, 'Whatnot (F2)', 'Swap sides'];
   const on = await walk(page, 'Tab', 20);
-  expect(on.slice(0, 7)).toEqual(['status', 'run', 'chat', 'questions', 'stop', 'tools', 'Swap sides']);
+  expect(on.slice(0, 8)).toEqual(['status', 'run', 'chat', 'questions', 'stop', 'tools', 'Whatnot (F2)', 'Swap sides']);
   expect(on.filter((one) => one.startsWith("the page's"))).toEqual([]);
   await swapSides(page).focus();
-  const back = await walk(page, 'Shift+Tab', 6);
-  expect(back).toEqual(['tools', 'stop', 'questions', 'chat', 'run', 'status']);
+  const back = await walk(page, 'Shift+Tab', 7);
+  expect(back).toEqual(['Whatnot (F2)', 'tools', 'stop', 'questions', 'chat', 'run', 'status']);
   expect((await walk(page, 'Shift+Tab', 12)).filter((one) => one.startsWith("the page's"))).toEqual([]);
   expect(all.every((name) => on.includes(name))).toBe(true);
+});
+
+test('3. Tab held down goes on past the switch and `Swap sides`', async ({ page, helper }) => {
+  await fillAll(helper);
+  await buttonOf(page, 'tools').focus();
+  await page.keyboard.down('Tab');
+  await expect(theSwitch(page)).toBeFocused();
+  await page.keyboard.down('Tab');
+  await expect(swapSides(page)).toBeFocused();
+  await page.keyboard.down('Tab');
+  await expect(swapSides(page)).not.toBeFocused();
+  await page.keyboard.up('Tab');
 });
 
 test('3. each control shows a ring while it has the focus, and Enter and Space press it', async ({ page, helper }) => {
@@ -56,6 +50,7 @@ test('3. each control shows a ring while it has the focus, and Enter and Space p
     await page.keyboard.press('Space');
     await expect(buttonOf(page, name)).toHaveAttribute('data-presses', '2');
   }
+  await ringed(theSwitch(page));
   await ringed(swapSides(page));
   const chatIsLeft = async () => (await boxOf(area(page, 'Chat'))).left === 0;
   expect(await chatIsLeft()).toBe(false);

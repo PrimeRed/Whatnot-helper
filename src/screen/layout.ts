@@ -15,11 +15,19 @@ export type Layout = {
   readonly notice: HTMLElement;
   /** Where the picture is to show. */
   readonly video: HTMLElement;
+  /** The switch between the two screens. */
+  readonly turn: HTMLButtonElement;
   readonly swap: HTMLButtonElement;
   readonly places: Readonly<Record<Place, HTMLElement>>;
   /** Puts the two sides where these say. */
   put(sides: Sides): void;
+  /** Draws the notice and the box on the helper's screen, or in the corner of Whatnot's own. */
+  readonly drawOn: (screen: 'helper' | 'whatnot') => void;
 };
+
+// Each says where it takes the seller, and shows its key.
+const TO_WHATNOT = 'Whatnot (F2)';
+const TO_HELPER = 'Helper (F2)';
 
 /** An area, with its name for a screen reader. */
 function areaOf(name: string, className: string, ...inside: HTMLElement[]): HTMLElement {
@@ -37,23 +45,30 @@ function boxOf(className: string, ...inside: HTMLElement[]): HTMLElement {
   return box;
 }
 
+function buttonOf(className: string): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  return button;
+}
+
 export function layOut(): Layout {
   const places = Object.fromEntries(PLACES.map((place) => [place, emptyPlace(place)])) as Record<Place, HTMLElement>;
-  const swap = document.createElement('button');
-  swap.type = 'button';
+  const turn = buttonOf('turn');
+  const swap = buttonOf('swap');
   swap.textContent = 'Swap sides';
 
   const notice = areaOf('Notice', 'notice');
   // There before it has a line: a screen reader says what comes into it.
   notice.setAttribute('aria-live', 'polite');
   const video = areaOf('Video', 'video');
-  // In the order in which Tab goes through them.
+  const box = areaOf('Helper', 'box', boxOf('row', places.stop, places.tools, turn, swap));
+  // The box comes after them: in the order in which Tab goes through all.
   const areas = boxOf(
     'areas',
     areaOf('Actions', 'side actions', areaOf('Status', 'status', places.status), places.run),
     video,
     areaOf('Chat', 'side chat', places.chat, places.questions),
-    areaOf('Helper', 'box', places.stop, places.tools, swap),
   );
 
   const dialog = document.createElement('dialog');
@@ -63,14 +78,31 @@ export function layOut(): Layout {
   dialog.setAttribute('closedby', 'none');
   // It can have the focus, and Tab does not stop at it.
   dialog.tabIndex = -1;
-  dialog.append(boxOf('sheet', notice, boxOf('rest', areas)));
+  const sheet = boxOf('sheet', boxOf('rest', areas));
+  dialog.append(sheet);
+  // What shows on Whatnot's own screen.
+  const corner = boxOf('corner');
+
+  function drawOn(screen: 'helper' | 'whatnot'): void {
+    const onHelper = screen === 'helper';
+    if (onHelper) {
+      sheet.prepend(notice);
+      areas.append(box);
+    } else {
+      corner.append(notice, box);
+    }
+    turn.textContent = onHelper ? TO_WHATNOT : TO_HELPER;
+    // It is as wide under either word (styles.ts).
+    turn.dataset.other = onHelper ? TO_HELPER : TO_WHATNOT;
+  }
+  drawOn('whatnot');
 
   const host = document.createElement('div');
   const root = host.attachShadow({ mode: 'open' });
   const styles = new CSSStyleSheet();
   styles.replaceSync(STYLES);
   root.adoptedStyleSheets = [styles];
-  root.append(dialog);
+  root.append(corner, dialog);
 
   return {
     host,
@@ -78,11 +110,15 @@ export function layOut(): Layout {
     dialog,
     notice,
     video,
+    turn,
     swap,
     places,
     put({ actions, share }) {
       areas.dataset.actions = actions;
       areas.style.setProperty('--share', String(share));
+      // The box takes the foot of whichever side is on the left.
+      box.style.setProperty('--left', String(actions === 'left' ? share : 1 - share));
     },
+    drawOn,
   };
 }

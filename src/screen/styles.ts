@@ -9,7 +9,8 @@ export const STYLES = `
 }
 
 /* The shared look. A feature's own styles may use each of these. */
-dialog {
+dialog,
+.corner {
   --ground: #14171c;
   --area: #1c2027;
   --raised: #262b34;
@@ -25,6 +26,8 @@ dialog {
   --corner: 6px;
   --text-size: 16px;
   --line: 24px;
+  color: var(--text);
+  font: var(--text-size)/var(--line) system-ui, sans-serif;
 }
 
 * {
@@ -63,12 +66,40 @@ dialog {
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--ground);
-  color: var(--text);
-  font: var(--text-size)/var(--line) system-ui, sans-serif;
 }
 
 dialog:focus-visible {
   outline: none;
+}
+
+/* Over the whole of Whatnot's own screen, which it lets every press
+   through to but those on the notice and the box at its foot. */
+.corner {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.corner:empty {
+  display: none;
+}
+
+.corner > * {
+  pointer-events: auto;
+}
+
+.corner .notice {
+  max-width: min(480px, 100%);
+}
+
+.corner .swap {
+  display: none;
 }
 
 /* The least that everything fits in. In a smaller window it scrolls. */
@@ -205,26 +236,46 @@ dialog:focus-visible {
   margin-top: auto;
 }
 
-/* The corner. What does not fit beside the first goes to a row above,
-   so that the first is always at the very corner. */
+/* What does not fit beside the first goes to a row above, so that the
+   first is always at the very corner. */
 .box {
   grid-area: box;
-  display: flex;
-  flex-wrap: wrap-reverse;
-  gap: var(--gap);
+  flex: none;
   padding: var(--gap);
   min-width: 0;
   background: var(--raised);
 }
 
-.box [data-place] {
+/* As wide as the side that is on the left while the notice has no line,
+   and so the rows break alike on both screens and whatever it shows. */
+.row {
+  --wide: max(900px, 100cqw);
+  --high: max(480px, 100vh);
+  --side: calc((var(--wide) - min(0.5625 * var(--high), var(--wide) - 630px)) * var(--left, 0.5));
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: var(--gap);
+  max-width: calc(var(--side) - 2 * var(--gap));
+}
+
+.row [data-place] {
   flex: none;
   display: flex;
   gap: var(--gap);
   overflow: visible;
 }
 
-.box [data-place]:empty {
+.row [data-place]:empty {
   display: none;
+}
+
+/* As wide as the longer of its two words, so that it is in one spot on
+   both screens. */
+.turn::after {
+  content: attr(data-other);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
 `;

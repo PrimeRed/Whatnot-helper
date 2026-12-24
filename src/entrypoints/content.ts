@@ -1,10 +1,19 @@
 // The page's script, in the extension's own world. The list below is
 // what it starts on the seller live page: a module adds its own part.
 import { defineContentScript } from 'wxt/utils/define-content-script';
-import { capture } from '@/page-capture';
+import { capture, type FindSeat } from '@/page-capture';
+import { fill, notice, own, screen } from '@/screen';
 import { type PagePart, startPage } from '@/shell';
 
-const parts: readonly PagePart[] = [capture()];
+// Capture's button stands in the helper's box, and its lines in the
+// notice. The two modules do not know of each other.
+const seat: FindSeat = (life, styles) => {
+  const place = fill(life, 'tools', styles);
+  return place.ok ? { place: place.value, say: (tone, line) => notice(life, tone, line), own } : undefined;
+};
+
+// `screen` comes before every part that fills one of its places.
+const parts: readonly PagePart[] = [screen, capture(seat)];
 
 export default defineContentScript({
   // Every page of the host: a seller may come to the show by a move,

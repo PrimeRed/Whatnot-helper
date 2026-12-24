@@ -1,5 +1,5 @@
-// Acceptance line 5 of docs/modules/screen.md, less the reload: which
-// side the actions sit on is the seller's choice.
+// Acceptance line 5 of docs/modules/screen.md, less the reload, which is
+// in kept.spec.ts: which side the actions sit on is the seller's choice.
 import { expect } from '@playwright/test';
 import { area, boxOf, near, swapSides, test } from './with-screen';
 
