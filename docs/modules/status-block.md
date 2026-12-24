@@ -10,7 +10,7 @@ files: [src/status-block/**, e2e/status-block/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/status-block/ && pnpm -s e2e e2e/status-block/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of status-block", size: S, state: landed}
   - {id: 2, kind: build, title: "the block and its figures", size: S, state: todo}
