@@ -294,6 +294,12 @@ Decided: In a list that I have to open, by a tab or a button, by the
 
 ### How does one sale read in that list, from its first word to its last? The helper puts the buyer, the item and the price on a label, and tells an auction, a buy-now, an offer and a givvy apart. Your saved copies of Whatnot's page hold no words, so the builders cannot see which is which.
 
+Decided: The item's name with its number first, as "$5 As Seen #26",
+  then its description, "Qty: 1", "Buyer: <the buyer's name>" and "Sold
+  for $5", and a button for a note. No order number and no word for the
+  kind is seen. Buy-now sales, offers and giveaways: I think they look
+  the same, by the owner, 24 December 2026.
+
 - The buyer's name, the item's name and one price, and a word for the
   kind: "Auction", "Buy It Now", "Offer" or "Giveaway" (recommended):
   a givvy has no price, and no sale has an order number. The four
