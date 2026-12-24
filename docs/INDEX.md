@@ -18,7 +18,7 @@ again.
 | [`try-capture`](modules/try-capture.md) | walkthrough | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 2 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | building | 2 | `types`, `fake-whatnot`, `page-capture` | 2 of 5 |
 | [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
-| [`page-video`](modules/page-video.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`page-video`](modules/page-video.md) | page-reader | built | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 2 of 2 |
 | [`screen`](modules/screen.md) | screen | approved | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 4 |
 | [`page-chat`](modules/page-chat.md) | page-reader | parked | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
@@ -76,12 +76,13 @@ again.
 
 ## Now
 
-`page-video` 2: finding the video and placing it (build, M).
+`screen` 2: the layout round the vertical video, with its places (build,
+M).
 
 ## Next
 
-`screen` 2: the layout round the vertical video, with its places (build,
-M), once that has landed.
+`screen` 3: the notice line and the way back to Whatnot's own screen
+(build, S), once that has landed.
 
 ## Parked
 
