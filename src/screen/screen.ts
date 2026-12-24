@@ -4,6 +4,7 @@ import type { Life, Stop } from '@/lifecycle';
 import type { PagePart } from '@/shell';
 import { askRead, askSave, type Kept } from '@/store';
 import type { Result } from '@/types';
+import { openDrag } from './drag';
 import { keepKeysIn, openKeys, pressOnce } from './keys';
 import { layOut } from './layout';
 import { openLift } from './lift';
@@ -77,6 +78,7 @@ export const screen: PagePart = (life) => {
   }
 
   function turn(): void {
+    drag.letGo();
     const helper = !look.helper;
     if (helper) lift.up(false);
     else lift.down();
@@ -94,6 +96,9 @@ export const screen: PagePart = (life) => {
     standing = undefined;
   });
 
+  const drag = openDrag(life, layout, () => look, (share) => {
+    choose({ share });
+  });
   const keys = openKeys(life, turn);
   keepKeysIn(life, layout.host);
   for (const button of [layout.turn, layout.swap]) pressOnce(life, button);
@@ -103,6 +108,7 @@ export const screen: PagePart = (life) => {
     turn();
   });
   life.listen(layout.swap, 'click', () => {
+    drag.letGo();
     choose({ actions: look.actions === 'left' ? 'right' : 'left' });
     layout.put(look);
   });
@@ -110,6 +116,7 @@ export const screen: PagePart = (life) => {
   askRead('screen.look')
     .then((answer) => {
       if (life.ended) return;
+      drag.letGo();
       const before = look.helper;
       answered = true;
       look = { ...(answer.ok ? answer.value : START), ...early };
