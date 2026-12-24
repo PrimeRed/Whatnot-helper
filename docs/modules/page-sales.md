@@ -9,7 +9,7 @@ files: [src/page-sales/**, e2e/page-sales/**]
 sources: [docs/sources/labels-note.md]
 connectors: []
 done_check: "pnpm -s unit src/page-sales/ && pnpm -s e2e e2e/page-sales/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of page-sales", size: S, state: landed}
   - {id: 2, kind: build, title: "each sale, once, with who and what", size: M, state: todo}

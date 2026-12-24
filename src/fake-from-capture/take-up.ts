@@ -3,11 +3,11 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Result } from '@/types';
-import { latestFirst, make, type Make } from './make';
+import { latestFirst, make, type Make, pageOf } from './make';
 import { type Map, places } from './map';
 import { outlineOf } from './outline';
 import { read, type Saved } from './read';
-import { comparisonOf, reportOf } from './report';
+import { comparisonOf, passedOver, reportOf } from './report';
 import { type El, nodeAt, type Txt } from './tree';
 
 export type Folders = { captures: string; captured: string };
@@ -27,25 +27,25 @@ export function takeUp({ captures, captured }: Folders, map: Map, names: readonl
     if (!saved.ok) return failed(saved.reason, NOTHING);
     copies.push(saved.value);
   }
-  const [latest] = latestFirst(copies);
-  if (!latest) return { code: 0, lines: ['No copy in captures/ yet.'] };
+  const { page, passed } = pageOf(copies, map);
+  if (!page) return { code: 0, lines: ['No copy in captures/ yet.'] };
   const result = make(copies, map);
   if (!result.ok) {
     const { place, found } = result.reason;
-    return failed(`In ${latest.name} the map finds \`${place}\` ${String(found)} times, and has to find it once.`, NOTHING);
+    return failed(`In ${page.name} the map finds \`${place}\` ${String(found)} times, and has to find it once.`, ...passedOver(passed), NOTHING);
   }
 
   const made = result.value;
   const [makeFile, outlineFile] = [join(captured, 'make.json'), join(captured, 'outline.txt')];
-  const next = { make: `${JSON.stringify(made)}\n`, outline: `${outlineOf(latest.root, undefined, notesOf(latest.root, made)).lines.join('\n')}\n` };
+  const next = { make: `${JSON.stringify(made)}\n`, outline: `${outlineOf(page.root, undefined, notesOf(page.root, made)).lines.join('\n')}\n` };
   const held = existsSync(makeFile) ? readFileSync(makeFile, 'utf8') : undefined;
   if (held === next.make && existsSync(outlineFile) && readFileSync(outlineFile, 'utf8') === next.outline) {
-    return { code: 0, lines: [`Nothing to do: fakes/captured/ is already of ${latest.name}.`] };
+    return { code: 0, lines: [`Nothing to do: fakes/captured/ is already of ${page.name}.`, ...passedOver(passed)] };
   }
 
   const old = held === undefined ? undefined : (JSON.parse(held) as Make);
   const oldCopy = copies.find(({ name }) => name === old?.copy);
-  const lines = reportOf({ copy: latest, made, before: old && { copy: oldCopy, made: old } }, map);
+  const lines = reportOf({ copy: page, made, passed, before: old && { copy: oldCopy, made: old } }, map);
   mkdirSync(captured, { recursive: true });
   writeFileSync(makeFile, next.make);
   writeFileSync(outlineFile, next.outline);

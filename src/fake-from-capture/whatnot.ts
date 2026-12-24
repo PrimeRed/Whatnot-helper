@@ -34,7 +34,13 @@ const textAt = (...way: number[]): Find => (tree) => {
 const isHead = (element: El): boolean => element.name === 'header' && has(element, 'strong', 'title') && has(element, 'div', 'role', 'tablist');
 const head = elements(isHead);
 const scroller = elements(({ name, attrs }) => name === 'div' && attrs.tabindex === '0' && !('role' in attrs));
-const productsOpen = (header: El): boolean => kid(kid(kid(kid(header, 1), 0), 1), 0)?.attrs['aria-selected'] === 'true';
+const PRODUCTS = 1;
+/** The one tab that is open. With none or two the tabs are not as the map knows them, and it gives nothing. */
+const openTab = (tree: El): number | undefined => {
+  const open = head(tree).flatMap(({ way }) =>
+    (kid(kid(elementAt(tree, way), 1), 0)?.kids ?? []).flatMap((tab, at) => (isElement(tab) && kid(tab, 0)?.attrs['aria-selected'] === 'true' ? [at] : [])));
+  return open.length === 1 ? open[0] : undefined;
+};
 const lineup = elements((element, above) => {
   const column = above.at(-1);
   return column?.kids.some((beside) => isElement(beside) && isHead(beside)) === true && element.name === 'div' && scroller(element).length > 0;
@@ -94,11 +100,13 @@ export const whatnot: Map = {
     ),
     lines,
     box: inside(chat, inside(elements(({ name }) => name === 'form'), elements(({ name, attrs }) => name === 'input' && 'placeholder' in attrs))),
-    waiting: (tree) => {
-      const [header] = head(tree);
-      const element = header && elementAt(tree, header.way);
-      return element && productsOpen(element) ? waiting(tree) : [];
-    },
+    waiting: (tree) => (openTab(tree) === PRODUCTS ? waiting(tree) : []),
+  },
+  // Another tab is open, as "Sold". Where no one tab is, the copy is not
+  // passed over, and fails by `waiting`.
+  away: (tree) => {
+    const open = openTab(tree);
+    return open !== undefined && open !== PRODUCTS;
   },
   kinds: {
     say: said('text'),

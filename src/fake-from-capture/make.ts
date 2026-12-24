@@ -13,7 +13,7 @@ export type Make = {
   copy: string;
   page: Piece;
   pieces: Partial<Record<Kind, Piece>>;
-  /** The older copy that a piece is from, where the latest does not show its kind. */
+  /** The other copy that a piece is from, where the page's own does not show its kind. */
   from: Partial<Record<Kind, string>>;
   /** The kinds that no copy shows. */
   lacks: Kind[];
@@ -23,28 +23,36 @@ export type Make = {
 export const latestFirst = (copies: readonly Saved[]): Saved[] =>
   [...copies].sort((one, other) => (`${one.made} ${one.name}` < `${other.made} ${other.name}` ? 1 : -1));
 
+/** The copy that gives the page, the latest with no other tab open where the products stand, and the later ones passed over for it. Where every copy has one open, the latest: it then fails for what it lacks. */
+export function pageOf(copies: readonly Saved[], { away }: Map): { page: Saved | undefined; passed: Saved[] } {
+  const all = latestFirst(copies);
+  const at = Math.max(0, all.findIndex(({ root }) => !away?.(root)));
+  return { page: all[at], passed: all.slice(0, at) };
+}
+
 /** With no copy at all, the first place is found in none. */
 export function make(copies: readonly Saved[], map: Map): Result<Make, { kind: 'not-once'; place: Place; found: number }> {
-  const [latest, ...older] = latestFirst(copies);
-  if (!latest) return { ok: false, reason: { kind: 'not-once', place: places[0], found: 0 } };
+  const { page } = pageOf(copies, map);
+  if (!page) return { ok: false, reason: { kind: 'not-once', place: places[0], found: 0 } };
   const spots: Record<string, Spot> = {};
   for (const place of places) {
-    const found = map.places[place]?.(latest.root);
+    const found = map.places[place]?.(page.root);
     if (!found) continue;
     const [spot] = found;
     if (!spot || found.length > 1) return { ok: false, reason: { kind: 'not-once', place, found: found.length } };
     spots[place] = spot;
   }
 
-  const made: Make = { copy: latest.name, page: { tree: emptied(latest.root, [spots.lines, spots.waiting]), spots }, pieces: {}, from: {}, lacks: [] };
+  const made: Make = { copy: page.name, page: { tree: emptied(page.root, [spots.lines, spots.waiting]), spots }, pieces: {}, from: {}, lacks: [] };
+  const others = latestFirst(copies).filter((copy) => copy !== page);
   for (const kind of kinds) {
-    const shown = exampleIn([latest, ...older], kind, map);
+    const shown = exampleIn([page, ...others], kind, map);
     if (!shown) {
       made.lacks.push(kind);
       continue;
     }
     made.pieces[kind] = shown.piece;
-    if (shown.copy !== latest) made.from[kind] = shown.copy.name;
+    if (shown.copy !== page) made.from[kind] = shown.copy.name;
   }
   return { ok: true, value: made };
 }
