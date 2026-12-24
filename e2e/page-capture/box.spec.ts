@@ -82,6 +82,29 @@ test.describe("9. the box says what happened, and leaves with the show's page", 
     expect(await helpersOwn(live)).toBe(1);
   });
 
+  // The owner's first try, on a real show: the button showed, and went
+  // as the page's products loaded.
+  for (const [how, throwOut] of [
+    ['clears its root of what it did not put there', () => {
+      for (const child of [...document.documentElement.children]) if (!['HEAD', 'BODY'].includes(child.tagName)) child.remove();
+    }],
+    ['puts a new root in place of the old one', () => {
+      const old = document.documentElement;
+      const fresh = document.createElement('html');
+      fresh.append(...old.querySelectorAll(':scope > head, :scope > body'));
+      old.replaceWith(fresh);
+    }],
+  ] as const) {
+    test(`when the page ${how}, the button comes back and saves a copy`, async ({ live }) => {
+      await expect(captureOf(live)).toHaveCount(1);
+      await live.evaluate(throwOut);
+      await expect(captureOf(live)).toHaveCount(1);
+      expect(await helpersOwn(live)).toBe(1);
+      await saved(live);
+      await expect(live.getByText(COPIED)).toBeVisible();
+    });
+  }
+
   test("when the making throws, the fault's line shows until the next press, and the script's own world gets the error", async ({ helper, live }) => {
     let files = 0;
     live.on('download', () => (files += 1));

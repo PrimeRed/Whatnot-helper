@@ -27,7 +27,12 @@ p:not(:empty) {
 }
 `;
 
-/** Puts the box in the page for as long as the life lasts. */
+// Whatnot's page throws out what it did not put there as it finishes
+// loading. Looked for by the clock, and not at each change: a page that
+// threw the box out every time would then be kept busy without end.
+const LOOK_EVERY_MS = 1000;
+
+/** Puts the box in the page for as long as the life lasts, and back where the page threw it out. */
 export function openBox(life: Life, styles: string): Seat {
   const box = document.createElement('div');
   const sheet = document.createElement('style');
@@ -37,7 +42,12 @@ export function openBox(life: Life, styles: string): Seat {
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
   box.attachShadow({ mode: 'open' }).append(sheet, place, status);
-  document.documentElement.append(box);
+  const putIn = () => {
+    // The root of now: the page may have put a new one in its place.
+    if (!box.isConnected) document.documentElement.append(box);
+  };
+  putIn();
+  life.every(LOOK_EVERY_MS, putIn);
   life.atEnd(() => {
     box.remove();
   });
