@@ -8,7 +8,7 @@ again.
 
 | Module | Kind | State | Phase | Depends on | Slices landed |
 |---|---|---|---|---|---|
-| [`types`](modules/types.md) | library | built, to be looked over | 1 |  | 2 of 2 |
+| [`types`](modules/types.md) | library | built | 1 |  | 2 of 2 |
 | [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | built, to be looked over | 1 | `types`, `router` | 3 of 3 |
@@ -76,13 +76,13 @@ again.
 
 ## Now
 
-`types` look: the look over its design, which another slice's work
+`store` look: the look over its design, which another slice's work
 affected (design, S).
 
 ## Next
 
-`store` look: the look over its design, which another slice's work
-affected (design, S), once that has landed.
+`screen` 3: the notice line and the way back to Whatnot's own screen
+(build, S), once that has landed.
 
 ## Parked
 
