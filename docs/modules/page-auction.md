@@ -10,25 +10,26 @@ files: [src/page-auction/**, e2e/page-auction/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-auction/ && pnpm -s e2e e2e/page-auction/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of page-auction", size: S, state: landed}
   - {id: 2, kind: build, title: "reading the running auction", size: S, state: todo}
   - {id: 3, kind: build, title: "the show's title, and the item's own number", size: S, state: todo}
+  - {id: 4, kind: build, title: "who bought it, and the two rules, for the reader of the sales", size: S, state: todo}
 ---
 
 # page-auction: the auction that is running
 
 ## 1. Purpose
 
-Reads from Whatnot's page what is on sale now: the item, the time left, the top bid, how many are watching, and when it sells. It gives the show's title too. It reads only.
+Reads from Whatnot's page what is on sale now: the item, the time left, the top bid, how many are watching, and when it sells and to whom. It gives the show's title too. It reads only.
 
 ## 2. Behaviour
 
 A library in the page's script, which others call: `status-block`,
-`run-sheet`, `page-run` and `show-log`. It has no words of its own,
-keeps nothing past the page, changes nothing in Whatnot's page, and
-sends nothing. It gives three things, each by itself: what is on
+`run-sheet`, `page-run`, `show-log` and `page-sales`. It has no words
+of its own, keeps nothing past the page, changes nothing in Whatnot's
+page, and sends nothing. It gives three things, each by itself: what is on
 sale, by `read`, how many are watching, by `watching`, and the show's
 title, by `titled`.
 
@@ -50,7 +51,7 @@ item and a price in every copy. What stands with them tells the state:
 | State | When | With it |
 |---|---|---|
 | `selling` | a time stands there, with a bidder or with none yet | the item, its own number or `null`, the time left, the price |
-| `sold` | a bidder, and no time | the item, the price |
+| `sold` | a bidder, and no time | the item, its own number or `null`, the buyer, the price |
 | `unsold` | neither, and the state told right before was `selling`, of this item and with no bidder | the item |
 | `idle` | neither, in any other case | |
 | `unread` | the place is not found, or what stands in it is none of these | |
@@ -78,7 +79,8 @@ item and a price in every copy. What stands with them tells the state:
   reader has no clock of its own for it.
 - An end that Whatnot does not show is not made up: should the next
   item be on sale there at once, the listener hears that item, and
-  nothing of how the last one ended. The sale itself is `page-sales`' to tell.
+  nothing of how the last one ended. `page-sales` finds that sale in
+  Whatnot's own list, once the seller opens it.
 - **When what stands there cannot be read,** each listener is told
   `unread` in that same turn, so that no old price or time goes on
   showing as if it were new. The reader asks `whole`, which finds the
@@ -116,8 +118,26 @@ reads `$5 As Seen #23` there (the second open question). So in
 it, is no part of the item: the item is the name that the list has.
 Only one such word is taken: `Lot #5 #23` is `Lot #5`. With no time and
 no bidder Whatnot shows no number, and the name is left whole. Slice 2
-gives the item so, and slice 3 gives the number, as `#23`, in
-`selling`: `null` where the name ends in none.
+gives the item so. The number, as `#23`, or `null` where the name ends
+in none, slice 3 gives in `selling` and slice 4 in `sold`.
+
+**Who bought it**, slice 4's, is for `page-sales`, which tells an
+auction's sale from `sold` alone. In the place the bidder is a picture,
+or letters that stand for one, and beside it two texts: the name, then
+Whatnot's words, as "won!". So it is in each of the five copies that show
+a bidder, and the owner's answer gives the order. The buyer is the first
+of the two, whole, its white space as an item's; the words after it are
+not looked at. With one text there, or three, the name cannot be told, and
+the state is `unread`. An empty name is no bidder, so `sold` always has a buyer.
+It is a person's name: who hears it treats it so (D3, D17). While the
+auction runs nobody is told who bids.
+
+**Two of these rules are lent**, by slice 4, so that an item and its sale
+read alike: `priceIn` gives the figure of a price in a text, or `null`
+where there is none or there are two, and `itemIn` parts a name from the
+number after it. They take a text and no page. Whether Whatnot puts a
+number after the name there is the caller's to know, since `itemIn` takes
+it off whatever it is handed.
 
 **How many are watching** stands elsewhere on Whatnot's page, and the
 auction does not wait for it. `watching` tells a listener the figure
@@ -146,8 +166,9 @@ is over none of them sets anything.
 - What shows while the state is `unread` or the number watching is
   `null`: `status-block`'s. What a row of runs does then: `run-sheet`'s.
 - What is next: `run-sheet` puts this together with `page-lineup`.
-- Who bids and who won, a buy-now: `page-sales`' or, if a listener
-  asks, one more field here.
+- Who bids while an auction runs: nobody has asked, and it would be one
+  more field here. A sale's lasting identity, that it is told once, and
+  every sale that is no auction's: `page-sales`'.
 - The time of day of each change: `show-log`'s, as it hears it.
 - An auction inside a frame or a shadow root, a time drawn with no
   text, and a page where two elements fit: nothing is built on a
@@ -156,15 +177,15 @@ is over none of them sets anything.
 ## 3. Interface
 
 Its face is `src/page-auction/index.ts`, which slice 2 writes, and to
-which slice 3 adds `titled` and the field `number`. The build links
-each name here to its source.
+which slice 3 adds `titled` and the `number` of `selling`, and slice 4
+the rest. The build links each name here to its source.
 
 ```ts
 function read(life: Life, hear: (event: Auction) => void): Stop
 type Auction = PageEvent<'auction', Now>
 type Now =
   | { state: 'selling'; item: string; number: string | null; left: string; price: string } // number: slice 3
-  | { state: 'sold'; item: string; price: string }
+  | { state: 'sold'; item: string; number: string | null; buyer: string; price: string } // number, buyer: slice 4
   | { state: 'unsold'; item: string }
   | { state: 'idle' }
   | { state: 'unread' }
@@ -174,6 +195,9 @@ type Watching = PageEvent<'watching', { count: string | null }>
 
 function titled(life: Life, hear: (event: Titled) => void): Stop // slice 3
 type Titled = PageEvent<'titled', { title: string | null }>
+
+function priceIn(text: string): string | null // slice 4, with the next
+function itemIn(text: string): { item: string; number: string | null }
 ```
 
 - `Life` and `Stop` are `lifecycle`'s, and `PageEvent` is `types`'.
@@ -183,6 +207,9 @@ type Titled = PageEvent<'titled', { title: string | null }>
   finder gives, under the name `stage`, every element that fits.
 - `page-run` looks before a press by `whole('auction')`, and learns
   by `read` whether an auction runs, and after the press that it began.
+- `buyer`, the `number` of `sold`, `priceIn` and `itemIn` are what
+  [page-sales asked](page-sales.md#3-interface). Of an empty text
+  `itemIn` gives an empty item.
 - It grows by a field of a state, which changes nothing for who does
   not read it. A new state is a design's: each `switch` has to meet it.
 - A unit test of a module that hears the auction gives a stand-in for
@@ -199,7 +226,7 @@ question asks when the place is there to be found.
 
 ## 4. Acceptance
 
-Slice 2 does lines 1 to 7, slice 3 line 8. All but line 7 are proved
+Slice 2 does lines 1 to 7, slice 3 line 8, slice 4 line 9. All but line 7 are proved
 by unit tests in `src/page-auction/`, in jsdom under Vitest's fake
 clock, on the real `lifecycle` and `page-health`, on pages that the
 tests make in the shapes that the copies show. Where a line says so,
@@ -216,13 +243,14 @@ each test's file.
 4. When it cannot tell, it says that, and never that nothing is on sale. With no element that fits, with two, with a shape that is none of Behaviour's, with an empty item, and with a text that has no figure: `hear` is told `unread` within `read`, once, `whole` says no for `auction`, and at five seconds of the clock `health` hears `auction` off, with its line as Presentation has it, word for word. When the place is taken out, or what stands in it becomes such a thing, while an auction is read, `hear` is told `unread` in that same turn, once; when a second element that fits comes, within a second of the clock. Once it can be read again, within a second of the clock `hear` is told what stands, and where that was before five seconds no part was called off. After the place is taken out and another with the same words put in, in one turn, `hear` is not called, and the next change in the new one is told. End to end, during the first auction: after the fake's `remove` of the auction, and after its `remake`, `hear` is told `unread`; after `restore`, what stands; after `rename`, the next second is told. Proved by a test of each.
 5. How many are watching is given out by itself. With the number on the page, `hear` is told it within `watching`, once, as Whatnot writes it, and within a second of the clock after it changes. With no such place, with two, and with one that has no digit, it is told `null`, `read` tells the auction all the same, and `health` hears no part off. With no auction to be found, `watching` still tells the number. End to end: 41 and the joins of the standard show, at its start and at 0:40. Proved by a test of each.
 6. It leaves with its life, leaves nothing, and changes nothing. After the function that `read` gave back is called, and after the listener's life has ended, `hear` is not called again though the auction goes on, not with `unread` either. The same for `watching`. Of two listeners with a life each, the second goes on hearing after the first one's life has ended. With the last one gone, `whole` says no for `auction`, and the module has no observer and no timer set. On a life that is over neither function sets or calls anything. Where a listener throws, within `read` and at a change, `read` gives back its function, the other listener is told the same, the next change still comes to both, `whole` says yes, and the error reaches the `error` event of the script's own world, once for each throw. Through a round of read, lost and back, an observer of the test's own on the page's root, for elements, attributes and texts, sees no change but the test's. Proved by a test of each.
-7. It reads the auction of Whatnot's real page. Slice 2 first reads `fakes/captured/outline.txt`, `make.json` and the map in `src/fake-from-capture/whatnot.ts`, and of the copy of 24 December 2026 at 00:42:59 the auction's place, which alone with that of 23 December at 20:56:14 shows one before its first bid. Its entry under Built says by what it knows `stage`, each state, each word in them, and the number watching. It builds with the make as it is, which has no piece for `idle` (line 3). Should a later make have no `auction`, or no piece for `selling`, `sold` or `unsold`, or should two of them no longer be told apart by shape, it builds nothing and reports the slice blocked: what to read is then a design's to say. Where the make has no `watching`, `watching` tells `null` there, the entry says so, and line 5 is proved end to end by that `null`. That it is so on a real show, before its first auction, with a late bid and with an auction that nobody bids on, is the owner's try that ends phase 3. By hand.
-8. It gives the show's title, and the item's own number. With the title on the page, in a text or in a label, `hear` is told it within `titled`, once, and within a second of the clock after it changes. With no such place, with two, and with an empty one, it is told `null`, `read` and `watching` tell what they told, and `health` hears no part off. With no auction to be found, `titled` still tells the title. One that would be markup comes as its own characters. What line 6 says of `watching` holds of `titled`. With `$5 As Seen #23` on sale `number` is `#23`, with `Lot #5 #23` too, and with each name of line 1 that stays whole it is `null` and the rest is told. A turn after the number alone changes, `hear` is told once. End to end: at the standard show's start its title; within a second of the fake's `remove` of the head `null`, and after its `restore` the title. In that show `number` is `null`; in one of the test's own, whose item's name ends in ` #7`, it is `#7`, and the item is without it, also once `sold`. Proved by a test of each. By hand: slice 3 first reads the outline and the map as slice 2 did, and its entry says by what it knows the title. It lands also where the make has no `title`: that one is then `null` on Whatnot's page, the entry says so, and the end-to-end test holds the `null`.
+7. It reads the auction of Whatnot's real page. Slice 2 first reads `fakes/captured/outline.txt`, `make.json` and the map in `src/fake-from-capture/whatnot.ts`, and of the copy of 24 December 2026 at 00:42:59 the auction's place, which alone with that of 23 December at 20:56:14 shows one before its first bid. Its entry under Built says by what it knows `stage`, each state, each word in them, and the number watching. It builds whether or not the make has a piece for `idle`, which slice 6 of `fake-from-capture` adds (line 3). Should a later make have no `auction`, or no piece for `selling`, `sold` or `unsold`, or should two of them no longer be told apart by shape, it builds nothing and reports the slice blocked: what to read is then a design's to say. Where the make has no `watching`, `watching` tells `null` there, the entry says so, and line 5 is proved end to end by that `null`. That it is so on a real show, before its first auction, with a late bid and with an auction that nobody bids on, is the owner's try that ends phase 3. By hand.
+8. It gives the show's title, and the item's own number. With the title on the page, in a text or in a label, `hear` is told it within `titled`, once, and within a second of the clock after it changes. With no such place, with two, and with an empty one, it is told `null`, `read` and `watching` tell what they told, and `health` hears no part off. With no auction to be found, `titled` still tells the title. One that would be markup comes as its own characters. What line 6 says of `watching` holds of `titled`. With `$5 As Seen #23` on sale `number` is `#23`, with `Lot #5 #23` too, and with each name of line 1 that stays whole it is `null` and the rest is told. A turn after the number alone changes, `hear` is told once. End to end: at the standard show's start its title; within a second of the fake's `remove` of the head `null`, and after its `restore` the title. In that show `number` is what the fake writes after the name, `null` while it writes none; in one of the test's own, whose item stands there with ` #7` as its last word, put there by the show or by the fake, it is `#7`, and the item is without it, also once `sold`. Proved by a test of each. By hand: slice 3 first reads the outline and the map as slice 2 did, and its entry says by what it knows the title. It lands also where the make has no `title`: that one is then `null` on Whatnot's page, the entry says so, and the end-to-end test holds the `null`.
+9. It says who bought, and lends its two rules. A turn after a running auction gives way to one sold, `hear` is told `sold`, once, with the buyer's name alone and the item's `number`, `#23` with `$5 As Seen #23` and `null` with each name of line 1 that stays whole; a listener set then is told the same. The buyer is the same with a picture, with letters in its place, and with other words of Whatnot's after the name, and has none of these in it; a name that itself ends in `won!` stays whole; one that would be markup comes as its own characters. With one text beside the picture, as `<name> won!`, and with three, `hear` is told `unread`, sold or selling. While it is sold, `hear` is not called after the picture, Whatnot's words or the number of bids change, and is called once after the buyer or the number alone does. No event of `selling` has the bidder. `priceIn` gives for each price of Behaviour's table its figure, for `$ 17` that, and `null` for the two texts there that give none and for an empty one. `itemIn` parts each name of lines 1 and 8 as they have it, also with white space around and within, and gives an empty item of an empty text. Both answer with nobody reading and with no auction on the page, and set nothing. End to end: at 0:50 of the standard show `buyer` is its top bidder's name to the letter, and in line 8's show `number` is `#7` once sold. Proved by a test of each. By hand: slice 4 first reads the piece for `sold` in `make.json`, since the outline is of a page with none sold, and its entry says by what it knows the name. That the name stands alone in its text on a real show is the owner's try that ends phase 3.
 
 ## 5. Decisions
 
 Each was taken by the helper that designed the module or by one that
-looked it over, on 2026-12-23, the last three on 2026-12-24, and each
+looked it over, on 2026-12-23, the last six on 2026-12-24, and each
 can be undone later. What
 Whatnot shows, and when, is not among them: that is the open
 questions'.
@@ -238,16 +266,19 @@ questions'.
 | Its words are watched in `stage`, with the attributes that the finder goes by and no others; the number watching is looked for by a timer. Taken, for review. | Tried on a page of 42,010 elements: 600 changes of the time were 600 readings, in 0.18 s with the turns between them, and a look of `whole` took 0.33 ms. The number's place has nobody to say when it is made anew, and a second late is soon enough. | A look once a second for all: a bid up to a second late. The number by an observer of the whole page. |
 | Proved by unit tests, and end to end on the project's own make; the done-check runs both, and `depends` gains `fake-whatnot` and `fake-from-capture`. Taken, for review. | As the readers before it have it: the rules are a tree and a turn, which jsdom gives, and that the shapes are Whatnot's can be held only on the page drawn from the owner's copies. | Unit tests alone: the shapes proved against the tests' own copy of them. The hand-made fake: a guess, on which no reader is built. |
 | The title has a function of its own, `titled`, and its loss is `null`, with no line. Taken, for review. | [show-log](show-log.md#3-interface) asks for it so. It hardly ever changes, and a log with no title is still a log. | A field of `watching`: told again at each viewer who comes. A part of `page-health`: a line to read while live, over a name. |
-| The item's own number is `null` where the name has none, and holds nothing up. Taken, for review. | `show-log` alone asks for it, and nothing acts on it. | `unread` without it: "Run next" would halt over a number that it does not need. |
+| The item's own number is `null` where the name has none, and holds nothing up. Taken, for review. | `show-log` writes it down and `page-sales` knows a sale by it, and both have a way without. | `unread` without it: "Run next" would halt over a number that it does not need. |
 | The number that Whatnot puts after a name is taken off it while the item is on sale and once it is sold, and never else. Taken, for review. | `page-run` and `run-sheet` know a product by the name that the line-up gives: with `#23` in it, no start would be seen to have worked, and no product to have had its turn. | The name as it stands: each of the two takes the number off itself. Taking it off in every state: a product's own `#5` would go too. Should Whatnot once leave its number out, such a product loses its own: rare, and seen at once. |
 | `unsold` is told only where the reader saw the auction run with no bidder; else that shape is `idle`. Taken, for review. | By the owner's answer no word tells an unsold item, and two copies show a price with no time, no bidder and nothing under it. By shape alone, a product not yet sold would lose its turn. Both states say that no auction runs, which is all that a start asks. | By how many are left, as the map of the copies has it: the owner does not rely on it either. `unread` for what is not surely an end: "Run next" off with nothing wrong. |
-| The slice is built with no piece for `idle` in the make. Taken, for review. | An auction runs only with a time beside it, by the owner's answer, and in no copy without one is there a sign that one runs; the two of 23 December at 21:04, which nobody has named, are 22 seconds apart. The unsold piece, read afresh, proves the shape. | To wait for a copy saved before a show's first auction: phase 3 would wait. That moment is the owner's try's (line 7). |
+| The slice is built also with no piece for `idle` in the make. Taken, for review. | An auction runs only with a time beside it, by the owner's answer, and in no copy without one is there a sign that one runs; the two of 23 December at 21:04, which nobody has named, are 22 seconds apart. The unsold piece, read afresh, proves the shape. | To wait for a copy saved before a show's first auction: phase 3 would wait. That moment is the owner's try's (line 7). |
+| `sold` says who bought and the item's number, in a slice of their own. Taken, for review. | `page-sales` tells an auction's sale as it is made, whatever tab is open, and this place alone shows it then. Nothing in slices 2 and 3 waits for it. | `page-sales` reading the place itself: two finders for one place, to be mended twice (L1). In slice 2: its work is the finder and the states. |
+| The buyer is the text before Whatnot's words, and those are not looked at. Taken, for review. | All five copies that show a bidder have the two apart. Should Whatnot put them in one text, the shape is another, and the reader says that it cannot read it. | "won!" cut off the end: Whatnot's word in one language, and a name may end so. |
+| `priceIn` and `itemIn` are on the face, as functions of a text. Taken, for review. | An item on sale and its row under "Sold" have to give the same name, number and price, or one sale has two identities. Tried on each text of Behaviour's table and each name of line 1. | The rules written again in `page-sales`: they would part at the first mend. A module for the two: a home for a dozen lines. |
 
 ## 6. Map
 
 - [PLAN.md, Decisions](../PLAN.md#decisions): D10 and D16 for saying
   what cannot be told, D12 for what a copy keeps, D15 for an item as
-  plain text.
+  plain text, D3 and D17 for a buyer's name.
   [LESSONS.md, the lessons](../LESSONS.md#the-lessons): L1, L3, L5.
 - [ARCHITECTURE.md, "The contract every module meets"](../ARCHITECTURE.md#the-contract-every-module-meets):
   what a `page-*` module may use, and how it treats text.
@@ -269,7 +300,10 @@ questions'.
   make, `nowhere`.
 - [status-block.md](status-block.md), [run-sheet.md](run-sheet.md),
   [page-run.md](page-run.md), [show-log.md](show-log.md): who hears
-  it. [page-sales.md](page-sales.md): what was sold, and to whom.
+  it. [page-sales.md](page-sales.md): "A sale", "The identity" and
+  Interface, for what it does with `sold` and the two rules.
+- [make.json](../../fakes/captured/make.json): the piece for `sold`,
+  where the buyer stands.
 - [eslint.config.js](../../eslint.config.js): what a `page-*` module
   may name.
 - `src/page-auction/index.ts`: the face, once the next slice has
@@ -371,22 +405,24 @@ Decided: Both are in: after a sale, the copies of 23 December 2026 at
 
 ## 8. Built
 
-**1, the design of page-auction (2026-12-23), and the look after
-show-log 1 (that day).** Written before any copy was in, from the
-designs around it. The rules of reading were tried outside the
-repository, in Chromium 159, by a throwaway reader on the real
-`page-health` and `lifecycle`, on a made-up page of 42,010 elements: a
-time, a bid, both in one turn, an end with the next item in its place,
-an item of markup, a late listener, a price with no figure and the place
-taken out each went as Behaviour has it. Not tried: the fake's page, a
+**1, the design of page-auction, and the look after show-log 1
+(2026-12-23).** Written before any copy was in. The rules of reading were
+tried outside the repository, in Chromium 159, by a throwaway reader on
+the real `page-health` and `lifecycle`, on a made-up page of 42,010
+elements: the figures are under Decisions. Not tried: the fake's page, a
 make, `remake`, and a time in several words.
 
-**The look after `fake-from-capture` 2 (2026-12-24).** The design
-waited for a piece of `idle`, which no copy surely shows, took an unsold
-item to have a shape of its own, and left the item's number in its name.
-Put right by the copies and the owner's answers: the table of states,
-the number, lines 1 to 3, 7 and 8, and the last three decisions. Tried
-outside the repository on the trees of the eleven copies and the make's
-pieces: each was told as Behaviour has it.
+**The look after `fake-from-capture` 2 (2026-12-24).** Put right by the
+copies and the owner's answers: the table of states, the number, lines 1
+to 3, 7 and 8, and three decisions. Tried on the trees of the eleven
+copies and the make's pieces: each was told as Behaviour has it.
 
 affects: fake-from-capture, page-run, run-sheet, show-log, status-block, try-run-next
+
+**The look after `page-sales`' look (2026-12-24).** `page-sales` now
+tells an auction's sale from `sold`, and asked for its buyer and number
+and for the rules of a price and a name: slice 4, line 9 and the last
+three decisions. `fake-from-capture` has gained a slice for the piece of
+`idle`, so line 7 and a decision allow for it. Tried: the bidder's shape
+in the eleven copies, and the two rules on the texts above. Not tried: a
+reader with the buyer in it, and Chrome.
