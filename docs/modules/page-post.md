@@ -1,6 +1,7 @@
 ---
 module: page-post
-state: designed
+state: approved
+approved: 2026-12-24
 kind: page-actor
 phase: 3
 order: 9
@@ -303,6 +304,14 @@ Decided: Only with Enter, by the owner, 23 December 2026.
 - Decides: the owner
 
 ### Is the newest saved copy of Whatnot's page in the project one that you made late in a show, with a few words in the chat box, not yet sent, and your sales on the screen? Copies with a menu or form open do not count here. The button that sends may show only while words stand there. The builders' test page is made from the newest copy that counts, so that one has to show all of it. It does not keep the words themselves.
+
+Decided: Yes, it is in, but without the sales: the copy of 24 December
+  2026 at 00:43:01 has words in the chat box, not yet sent, and the
+  products beside it. Whatnot never shows the sales and the products
+  together; the sales are in the copy of 23 December at 23:26:41, which
+  has words in the box too. No button to send comes with the words: the
+  one button beside the box, an icon, stands there with the box empty
+  too, by the owner, 24 December 2026.
 
 - Yes, it is in (recommended): late in a show, with no menu or form
   open, type a few words in the chat box, press Capture, and hand the

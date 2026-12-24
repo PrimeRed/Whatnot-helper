@@ -1,6 +1,7 @@
 ---
 module: fake-from-capture
-state: designed
+state: approved
+approved: 2026-12-24
 kind: library
 phase: 2
 order: 1
@@ -408,6 +409,8 @@ owner answered that day.
 ## 7. Open questions
 
 ### Are your saved copies of Whatnot's page in the project? This part makes the page that the builders test on from the copies of your try of the Capture button: one from a private show, and one from a real show with chat and an auction running. It cannot be built before a copy is in, so it waits for your answer.
+
+Decided: Both copies are in, by the owner, 24 December 2026.
 
 - Both copies are in (recommended): you answer this once your try
   is done and a conversation has told you that both files are in

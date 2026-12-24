@@ -16,7 +16,7 @@ again.
 | [`shell`](modules/shell.md) | extension | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 5 of 5 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 5 of 5 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 2 of 2 |
-| [`fake-from-capture`](modules/fake-from-capture.md) | library | designed | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 5 |
+| [`fake-from-capture`](modules/fake-from-capture.md) | library | approved | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 5 |
 | [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`screen`](modules/screen.md) | screen | approved | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 4 |
@@ -25,14 +25,14 @@ again.
 | [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | approved | 3 | `types`, `lifecycle` | 1 of 2 |
-| [`page-lineup`](modules/page-lineup.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`page-auction`](modules/page-auction.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
+| [`page-lineup`](modules/page-lineup.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
+| [`page-auction`](modules/page-auction.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-sales`](modules/page-sales.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`page-run`](modules/page-run.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
+| [`page-run`](modules/page-run.md) | page-actor | approved | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`run-sheet`](modules/run-sheet.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`status-block`](modules/status-block.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`stop-all`](modules/stop-all.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `screen`, `run-sheet`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
-| [`page-post`](modules/page-post.md) | page-actor | designed | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`page-post`](modules/page-post.md) | page-actor | approved | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`chat-box`](modules/chat-box.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `screen`, `page-post`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`log-store`](modules/log-store.md) | background | approved | 3 | `types`, `router`, `shell` | 1 of 3 |
 | [`show-log`](modules/show-log.md) | feature | approved | 3 | `types`, `lifecycle`, `router`, `shell`, `store`, `log-store`, `screen`, `page-health`, `page-chat`, `page-auction`, `page-sales`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
@@ -76,12 +76,13 @@ again.
 
 ## Now
 
-Nothing is ready. `tools/nisse/nisse status` says what each module waits
-for.
+`fake-from-capture` 2: the fake's pages made from the saved copies
+(build, M).
 
 ## Next
 
-Nothing.
+`page-video` 2: finding the video and placing it (build, M), once that
+has landed.
 
 ## Parked
 

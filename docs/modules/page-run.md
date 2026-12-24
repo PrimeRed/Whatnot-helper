@@ -1,6 +1,7 @@
 ---
 module: page-run
-state: designed
+state: approved
+approved: 2026-12-24
 kind: page-actor
 phase: 3
 order: 5
@@ -302,6 +303,10 @@ among them: that is the open questions'.
 
 ### On your computer, how do you start an auction on Whatnot's own screen? The helper will press the same buttons for you, and finds each by the words on it, so it needs them exactly as they read.
 
+Decided: In three presses: "Product Actions" on the product in the list,
+  then "Start Auction" in the menu that opens, then "Start Auction"
+  again under the form that opens, by the owner, 24 December 2026.
+
 - In three presses (recommended): "Product Actions" on the product in
   your list, then "Start auction" in the menu that opens, then "Start
   Auction" under the form that opens. That is how Whatnot's help
@@ -322,6 +327,19 @@ among them: that is the open questions'.
 
 ### What can you set in the form that opens before an auction starts? The helper fills it in with the settings you used last, then checks that the form shows them. If it does not, the helper starts nothing and says so.
 
+Decided: More, in a panel headed "Auction Settings". From top to bottom:
+  "Format": "Sudden Death", a switch, off, with "This means when you're
+  down to 00:01, the last person to bid wins!" "Settings": "Starting
+  Price", a box to type a number in, as 15; "Time", which reads "30
+  sec", with a row of buttons under it that scrolls sideways: 2 sec, 3
+  sec, 5 sec, 7 sec, 10 sec, 15 sec, 20 sec, 30 sec, 45 sec, 1 min, 1
+  min 30 sec, 2 min, 2 min 30 sec, 3 min, 3 min 30 sec, 4 min, 4 min 30
+  sec, 5 min. "Counter-Bid Time", with "When the auction has less than
+  10 seconds remaining, any new bids will reset the timer to the
+  selected amount." and the buttons 2 sec, 3 sec, 5 sec, 7 sec, 10 sec.
+  The button picked is white. At the foot "Cancel" and "Start Auction",
+  and a cross at the top right, by the owner, 24 December 2026.
+
 - Four things (recommended): the starting bid, how long it runs, the
   seconds that a late bid puts the time back to, and Sudden Death on
   or off. That is what Whatnot's help pages name. Say for each
@@ -336,6 +354,10 @@ among them: that is the open questions'.
 - Decides: the owner
 
 ### Are two more saved copies of Whatnot's page in the project: one with the product's menu open, and one with the form open that starts an auction? The builders know Whatnot's page only from your copies, and a copy holds only what is open at that moment. The Capture button may close the menu when you press it, so a way to save it open is built first.
+
+Decided: Both are in: the menu in the copy of 23 December 2026 at
+  20:58:40, the form in that of 20:58:45, by the owner, 24 December
+  2026.
 
 - Both are in (recommended): you answer this once a conversation has
   told you that you can save them, and then that both files are in

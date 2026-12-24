@@ -294,6 +294,12 @@ Decided: In a list that I have to open, by a tab or a button, by the
 
 ### How does one sale read in that list, from its first word to its last? The helper puts the buyer, the item and the price on a label, and tells an auction, a buy-now, an offer and a givvy apart. Your saved copies of Whatnot's page hold no words, so the builders cannot see which is which.
 
+Decided: The item's name with its number first, as "$5 As Seen #26",
+  then its description, "Qty: 1", "Buyer: <the buyer's name>" and "Sold
+  for $5", and a button for a note. No order number and no word for the
+  kind is seen. Buy-now sales, offers and giveaways: I think they look
+  the same, by the owner, 24 December 2026.
+
 - The buyer's name, the item's name and one price, and a word for the
   kind: "Auction", "Buy It Now", "Offer" or "Giveaway" (recommended):
   a givvy has no price, and no sale has an order number. The four
@@ -311,6 +317,9 @@ Decided: In a list that I have to open, by a tab or a button, by the
 - Decides: the owner
 
 ### When you load Whatnot's page again in the middle of a show, which sales stand in that list? The helper keeps no list of its own on the page, so this is how it knows a sale again and prints no label twice.
+
+Decided: All of this show's sales, from the first, with the newest on
+  top, by the owner, 24 December 2026.
 
 - All of this show's sales, from the first, with the newest on top
   (recommended): each is known again, and two purchases that are alike
@@ -361,6 +370,12 @@ Decided: Yes, "the sales", by the owner, 23 December 2026.
 - Decides: the owner
 
 ### Is a saved copy of Whatnot's page in the project that was made while your sales were on the screen? The builders know the page only from your copies, and a copy shows one moment. One press of Capture late in a show, with an auction won, a buy-now, an offer and a givvy among the sales, and if it happens a failed payment, shows them all.
+
+Decided: Yes, but with no failed payment in it, and the builders start
+  with it: the copy of 23 December 2026 at 23:26:41, with "Sold" open
+  and six sales. Which kinds of sale they are is not known. The products
+  are not on the page in it: Whatnot shows either the products or the
+  sales, by the owner, 24 December 2026.
 
 - Yes, with at least an auction won and a failed payment among the
   sales (recommended): you answer this once a conversation has told

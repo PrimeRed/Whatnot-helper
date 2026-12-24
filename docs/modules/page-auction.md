@@ -1,6 +1,7 @@
 ---
 module: page-auction
-state: designed
+state: approved
+approved: 2026-12-24
 kind: page-reader
 phase: 3
 order: 3
@@ -280,6 +281,15 @@ Decided: All the time, by the owner, 23 December 2026.
 
 ### While an auction runs, how does that place on Whatnot's screen read, from its first word to its last? The helper gives the item, the time left and the top bid, and your saved copies of Whatnot's page hold no words, so the builders cannot see which is which.
 
+Decided: The item has a number too: "$5 As Seen" in the list reads "$5
+  As Seen #23" in the auction. Under it stands the description. To the
+  right stand one price, as "$5", and one time, as "00:26", which counts
+  down. Before the first bid nothing else stands there, and the price is
+  the opening price. From the first bid on, the buyer stands above the
+  item, as "<buyer> is winning!", "Bids: 1" stands under the
+  description, and the price is the top bid, by the owner, 24 December
+  2026.
+
 - The item's name, one price and one time (recommended): the name is
   the same as in your list of products, the price is the top bid, or
   the opening price before the first bid, and the time counts down in
@@ -298,6 +308,13 @@ Decided: All the time, by the owner, 23 December 2026.
 
 ### When an auction ends, what does Whatnot show in that place? The helper says whether the item sold, and for how much, only when Whatnot's page says so there. It never works it out from the clock, since a late bid may add time.
 
+Decided: Only a sale shows in words. When it sells: "<buyer> won!" above
+  the item, the item with its number, the price, "Bids: 1", no time, and
+  a button "Unpin Product" underneath. When nobody bids: no word says
+  that it did not sell. The time and the number after the name go, and
+  the name, the description, the price and how many are left, as "642
+  Available", stand there, by the owner, 24 December 2026.
+
 - Both ends show for a few seconds (recommended): that it sold and
   for how much, or that nobody bid, and the two look different. It is
   what the builders took for the test page.
@@ -313,6 +330,12 @@ Decided: All the time, by the owner, 23 December 2026.
 - Decides: the owner
 
 ### Are two more saved copies of Whatnot's page in the project: one saved right after an item sold, and one right after an auction ended with no bid? The builders know Whatnot's page only from your copies, and a copy shows one moment. Without these two the helper cannot learn what an auction's end looks like. Each is one press of Capture while Whatnot still shows the result.
+
+Decided: Both are in: after a sale, the copies of 23 December 2026 at
+  21:01:24 and 21:11:30; after an auction with no bid, that of 24
+  December 2026 at 00:43:01. The one of 23 December at 21:04:29 shows no
+  number available, so it is not to be relied on for an auction with no
+  bid, by the owner, 24 December 2026.
 
 - Both are in (recommended): you answer this once a conversation has
   told you that both files are in the project. The helper then says
