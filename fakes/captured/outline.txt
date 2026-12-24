@@ -1,0 +1,656 @@
+<html>
+ <head>
+  <title>
+   Text
+  </title>
+ </head>
+ <body>
+  <div hidden=""></div>
+  <div></div> x5
+  <div>
+   <div>
+    <header>
+     <nav aria-label="Text">
+      <div>
+       <div>
+        <div>
+         <div>
+          <a href="https://example.invalid/">
+           <div>
+            <div> x2
+             <canvas></canvas> x2
+            </div>
+           </div>
+          </a>
+          <div>
+           <a href="https://example.invalid/">
+            <div>
+             <div>
+              <svg aria-label="Text"></svg>
+             </div>
+            </div>
+            <strong>
+             Text
+            </strong>
+           </a>
+          </div>
+         </div>
+        </div>
+        <div>
+         <div>
+          <a role="link" href="https://example.invalid/"> x2
+           <div>
+            Text
+           </div>
+          </a>
+         </div>
+         <div>
+          <div>
+           <div>
+            <svg aria-label="Text"></svg>
+           </div>
+           <form>
+            <input aria-label="Text" placeholder="Text" type="search" value=""/>
+           </form>
+          </div>
+         </div>
+         <div>
+          <div> x2
+           <button type="button" tabindex="0" aria-label="Text" title="Text">
+            <span>
+             <div>
+              <svg role="presentation"></svg>
+             </div>
+            </span>
+           </button>
+          </div>
+          <button type="button" tabindex="0" aria-label="Text" title="Text"> x2
+           <span>
+            <div>
+             <svg role="presentation"></svg>
+            </div>
+           </span>
+          </button>
+          <span>
+           <a role="button" tabindex="0" aria-label="Text" title="Text" href="https://example.invalid/">
+            <div>
+             <svg role="presentation"></svg>
+            </div>
+           </a>
+           <span></span>
+          </span>
+          <button type="button">
+           <div>
+            <span>
+             <img alt="Text"/>
+             <div></div>
+            </span>
+           </div>
+          </button>
+          <div></div>
+         </div>
+        </div>
+        <div>
+         <button type="button" tabindex="0" aria-label="Text" title="Text"> x2
+          <span>
+           <div>
+            <svg role="presentation"></svg>
+           </div>
+          </span>
+         </button>
+        </div>
+       </div>
+      </div>
+     </nav>
+    </header>
+   </div>
+   <div>
+    <div>
+     <div>
+      <span>
+       <img alt="Text"/>
+       <div></div>
+      </span>
+     </div>
+     <div>
+      <div>
+       Text
+      </div>
+     </div>
+    </div>
+    <div>
+     <div>
+      <section>
+       <header>  <- head
+        <strong title="Text">
+         Text  <- title
+        </strong>
+        <div role="tablist">
+         <ul role="tablist">
+          <li> x6
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text
+           </button>
+          </li>
+          <li>
+           <button type="button" tabindex="0" aria-selected="true" role="tab">
+            Text
+            <div></div>
+           </button>
+          </li>
+         </ul>
+        </div>
+       </header>
+       <div>
+        <input aria-label="Text" placeholder="Text" type="search" value=""/>
+        <button type="button" tabindex="0" aria-pressed="false">
+         <span>
+          Text
+         </span>
+        </button>
+       </div>
+       <div>  <- lineup
+        <div>
+         <div>
+          <strong>
+           Number|Text x2
+          </strong>
+          <div>
+           <label>
+            Text
+           </label>
+           <button type="button" tabindex="0" aria-label="Text">
+            <span>
+             <span aria-hidden="true">
+              <div> x2
+               <svg role="presentation"></svg>
+              </div>
+             </span>
+            </span>
+           </button>
+          </div>
+         </div>
+         <div>
+          <div tabindex="0">
+           <div>
+            <div>  <- waiting
+             <div> x5
+              <div>
+               <section>
+                <div>
+                 <button type="button" tabindex="0">
+                  <img alt="Text"/>
+                 </button>
+                </div>
+                <section>
+                 <section>
+                  <strong> x3
+                   Text
+                  </strong>
+                  <div>
+                   <strong>
+                    Text
+                   </strong>
+                  </div>
+                  <section>
+                   <button type="button" tabindex="0" aria-label="Text">
+                    <span>
+                     Text
+                    </span>
+                   </button>
+                  </section>
+                 </section>
+                </section>
+               </section>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div>
+        <button type="button" tabindex="0">
+         <span>
+          Text
+         </span>
+        </button>
+       </div>
+      </section>
+     </div>
+     <div>
+      <div>
+       <section>
+        <div></div>
+        <div>
+         <div>
+          <div>
+           <svg role="presentation"></svg>
+          </div>
+          <span>
+           Time
+          </span>
+         </div>
+         <button type="button" tabindex="0">
+          <div>
+           <div>
+            <svg aria-label="Text" role="presentation"></svg>
+           </div>
+          </div>
+          <span>
+           Number  <- watching
+          </span>
+         </button>
+         <input aria-label="Text" readonly="" value="Text"/>
+         <button type="button" tabindex="0">
+          <span>
+           <strong>
+            Text
+           </strong>
+          </span>
+         </button>
+        </div>
+       </section>
+      </div>
+      <div>
+       <div>
+        <div></div>
+        <div>  <- video
+         <video aria-hidden="true" tabindex="-1"></video>
+         <img alt="Text" aria-hidden="true"/>
+         <div>
+          <div>
+           <canvas></canvas> x3
+          </div>
+         </div>
+         <canvas></canvas>
+        </div>
+        <div>
+         <div aria-hidden="true"></div>
+         <div>
+          <section>
+           <section>
+            <div>
+             <section>
+              <div> x3
+               <button type="button" tabindex="0">
+                <div>
+                 <div>
+                  <svg aria-label="Text"></svg>
+                 </div>
+                </div>
+                <strong>
+                 Text
+                </strong>
+               </button>
+              </div>
+              <div role="group">
+               <div>
+                <button type="button" tabindex="0">
+                 <div>
+                  <div>
+                   <svg aria-label="Text"></svg>
+                  </div>
+                 </div>
+                 <strong>
+                  Text
+                 </strong>
+                </button>
+               </div>
+              </div>
+              <div>
+               <div>
+                Number
+               </div>
+               <button type="button" tabindex="0">
+                <div>
+                 <div>
+                  <svg aria-label="Text"></svg>
+                 </div>
+                </div>
+                <strong>
+                 Text
+                </strong>
+               </button>
+              </div>
+             </section>
+            </div>
+           </section>
+           <section>  <- auction
+            <section>
+             <section>
+              <section>
+               <section>
+                <section>
+                 <strong> x2
+                  Text
+                 </strong>
+                 <section>
+                  <span>
+                   <span>
+                    Text
+                   </span>
+                  </span>
+                 </section>
+                </section>
+               </section>
+               <section>
+                <div>
+                 Money
+                </div>
+               </section>
+              </section>
+             </section>
+            </section>
+           </section>
+          </section>
+         </div>
+        </div>
+        <div>
+         <div>
+          <video aria-label="Text"></video>
+          <audio aria-label="Text"></audio>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div>
+      <div></div>
+      <div>
+       <div>
+        <div>
+         <ul role="tablist">
+          <li>
+           <button type="button" tabindex="0" aria-selected="true" role="tab">
+            Text
+            <div></div>
+           </button>
+          </li>
+          <li> x2
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text
+           </button>
+          </li>
+         </ul>
+         <button type="button" tabindex="0">
+          <span>
+           <div>
+            <svg role="presentation"></svg>
+           </div>
+           <span>
+            Text
+           </span>
+          </span>
+         </button>
+        </div>
+       </div>
+       <section>  <- chat
+        <h2>
+         <strong>
+          Text
+         </strong>
+        </h2>
+        <section>
+         <div>
+          <div>
+           <div>
+            <button type="button"> x5
+             <strong>
+              Text
+             </strong>
+            </button>
+           </div>
+           <div></div>
+          </div>
+          <div>
+           <button type="button" tabindex="-1" aria-hidden="true">
+            <span>
+             <div>
+              <svg role="presentation"></svg>
+             </div>
+             <span>
+              Text
+             </span>
+            </span>
+           </button>
+           <div tabindex="0">
+            <div>
+             <div>  <- lines
+              <div> x6
+               <div>
+                <div>
+                 <button aria-label="Text" type="button">
+                  <div>
+                   <span>
+                    <img alt="Text"/>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text" type="button">
+                    <strong>
+                     Text
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div> x3
+               <div>
+                <div>
+                 <button aria-label="Text" type="button">
+                  <div>
+                   <span>
+                    <span>
+                     <span>
+                      Text
+                     </span>
+                    </span>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text" type="button">
+                    <strong>
+                     Text
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text" type="button">
+                  <div>
+                   <span>
+                    <img alt="Text"/>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text" type="button">
+                    <strong>
+                     Text
+                    </strong>
+                   </button>
+                   <span>
+                    <div>
+                     <div>
+                      <svg role="presentation"></svg>
+                     </div>
+                     <strong>
+                      Text
+                     </strong>
+                    </div>
+                   </span>
+                  </div>
+                  <span>
+                   Text
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text" type="button">
+                  <div>
+                   <span>
+                    <span>
+                     <span>
+                      Text
+                     </span>
+                    </span>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text" type="button">
+                    <strong>
+                     Text
+                    </strong>
+                   </button>
+                   <div>
+                    <div>
+                     <svg role="presentation"></svg>
+                    </div>
+                    <strong>
+                     Text
+                    </strong>
+                   </div>
+                  </div>
+                  <span>
+                   Text
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+          <div>
+           <div>
+            <form>
+             <button aria-label="Text" type="button">
+              <div>
+               <svg role="presentation"></svg>
+              </div>
+             </button>
+             <div>
+              <input placeholder="Text" value="Text"/>  <- box
+             </div>
+            </form>
+           </div>
+          </div>
+         </div>
+        </section>
+       </section>
+       <div>
+        <section></section> x2
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div>
+   <footer>
+    <div>
+     <section>
+      <a href="https://example.invalid/">
+       <canvas></canvas>
+      </a>
+     </section>
+     <div>
+      <a role="button" tabindex="0" aria-label="Text" href="https://example.invalid/">
+       <div>
+        <svg aria-label="Text"></svg>
+       </div>
+       Text
+      </a>
+     </div>
+     <div>
+      <div> x2
+       <div>
+        <strong>
+         Text
+        </strong>
+       </div>
+       <ul>
+        <li> x4-5
+         <a href="https://example.invalid/">
+          <strong>
+           Text
+          </strong>
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+    <div>
+     <div>
+      <strong title="Text">
+       Text
+      </strong>
+      <a href="https://example.invalid/"> x2
+       <strong>
+        Text
+       </strong>
+      </a>
+      <div>
+       <div>
+        <svg aria-label="Text"></svg>
+       </div>
+       <select aria-label="Text">
+        <option value="Text"> x10
+         Text
+        </option>
+       </select>
+      </div>
+     </div>
+     <div>
+      <a href="https://example.invalid/"> x5
+       <div>
+        <svg aria-label="Text"></svg>
+       </div>
+      </a>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <section aria-label="Text" tabindex="-1" aria-live="polite" aria-atomic="false"></section>
+  <next-route-announcer></next-route-announcer>
+  <div role="button" tabindex="0"> x2
+   <div></div> x2
+  </div>
+  <img/>
+  <img alt=""/>
+  <iframe aria-hidden="true" tabindex="-1"></iframe>
+  <img alt="" aria-hidden="true"/>
+ </body>
+</html>

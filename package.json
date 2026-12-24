@@ -20,6 +20,7 @@
     "secrets": "node tools/checks/secrets.mjs",
     "audit-deps": "node tools/checks/audit.mjs",
     "screenshot": "node tools/checks/screenshot.mjs",
+    "captured": "node src/fake-from-capture/captured.mjs",
     "quick": "pnpm -s typecheck && pnpm -s lint && pnpm -s rules && pnpm -s unit && pnpm -s secrets",
     "full": "pnpm -s typecheck && pnpm -s lint && pnpm -s rules && pnpm -s unit && pnpm -s manifest && pnpm -s e2e && pnpm -s secrets && pnpm -s audit-deps"
   },
