@@ -6,7 +6,7 @@ import { type El, type Make, type Map, type Piece, read, type Saved, type Txt } 
 import { elements, type Find, isElement, words } from './tree';
 
 /** What a made-up page shows. Its words, class names and ids are all of `salt`, so that two differ in each. */
-export type Shown = { salt?: string; lines?: readonly string[]; products?: number; auction?: string };
+export type Shown = { salt?: string; lines?: readonly string[]; products?: number; auction?: string; tab?: 'products' | 'sales' };
 
 const line = {
   say: (salt: string) => `<div class="${salt}"><b>${salt} who</b><span>${salt} words</span></div>`,
@@ -24,7 +24,7 @@ const auctions: Record<string, (salt: string) => string> = {
 };
 
 /** A page of its own, in which nothing runs, with a `div` inside a `p`. */
-export function pageOf({ salt = 'one', lines = kindsOfLine, products = 3, auction = 'selling' }: Shown = {}): Document {
+export function pageOf({ salt = 'one', lines = kindsOfLine, products = 3, auction = 'selling', tab = 'products' }: Shown = {}): Document {
   const said = lines.map((kind) => line[kind as keyof typeof line](salt)).join('');
   const rows = Array.from({ length: products }, (_, at) => `<li class="${salt}"><strong>${salt} ${String(at)}</strong><button type="button" aria-label="${salt}">$2</button></li>`).join('');
   const page = new DOMParser().parseFromString(
@@ -33,7 +33,7 @@ export function pageOf({ salt = 'one', lines = kindsOfLine, products = 3, auctio
     + '<figure><video></video></figure>'
     + `<section aria-label="${salt}"><div role="log" tabindex="0">${said}</div><label for="${salt}-box">${salt}</label><input id="${salt}-box" type="text"></section>`
     + `<section aria-live="polite">${auctions[auction]?.(salt) ?? ''}</section>`
-    + `<aside><h2>${salt}</h2><ul>${rows}</ul></aside>`
+    + `<aside><h2>${salt}</h2>${tab === 'products' ? `<ul>${rows}</ul>` : `<ol><li>${salt} sale</li></ol>`}</aside>`
     + `</main><footer><p></p><img alt="${salt}"></footer></body></html>`,
     'text/html',
   );
@@ -84,6 +84,7 @@ export const map: Map = {
     box: named('input'),
     waiting: named('ul'),
   },
+  away: (page) => named('ol')(page).length > 0,
   kinds: {
     say: { fits: (piece) => kidsAre(piece, 'b', 'span'), words: { who: wordIn('b'), text: wordIn('span') } },
     join: { fits: (piece) => kidsAre(piece, 'i', 'em'), words: { who: wordIn('i'), word: wordIn('em') } },

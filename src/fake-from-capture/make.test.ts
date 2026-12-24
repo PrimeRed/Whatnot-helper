@@ -97,6 +97,27 @@ describe('2. the make is of the latest copy', () => {
     expect(make([savedOf(page, at(21)), copy({})], map)).toEqual({ ok: false, reason: { kind: 'not-once', place: 'lineup', found } });
   });
 
+  it('passes over a later copy with another tab open where the products stand, and takes from it only a kind that the page lacks', () => {
+    const older = copy({ salt: 'older', lines: ['say', 'join'], auction: 'unsold' }, at(20));
+    const page = copy({ salt: 'page', lines: ['say'], auction: 'selling' }, at(21));
+    const sales = copy({ salt: 'sales', lines: ['say', 'join', 'notice'], auction: 'sold', tab: 'sales' }, at(22));
+    const result = made([older, sales, page]);
+    expect(result.copy).toBe(page.name);
+    expect(result.page.tree).toEqual(emptied(page.root));
+    expect(result.from).toEqual({ join: sales.name, notice: sales.name, sold: sales.name, unsold: older.name });
+    expect(result.lacks).toEqual(['idle']);
+  });
+
+  it('a later copy without the products and with no other tab open is not passed over', () => {
+    const broken = pageOf({});
+    broken.querySelector('ul')?.remove();
+    expect(make([copy({}), savedOf(broken, at(21))], map)).toEqual({ ok: false, reason: { kind: 'not-once', place: 'waiting', found: 0 } });
+  });
+
+  it('with another tab open in every copy there is no make', () => {
+    expect(make([copy({ tab: 'sales' }), copy({ tab: 'sales' }, at(21))], map)).toEqual({ ok: false, reason: { kind: 'not-once', place: 'waiting', found: 0 } });
+  });
+
   it('a place that Whatnot\'s page may be without has no spot where the map has none', () => {
     const { seller, ...places } = map.places;
     expect(seller).toBeDefined();

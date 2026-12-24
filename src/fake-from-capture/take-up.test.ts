@@ -99,6 +99,39 @@ describe('3. a new saved copy is taken up by one command', () => {
     expect(files()).toEqual(before);
   });
 
+  it('with a later copy that has another tab open, writes the page of the one before it, and names the one passed over', () => {
+    save(early, at(20));
+    run();
+    const latest = save(late, at(22));
+    const sales = save({ salt: 'three', auction: 'sold', tab: 'sales' }, at(23));
+    const passed = `Passed over: ${sales}, which is later. Another tab than the products' is open in it.`;
+    const told = run();
+    expect(told.code).toBe(0);
+    expect(told.lines[0]).toContain(`${latest}, made 2026-12-22`);
+    expect(told.lines[1]).toBe(passed);
+    expect(told.lines).toContain(`From a later copy: sold, from ${sales}.`);
+    expect(told.lines.join()).not.toContain('From an older copy');
+    const after = files();
+    expect((JSON.parse(after['captured/make.json'] ?? '') as Make).copy).toBe(latest);
+    expect((after['captured/outline.txt'] ?? '').replace(/ {2}<- .*$/gm, '').trimEnd().split('\n')).toEqual(outline(savedOf(pageOf(late)).root));
+
+    expect(run()).toEqual({ code: 0, lines: [`Nothing to do: fakes/captured/ is already of ${latest}.`, passed] });
+    expect(files()).toEqual(after);
+  });
+
+  it('with a place not found in the copy that gives the page, names that copy and the one passed over', () => {
+    const page = save(late, at(22), (broken) => { broken.querySelector('[role="log"]')?.removeAttribute('role'); });
+    const sales = save({ tab: 'sales' }, at(23));
+    expect(run()).toEqual({
+      code: 1,
+      lines: [
+        `In ${page} the map finds \`lines\` 0 times, and has to find it once.`,
+        `Passed over: ${sales}, which is later. Another tab than the products' is open in it.`,
+        'Nothing was written.',
+      ],
+    });
+  });
+
   it('takes a copy up also where the one before is no longer there, and says so', () => {
     const gone = save(early, at(20));
     run();
@@ -134,6 +167,33 @@ describe('3. a new saved copy is taken up by one command', () => {
 
 describe("3. the project's own page", () => {
   const root = join(import.meta.dirname, '..', '..');
+
+  it("passes over the owner's copy with \"Sold\" open, and takes the page from the one before it", async () => {
+    const [products, sales] = ['whatnot-page-2026-12-23-211130.txt', 'whatnot-page-2026-12-23-232641.txt'];
+    for (const name of [products, sales]) put(name, readFileSync(join(root, 'captures', name), 'utf8'));
+    const { whatnot } = await import('@/fake-from-capture');
+    const told = takeUp({ captures: join(base, 'captures'), captured: join(base, 'captured') }, whatnot);
+    expect(told.code).toBe(0);
+    expect(told.lines).toContain(`Passed over: ${sales}, which is later. Another tab than the products' is open in it.`);
+    expect((JSON.parse(files()['captured/make.json'] ?? '') as Make).copy).toBe(products);
+  });
+
+  it.each([
+    ['none', 'aria-selected="true"', 'aria-selected="false"'],
+    // The first that is shut is before "Sold", and the second is "Auction".
+    ['two, of which one is "Auction",', /(aria-selected="false"[^]*?)aria-selected="false"/, '$1aria-selected="true"'],
+  ])('does not pass over a copy with %s of its tabs open, which the map does not know', async (_, from, to) => {
+    const [products, sales] = ['whatnot-page-2026-12-23-211130.txt', 'whatnot-page-2026-12-23-232641.txt'];
+    put(products, readFileSync(join(root, 'captures', products), 'utf8'));
+    const text = readFileSync(join(root, 'captures', sales), 'utf8');
+    const tabs = text.indexOf('<div role="tablist">');
+    put(sales, text.slice(0, tabs) + text.slice(tabs).replace(from, to));
+    const { whatnot } = await import('@/fake-from-capture');
+    expect(takeUp({ captures: join(base, 'captures'), captured: join(base, 'captured') }, whatnot)).toEqual({
+      code: 1,
+      lines: [`In ${sales} the map finds \`waiting\` 0 times, and has to find it once.`, 'Nothing was written.'],
+    });
+  });
 
   it('is what the command writes from the copies that its make names', async () => {
     const held = Object.fromEntries(readdirSync(join(root, 'fakes', 'captured')).map((name) => [`captured/${name}`, readFileSync(join(root, 'fakes', 'captured', name), 'utf8')]));

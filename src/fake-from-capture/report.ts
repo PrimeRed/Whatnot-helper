@@ -13,17 +13,25 @@ type Taken = { copy: Saved; made: Make };
 /** The make until then, and the copy that it was of, where that is still there. */
 type Before = { copy: Saved | undefined; made: Make };
 
+/** A line for each later copy that did not give the page, so that none is left out in silence. */
+export const passedOver = (passed: readonly Saved[]): string[] =>
+  passed.map(({ name }) => `Passed over: ${name}, which is later. Another tab than the products' is open in it.`);
+
 /** The report of a take-up. */
-export function reportOf({ copy, made, before }: Taken & { before: Before | undefined }, map: Map): string[] {
+export function reportOf({ copy, made, passed = [], before }: Taken & { passed?: readonly Saved[]; before: Before | undefined }, map: Map): string[] {
   const [day, time] = copy.made.split(' ');
   const { unread } = copy.took;
   const listed = (what: string, all: readonly string[], between = ', ') => (all.length > 0 ? [`${what}: ${all.join(between)}.`] : []);
+  const later = new Set(passed.map(({ name }) => name));
+  const from = (isLater: boolean) => Object.entries(made.from).filter(([, name]) => later.has(name) === isLater).map(([kind, name]) => `${kind}, from ${name}`);
   return [
     `${copy.name}, made ${day ?? ''} at ${time ?? ''} by Whatnot-helper ${copy.version}: ${String(sizeOf(copy.root))} elements.`,
+    ...passedOver(passed),
     ...(unread === 0 ? [] : [`Not read: ${unread === 1 ? '1 frame or walled-off part. What is inside it is' : `${String(unread)} frames or walled-off parts. What is inside them is`} in no copy.`]),
     ...against(before, copy, map),
     'Every place found.',
-    ...listed('From an older copy', Object.entries(made.from).map(([kind, name]) => `${kind}, from ${name}`), '; '),
+    ...listed('From an older copy', from(false), '; '),
+    ...listed('From a later copy', from(true), '; '),
     ...listed('In no copy', made.lacks),
     ...(before ? [...listed('At another spot', movedIn(before.made.page, made.page)), ...listed('Another kind of text', otherTexts(before.made, made), '; ')] : []),
   ];

@@ -20,4 +20,6 @@ export type Map = {
   places: Readonly<Record<(typeof always)[number], Find> & Partial<Record<Place, Find>>>;
   /** A kind that the copies do not tell is left out, and the make lacks it. */
   kinds: Readonly<Partial<Record<Kind, Shape>>>;
+  /** Whether the page shows something else where the products stand, by a tab that the seller opened. Such a copy never gives the page. */
+  away?: (page: El) => boolean;
 };
