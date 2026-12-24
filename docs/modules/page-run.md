@@ -302,6 +302,10 @@ among them: that is the open questions'.
 
 ### On your computer, how do you start an auction on Whatnot's own screen? The helper will press the same buttons for you, and finds each by the words on it, so it needs them exactly as they read.
 
+Decided: In three presses: "Product Actions" on the product in the list,
+  then "Start Auction" in the menu that opens, then "Start Auction"
+  again under the form that opens, by the owner, 24 December 2026.
+
 - In three presses (recommended): "Product Actions" on the product in
   your list, then "Start auction" in the menu that opens, then "Start
   Auction" under the form that opens. That is how Whatnot's help
