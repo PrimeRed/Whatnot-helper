@@ -10,7 +10,7 @@ files: [src/show-log/**, e2e/show-log/**]
 sources: [docs/sources/show-log-note.md]
 connectors: []
 done_check: "pnpm -s unit src/show-log/ && pnpm -s e2e e2e/show-log/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of show-log", size: S, state: landed}
   - {id: 2, kind: build, title: "the switch with its plain line, and writing a show down", size: M, state: todo}

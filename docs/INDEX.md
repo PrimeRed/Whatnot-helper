@@ -16,7 +16,7 @@ again.
 | [`shell`](modules/shell.md) | extension | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 5 of 5 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 5 of 5 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 2 of 2 |
-| [`fake-from-capture`](modules/fake-from-capture.md) | library | building | 2 | `types`, `fake-whatnot`, `page-capture` | 2 of 5 |
+| [`fake-from-capture`](modules/fake-from-capture.md) | library | building, to be looked over | 2 | `types`, `fake-whatnot`, `page-capture` | 2 of 5 |
 | [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | built | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 2 of 2 |
 | [`screen`](modules/screen.md) | screen | built | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 4 of 4 |
@@ -26,17 +26,17 @@ again.
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | approved | 3 | `types`, `lifecycle` | 1 of 2 |
 | [`page-lineup`](modules/page-lineup.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`page-auction`](modules/page-auction.md) | page-reader | approved, to be looked over | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
+| [`page-auction`](modules/page-auction.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-sales`](modules/page-sales.md) | page-reader | designed, to be looked over | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-run`](modules/page-run.md) | page-actor | approved, to be looked over | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`run-sheet`](modules/run-sheet.md) | feature | approved, to be looked over | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`status-block`](modules/status-block.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`status-block`](modules/status-block.md) | feature | approved, to be looked over | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`stop-all`](modules/stop-all.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `screen`, `run-sheet`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`page-post`](modules/page-post.md) | page-actor | approved, to be looked over | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`chat-box`](modules/chat-box.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `screen`, `page-post`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`log-store`](modules/log-store.md) | background | approved | 3 | `types`, `router`, `shell` | 1 of 3 |
-| [`show-log`](modules/show-log.md) | feature | approved | 3 | `types`, `lifecycle`, `router`, `shell`, `store`, `log-store`, `screen`, `page-health`, `page-chat`, `page-auction`, `page-sales`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`try-run-next`](modules/try-run-next.md) | walkthrough | approved | 3 | `shell`, `fake-whatnot`, `fake-from-capture`, `screen`, `action-guard`, `page-lineup`, `page-auction`, `page-sales`, `page-run`, `run-sheet`, `status-block`, `stop-all`, `page-post`, `chat-box`, `log-store`, `show-log` | 1 of 2 |
+| [`show-log`](modules/show-log.md) | feature | approved, to be looked over | 3 | `types`, `lifecycle`, `router`, `shell`, `store`, `log-store`, `screen`, `page-health`, `page-chat`, `page-auction`, `page-sales`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
+| [`try-run-next`](modules/try-run-next.md) | walkthrough | approved, to be looked over | 3 | `shell`, `fake-whatnot`, `fake-from-capture`, `screen`, `action-guard`, `page-lineup`, `page-auction`, `page-sales`, `page-run`, `run-sheet`, `status-block`, `stop-all`, `page-post`, `chat-box`, `log-store`, `show-log` | 1 of 2 |
 | [`buyers`](modules/buyers.md) | background | stub, to be looked over | 4 | `types`, `log-store`, `router` | 0 of 3 |
 | [`label-maker`](modules/label-maker.md) | library | stub | 4 | `types` | 0 of 2 |
 | [`print-helper`](modules/print-helper.md) | program | stub, to be looked over | 4 | `types` | 0 of 3 |
@@ -76,8 +76,8 @@ again.
 
 ## Now
 
-`page-auction` look: the look over its design, which another slice's
-work affected (design, S).
+`fake-from-capture` look: the look over its design, which another
+slice's work affected (design, S).
 
 ## Next
 
