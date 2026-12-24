@@ -11,7 +11,7 @@ again.
 | [`types`](modules/types.md) | library | built | 1 |  | 2 of 2 |
 | [`lifecycle`](modules/lifecycle.md) | library | built | 1 |  | 2 of 2 |
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
-| [`store`](modules/store.md) | background | built, to be looked over | 1 | `types`, `router` | 3 of 3 |
+| [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 3 of 3 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | building | 1 |  | 4 of 7 |
 | [`shell`](modules/shell.md) | extension | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 5 of 5 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 5 of 5 |
@@ -76,13 +76,13 @@ again.
 
 ## Now
 
-`store` look: the look over its design, which another slice's work
-affected (design, S).
+`screen` 3: the notice line and the way back to Whatnot's own screen
+(build, S).
 
 ## Next
 
-`screen` 3: the notice line and the way back to Whatnot's own screen
-(build, S), once that has landed.
+`screen` 4: dragging the video aside, its place kept (build, S), once
+that has landed.
 
 ## Parked
 

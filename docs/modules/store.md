@@ -10,7 +10,7 @@ files: [src/store/**, e2e/store/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/store/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of store", size: S, state: landed}
   - {id: 2, kind: build, title: "saving and reading, closed to the page's script", size: M, state: landed}
@@ -48,12 +48,14 @@ on the list says:
 | Who reaches it | It is inside, the background part's alone (`open: false`), or open. An open item is read by the page's script and by the helper's own pages alike, and saved by those its line names in `savedBy`: `page`, `own`, both or neither. Neither word has a default. |
 | `check` | Of an item that someone outside may save: the door's check of its value, made of `router`'s forms. |
 
-The list starts with one item, this module's own and inside:
-`store.tidied`, the helper's version that last tidied. A module
-whose design keeps something adds its line in the slice that builds
-what keeps it, and takes the line out in the slice that takes that
-out. No item holds a secret: a sealed one is no plain data, and the
-type check refuses it.
+One item is this module's own, and inside: `store.tidied`, the
+helper's version that last tidied. The others stand in the code
+alone (Map), and what each holds is in its own module's doc:
+`screen.look` was the first ([screen.md](screen.md#data-and-state)).
+A module whose design keeps something adds its line in the slice
+that builds what keeps it, and takes the line out in the slice that
+takes that out. No item holds a secret: a sealed one is no plain
+data, and the type check refuses it.
 
 **In the background part.** Each gives a result, and never throws.
 
@@ -122,10 +124,9 @@ of it is kept. A read of an item that is not open is `denied` too,
 should the door and the list ever be out of step. `askRead` and
 `askSave` send those asks through `router`'s `ask`, one item to a
 call, and pass its answer on with the door's own reasons among
-them. Until an item is open there is nothing to ask for: the door
-refuses every `store.read` with `shape`, and `store.save` asks
-nothing and keeps nothing. A save that names no item is answered
-without a call of the area.
+them. A reason brings no value, and no `start` either: what a part
+goes by then is its own design's to say. A save that names no item
+is answered without a call of the area.
 
 **What goes into the page's script.** A part of it that imports
 `askRead` or `askSave` takes along what that one uses, `ask` among
@@ -161,8 +162,10 @@ other refusal, and no text of Chrome's crosses.
 - The links out: that none builds an address from an item the
   page's script may save ([router.md](router.md)).
 - Word of a change. A part that is open while another saves keeps
-  what it read. A tell needs `router`'s door for tells, and both are
-  lines in `docs/QUEUE.md`.
+  what it read, and its own next save puts the whole item back as it
+  knows it: of the three choices that `screen.look` holds, a save in
+  one tab can undo one made in another. A tell needs `router`'s door
+  for tells, and both are lines in `docs/QUEUE.md`.
 - An area in memory alone, for what must never reach the disk:
   nothing asks for one yet (`docs/QUEUE.md`).
 
@@ -201,8 +204,9 @@ function askSave<I extends SavedOutside>(item: I, value: Kept<I>): Promise<Resul
   the two kinds in `types`, by the slice that adds it: its name in
   what `store.read` asks and its value in what that answers, and in
   what `store.save` asks a field with its value or `null`, where
-  someone outside may save it. The type check holds the two together
-  at `entries` (line 7).
+  someone outside may save it. Where both kinds hold the value, its
+  shape is named once there ([types.md](types.md#2-behaviour)). The
+  type check holds the two together at `entries` (line 7).
 - The module is made for any list of items, and what it exports is
   that for the project's list. Its tests use lists of their own, so
   an item that another module's slice adds changes no test here.
@@ -268,7 +272,7 @@ person nothing, and each can be undone later.
 | The helper's own pages go by message too, though Chrome would let them reach the area. Taken, and kept, as the owner answered on 22 December 2026. | One way in, through the door: the check of the shape and who may save hold for a page as for the script. | The own pages calling the area themselves: lint refuses it, and each item would have two ways in. |
 | Each item lies under a key of its own with its version, and an older value is renewed when it is read. A read writes nothing. Taken, and kept, as the owner answered on 22 December 2026. | Nothing has to run before the first read after an update, and a sleep (L2) cannot leave a renewal half done. A save of one item rewrites that item alone. | One version for all, renewed in one run at the update: every read would wait for it. Everything under one key: two savers would lose each other's items. |
 | After an update, what is no longer on the list is removed. Taken, and kept, as the owner answered on 22 December 2026. | Kept no longer than needed (D3): no code can read it again, and nothing else would ever remove it. | Leaving it until the helper is removed: an item dropped by mistake would then lose no seller's value. The list is a sensitive path, and an item leaves it in a slice that says so. |
-| A save replaces the whole item, and the later of two stands. Taken, and kept, as the owner answered on 22 December 2026. | The items are small wholes, and no lock outlives the background part's sleep. | A change in place, read and written as one step: nothing needs it yet. |
+| A save replaces the whole item, and the later of two stands. Taken, and kept, as the owner answered on 22 December 2026. | The items are small wholes, and no lock outlives the background part's sleep. | A change in place, read and written as one step. Two tabs that each save `screen.look` could use it, but the other tab would still show its old choice: word of a change mends both (What it leaves to others). |
 | One reason, `failed`, for all that Chrome refuses, a full area among it. Taken, and kept, as the owner answered on 22 December 2026. | No module would do anything else for one than for the other, and no text of Chrome's crosses (D13). Settings and small state stay far under 10 MB. | A reason of its own for a full area. |
 | Everything is kept for good, and nothing in memory alone. No word of a change is sent. Taken, and kept, as the owner answered on 22 December 2026. | Nothing asks for either yet. An item's line can later say where it lies, and a tell waits for `router`'s door for tells. | The area Chrome holds in memory, now, for what must not reach the disk (D17). A tell, now. |
 | Where Chrome refused the closing, the next call asks again. Taken, for review, on 2026-12-23. | Nothing is touched until Chrome agrees, so asking again risks nothing, and one refusal does not cost the seller every setting until the next waking. | Holding the refusal for as long as the waking lasts: one failed call, and nothing is read or kept for that long. |
@@ -294,6 +298,12 @@ person nothing, and each can be undone later.
 - [tools/checks/manifest.mjs](../../tools/checks/manifest.mjs):
   `PERMISSIONS` lets a manifest ask for `storage`.
 - [secrets.md](secrets.md): keeps its own in the same area.
+- [screen.md](screen.md): keeps the first open item, and is the
+  pattern for a part that asks for one and saves it.
+- "Data and state" of [quiet-chat.md](quiet-chat.md),
+  [stop-all.md](stop-all.md), [run-sheet.md](run-sheet.md) and
+  [show-log.md](show-log.md): the items designed and not yet built. A
+  look at this module needs no more of those docs than that.
 - [shell.md](shell.md): calls `shut`, fills the door's table, owns
   the manifest, and is where this is proved on Chromium.
 - `wxt/testing/fake-browser`, in the installed WXT: its in-memory
@@ -325,6 +335,6 @@ None.
 
 Built on 2026-12-23, in two build slices after the design of
 2026-12-17 and a look at it. What they settled is in the sections
-above. `screen`'s doc still asks for a second face here, which it no
-longer needs.
+above. Looked over on 2026-12-24, after `screen` opened the first
+item: the design holds, and no code here had to change for it.
 affects: types, screen
