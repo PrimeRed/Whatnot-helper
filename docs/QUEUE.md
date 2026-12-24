@@ -157,6 +157,7 @@ decision or a fix. Only open lines stay.
 ## Defects
 
 Each line names its module: `- <module>: <what is wrong>`.
+- screen: Whatnot's page throws out what it did not put there as it finishes loading. At the owner's first try on a real show, on 2026-12-23, the Capture button showed and went once the products had loaded; `src/page-capture/box.ts` now looks once a second and puts its box back. The helper's screen, which is to stand in the same page, needs the same, and so may `shell`'s mark on the page's root, which a new root would lack. For the look of each before `screen` is built.
 - page-capture: `cleanCapture` in `tools/checks/rules.mjs`, whose patterns this module repeats, finds an address with no scheme, as `//real.example/a`, only where a letter or a digit stands right before it: its pattern begins with `\b`, so one after a quote or a space passes. `src/page-capture/clean.ts` repeats the pattern as it is. The scrubber's own lists let no such address through, so nothing leaks today; the second check is weaker than it looks. Both are to change together (D12, D19).
 - `docs/modules/lifecycle.md`, Decisions, says that jsdom lacks `reportError`. The installed jsdom 31.3.0 has it, and `page-health`'s tests use it (2026-12-23). `lifecycle` works either way: a word to put right when that doc is next looked over.
 - `docs/modules/store.md`, Built, still says that `screen`'s doc asks for a second face there. Since `screen`'s look after `store` 3 it does not. For a garden slice or `store`'s next look.

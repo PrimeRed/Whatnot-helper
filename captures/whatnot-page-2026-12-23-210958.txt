@@ -1,0 +1,1286 @@
+<!--
+A copy of Whatnot's seller page: its structure, and nothing real.
+Made by Whatnot-helper 0.0.0 on 2026-12-23 at 21:09, in your own
+browser. It was sent nowhere.
+
+Taken out before this file was written:
+- Texts, 223: every name, message, price and title. Each now reads
+  Text, Number, Money or Time, and a number of its own.
+- Addresses, 181: a link now leads to https://example.invalid/
+- Scripts, 111.
+- Pictures and videos, 59: the place of each is kept, empty.
+- Ids, 33: where the page points to one, a made-up id stands.
+- Other names and values of Whatnot's own code, 1526: class names,
+  styles and the like.
+- Not read, 2: the inside of each frame and walled-off part.
+-->
+<html>
+ <head>
+  <title>
+   Text 1
+  </title>
+ </head>
+ <body>
+  <div hidden=""></div>
+  <div></div>
+  <div></div>
+  <div>
+   <div>
+    <header>
+     <nav aria-label="Text 2">
+      <div>
+       <div>
+        <div>
+         <div>
+          <a href="https://example.invalid/">
+           <div>
+            <div>
+             <canvas></canvas>
+             <canvas></canvas>
+            </div>
+            <div>
+             <canvas></canvas>
+             <canvas></canvas>
+            </div>
+           </div>
+          </a>
+          <div>
+           <a href="https://example.invalid/">
+            <div>
+             <div>
+              <svg aria-label="Text 3"></svg>
+             </div>
+            </div>
+            <strong>
+             Text 4
+            </strong>
+           </a>
+          </div>
+         </div>
+        </div>
+        <div>
+         <div>
+          <a role="link" href="https://example.invalid/">
+           <div>
+            Text 5
+           </div>
+          </a>
+          <a role="link" href="https://example.invalid/">
+           <div>
+            Text 6
+           </div>
+          </a>
+         </div>
+         <div>
+          <div>
+           <div>
+            <svg aria-label="Text 7"></svg>
+           </div>
+           <form>
+            <input aria-label="Text 8" placeholder="Text 9" type="search" value=""/>
+           </form>
+          </div>
+         </div>
+         <div>
+          <div>
+           <button type="button" tabindex="0" aria-label="Text 10" title="Text 11">
+            <span>
+             <div>
+              <svg role="presentation"></svg>
+             </div>
+            </span>
+           </button>
+          </div>
+          <button type="button" tabindex="0" aria-label="Text 12" title="Text 13">
+           <span>
+            <div>
+             <svg role="presentation"></svg>
+            </div>
+           </span>
+          </button>
+          <span>
+           <a role="button" tabindex="0" aria-label="Text 14" title="Text 15" href="https://example.invalid/">
+            <div>
+             <svg role="presentation"></svg>
+            </div>
+           </a>
+           <span></span>
+          </span>
+          <button type="button" tabindex="0" aria-label="Text 16" title="Text 17">
+           <span>
+            <div>
+             <svg role="presentation"></svg>
+            </div>
+           </span>
+          </button>
+          <div>
+           <button type="button" tabindex="0" aria-label="Text 18" title="Text 19">
+            <span>
+             <div>
+              <svg role="presentation"></svg>
+             </div>
+            </span>
+           </button>
+          </div>
+          <button type="button">
+           <div>
+            <span>
+             <img alt="Text 20"/>
+             <div></div>
+            </span>
+           </div>
+          </button>
+          <div></div>
+         </div>
+        </div>
+        <div>
+         <button type="button" tabindex="0" aria-label="Text 21" title="Text 22">
+          <span>
+           <div>
+            <svg role="presentation"></svg>
+           </div>
+          </span>
+         </button>
+         <button type="button" tabindex="0" aria-label="Text 23" title="Text 24">
+          <span>
+           <div>
+            <svg role="presentation"></svg>
+           </div>
+          </span>
+         </button>
+        </div>
+       </div>
+      </div>
+     </nav>
+    </header>
+   </div>
+   <div>
+    <div>
+     <div>
+      <span>
+       <img alt="Text 25"/>
+       <div></div>
+      </span>
+     </div>
+     <div>
+      <div>
+       Text 26
+      </div>
+     </div>
+    </div>
+    <div>
+     <div>
+      <section>
+       <header>
+        <strong title="Text 27">
+         Text 28
+        </strong>
+        <div role="tablist">
+         <ul role="tablist">
+          <li>
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text 29
+           </button>
+          </li>
+          <li>
+           <button type="button" tabindex="0" aria-selected="true" role="tab">
+            Text 30
+            <div></div>
+           </button>
+          </li>
+          <li>
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text 31
+           </button>
+          </li>
+          <li>
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text 32
+           </button>
+          </li>
+          <li>
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text 33
+           </button>
+          </li>
+          <li>
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text 34
+           </button>
+          </li>
+          <li>
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text 35
+           </button>
+          </li>
+         </ul>
+        </div>
+       </header>
+       <div>
+        <input aria-label="Text 36" placeholder="Text 37" type="search" value=""/>
+        <button type="button" tabindex="0" aria-pressed="false">
+         <span>
+          Text 38
+         </span>
+        </button>
+       </div>
+       <div>
+        <div>
+         <div>
+          <strong>
+           Number 39
+           Text 40
+          </strong>
+          <div>
+           <label>
+            Text 41
+           </label>
+           <button type="button" tabindex="0" aria-label="Text 42" disabled="">
+            <span>
+             <span aria-hidden="true">
+              <div>
+               <svg role="presentation"></svg>
+              </div>
+              <div>
+               <svg role="presentation"></svg>
+              </div>
+             </span>
+            </span>
+           </button>
+          </div>
+         </div>
+         <div>
+          <div tabindex="0">
+           <div>
+            <div>
+             <div>
+              <div>
+               <section>
+                <div>
+                 <button type="button" tabindex="0">
+                  <img alt="Text 43"/>
+                 </button>
+                </div>
+                <section>
+                 <section>
+                  <strong>
+                   Text 44
+                  </strong>
+                  <strong>
+                   Text 45
+                  </strong>
+                  <strong>
+                   Text 46
+                  </strong>
+                  <section>
+                   <button type="button" tabindex="0" aria-label="Text 47">
+                    <span>
+                     Text 48
+                    </span>
+                   </button>
+                  </section>
+                 </section>
+                </section>
+               </section>
+              </div>
+             </div>
+             <div>
+              <div>
+               <section>
+                <div>
+                 <button type="button" tabindex="0">
+                  <img alt="Text 49"/>
+                 </button>
+                </div>
+                <section>
+                 <section>
+                  <strong>
+                   Text 50
+                  </strong>
+                  <strong>
+                   Text 51
+                  </strong>
+                  <strong>
+                   Text 52
+                  </strong>
+                  <section>
+                   <button type="button" tabindex="0" aria-label="Text 53">
+                    <span>
+                     Text 54
+                    </span>
+                   </button>
+                  </section>
+                 </section>
+                </section>
+               </section>
+              </div>
+             </div>
+             <div>
+              <div>
+               <section>
+                <div>
+                 <button type="button" tabindex="0">
+                  <img alt="Text 55"/>
+                 </button>
+                </div>
+                <section>
+                 <section>
+                  <strong>
+                   Text 56
+                  </strong>
+                  <strong>
+                   Text 57
+                  </strong>
+                  <strong>
+                   Text 58
+                  </strong>
+                  <section>
+                   <button type="button" tabindex="0" aria-label="Text 59">
+                    <span>
+                     Text 60
+                    </span>
+                   </button>
+                  </section>
+                 </section>
+                </section>
+               </section>
+              </div>
+             </div>
+             <div>
+              <div>
+               <section>
+                <div>
+                 <button type="button" tabindex="0">
+                  <img alt="Text 61"/>
+                 </button>
+                </div>
+                <section>
+                 <section>
+                  <strong>
+                   Text 62
+                  </strong>
+                  <strong>
+                   Text 63
+                  </strong>
+                  <strong>
+                   Text 64
+                  </strong>
+                  <section>
+                   <button type="button" tabindex="0" aria-label="Text 65">
+                    <span>
+                     Text 66
+                    </span>
+                   </button>
+                  </section>
+                 </section>
+                </section>
+               </section>
+              </div>
+             </div>
+             <div>
+              <div>
+               <section>
+                <div>
+                 <button type="button" tabindex="0">
+                  <img alt="Text 67"/>
+                 </button>
+                </div>
+                <section>
+                 <section>
+                  <strong>
+                   Text 68
+                  </strong>
+                  <strong>
+                   Text 69
+                  </strong>
+                  <strong>
+                   Text 70
+                  </strong>
+                  <section>
+                   <button type="button" tabindex="0" aria-label="Text 71">
+                    <span>
+                     Text 72
+                    </span>
+                   </button>
+                  </section>
+                 </section>
+                </section>
+               </section>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div>
+        <button type="button" tabindex="0">
+         <span>
+          Text 73
+         </span>
+        </button>
+       </div>
+      </section>
+     </div>
+     <div>
+      <div>
+       <section>
+        <div></div>
+        <div>
+         <div>
+          <div>
+           <svg role="presentation"></svg>
+          </div>
+          <span>
+           Time 74
+          </span>
+         </div>
+         <button type="button" tabindex="0">
+          <div>
+           <div>
+            <svg aria-label="Text 75" role="presentation"></svg>
+           </div>
+          </div>
+          <span>
+           Number 76
+          </span>
+         </button>
+         <input aria-label="Text 77" readonly="" value="Text 78"/>
+         <button type="button" tabindex="0">
+          <span>
+           <strong>
+            Text 79
+           </strong>
+          </span>
+         </button>
+        </div>
+       </section>
+      </div>
+      <div>
+       <div>
+        <div></div>
+        <div>
+         <video aria-hidden="true" tabindex="-1"></video>
+         <img alt="Text 80" aria-hidden="true"/>
+         <div>
+          <div>
+           <canvas></canvas>
+           <canvas></canvas>
+           <canvas></canvas>
+          </div>
+         </div>
+         <canvas></canvas>
+        </div>
+        <div>
+         <div aria-hidden="true"></div>
+         <div>
+          <section>
+           <section>
+            <div>
+             <section>
+              <div>
+               <button type="button" tabindex="0">
+                <div>
+                 <div>
+                  <svg aria-label="Text 81"></svg>
+                 </div>
+                </div>
+                <strong>
+                 Text 82
+                </strong>
+               </button>
+              </div>
+              <div role="group">
+               <div>
+                <button type="button" tabindex="0">
+                 <div>
+                  <div>
+                   <svg aria-label="Text 83"></svg>
+                  </div>
+                 </div>
+                 <strong>
+                  Text 84
+                 </strong>
+                </button>
+               </div>
+              </div>
+              <div>
+               <button type="button" tabindex="0">
+                <div>
+                 <div>
+                  <svg aria-label="Text 85"></svg>
+                 </div>
+                </div>
+                <strong>
+                 Text 86
+                </strong>
+               </button>
+              </div>
+              <div>
+               <button type="button" tabindex="0">
+                <div>
+                 <div>
+                  <svg aria-label="Text 87"></svg>
+                 </div>
+                </div>
+                <strong>
+                 Text 88
+                </strong>
+               </button>
+              </div>
+              <div>
+               <div>
+                Number 89
+               </div>
+               <button type="button" tabindex="0">
+                <div>
+                 <div>
+                  <svg aria-label="Text 90"></svg>
+                 </div>
+                </div>
+                <strong>
+                 Text 91
+                </strong>
+               </button>
+              </div>
+             </section>
+            </div>
+           </section>
+           <section>
+            <section>
+             <section>
+              <div>
+               <button type="button">
+                <div>
+                 <span>
+                  <img alt="Text 92"/>
+                  <div></div>
+                 </span>
+                </div>
+                <div>
+                 <span>
+                  Text 93
+                 </span>
+                 <span>
+                  Text 94
+                 </span>
+                </div>
+               </button>
+               <div>
+                <div></div>
+               </div>
+              </div>
+              <section>
+               <section>
+                <section>
+                 <strong>
+                  Text 95
+                 </strong>
+                 <section>
+                  <span>
+                   <span>
+                    Text 96
+                   </span>
+                  </span>
+                 </section>
+                 <section>
+                  <div>
+                   <svg aria-label="Text 97"></svg>
+                  </div>
+                  <strong>
+                   Text 98
+                  </strong>
+                 </section>
+                </section>
+               </section>
+               <section>
+                <div>
+                 Money 99
+                </div>
+                <section>
+                 <strong>
+                  Time 100
+                 </strong>
+                </section>
+               </section>
+              </section>
+             </section>
+            </section>
+           </section>
+          </section>
+         </div>
+        </div>
+        <div>
+         <div>
+          <video aria-label="Text 101"></video>
+          <audio aria-label="Text 102"></audio>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div>
+      <div></div>
+      <div>
+       <div>
+        <div>
+         <ul role="tablist">
+          <li>
+           <button type="button" tabindex="0" aria-selected="true" role="tab">
+            Text 103
+            <div></div>
+           </button>
+          </li>
+          <li>
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text 104
+           </button>
+          </li>
+          <li>
+           <button type="button" tabindex="-1" aria-selected="false" role="tab">
+            Text 105
+           </button>
+          </li>
+         </ul>
+         <button type="button" tabindex="0">
+          <span>
+           <div>
+            <svg role="presentation"></svg>
+           </div>
+           <span>
+            Text 106
+           </span>
+          </span>
+         </button>
+        </div>
+       </div>
+       <section>
+        <h2>
+         <strong>
+          Text 107
+         </strong>
+        </h2>
+        <section>
+         <div>
+          <div>
+           <div>
+            <button type="button">
+             <strong>
+              Text 108
+             </strong>
+            </button>
+            <button type="button">
+             <strong>
+              Text 109
+             </strong>
+            </button>
+            <button type="button">
+             <strong>
+              Text 110
+             </strong>
+            </button>
+            <button type="button">
+             <strong>
+              Text 111
+             </strong>
+            </button>
+            <button type="button">
+             <strong>
+              Text 112
+             </strong>
+            </button>
+           </div>
+           <div></div>
+          </div>
+          <div>
+           <button type="button" tabindex="-1" aria-hidden="true">
+            <span>
+             <div>
+              <svg role="presentation"></svg>
+             </div>
+             <span>
+              Text 113
+             </span>
+            </span>
+           </button>
+           <div tabindex="0">
+            <div>
+             <div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 114" type="button">
+                  <div>
+                   <span>
+                    <img alt="Text 115"/>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 116" type="button">
+                    <strong>
+                     Text 117
+                    </strong>
+                   </button>
+                   <div>
+                    <strong>
+                     <span>
+                      Text 118
+                     </span>
+                    </strong>
+                   </div>
+                  </div>
+                  <span>
+                   Text 119
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 120" type="button">
+                  <div>
+                   <span>
+                    <img alt="Text 121"/>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 122" type="button">
+                    <strong>
+                     Text 123
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 124
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 125" type="button">
+                  <div>
+                   <span>
+                    <img alt="Text 126"/>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 127" type="button">
+                    <strong>
+                     Text 128
+                    </strong>
+                   </button>
+                   <div>
+                    <strong>
+                     <span>
+                      Text 129
+                     </span>
+                    </strong>
+                   </div>
+                  </div>
+                  <span>
+                   Text 130
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 131" type="button">
+                  <div>
+                   <span>
+                    <span>
+                     <span>
+                      Text 132
+                     </span>
+                    </span>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 133" type="button">
+                    <strong>
+                     Text 134
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 135
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 136" type="button">
+                  <div>
+                   <span>
+                    <span>
+                     <span>
+                      Text 137
+                     </span>
+                    </span>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 138" type="button">
+                    <strong>
+                     Text 139
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 140
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 141" type="button">
+                  <div>
+                   <span>
+                    <span>
+                     <span>
+                      Text 142
+                     </span>
+                    </span>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 143" type="button">
+                    <strong>
+                     Text 144
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 145
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 146" type="button">
+                  <div>
+                   <span>
+                    <img alt="Text 147"/>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 148" type="button">
+                    <strong>
+                     Text 149
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 150
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 151" type="button">
+                  <div>
+                   <span>
+                    <img alt="Text 152"/>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 153" type="button">
+                    <strong>
+                     Text 154
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 155
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 156" type="button">
+                  <div>
+                   <span>
+                    <span>
+                     <span>
+                      Text 157
+                     </span>
+                    </span>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 158" type="button">
+                    <strong>
+                     Text 159
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 160
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 161" type="button">
+                  <div>
+                   <span>
+                    <img alt="Text 162"/>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 163" type="button">
+                    <strong>
+                     Text 164
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 165
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 166" type="button">
+                  <div>
+                   <span>
+                    <span>
+                     <span>
+                      Text 167
+                     </span>
+                    </span>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 168" type="button">
+                    <strong>
+                     Text 169
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 170
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+              <div>
+               <div>
+                <div>
+                 <button aria-label="Text 171" type="button">
+                  <div>
+                   <span>
+                    <img alt="Text 172"/>
+                    <div></div>
+                   </span>
+                  </div>
+                 </button>
+                 <div>
+                  <div>
+                   <button aria-label="Text 173" type="button">
+                    <strong>
+                     Text 174
+                    </strong>
+                   </button>
+                  </div>
+                  <span>
+                   Text 175
+                  </span>
+                 </div>
+                </div>
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+          <div>
+           <div>
+            <form>
+             <button aria-label="Text 176" type="button">
+              <div>
+               <svg role="presentation"></svg>
+              </div>
+             </button>
+             <div>
+              <input placeholder="Text 177" value=""/>
+             </div>
+            </form>
+           </div>
+          </div>
+         </div>
+        </section>
+       </section>
+       <div>
+        <section></section>
+        <section></section>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div>
+   <footer>
+    <div>
+     <section>
+      <a href="https://example.invalid/">
+       <canvas></canvas>
+      </a>
+     </section>
+     <div>
+      <a role="button" tabindex="0" aria-label="Text 178" href="https://example.invalid/">
+       <div>
+        <svg aria-label="Text 179"></svg>
+       </div>
+       Text 180
+      </a>
+     </div>
+     <div>
+      <div>
+       <div>
+        <strong>
+         Text 181
+        </strong>
+       </div>
+       <ul>
+        <li>
+         <a href="https://example.invalid/">
+          <strong>
+           Text 182
+          </strong>
+         </a>
+        </li>
+        <li>
+         <a href="https://example.invalid/">
+          <strong>
+           Text 183
+          </strong>
+         </a>
+        </li>
+        <li>
+         <a href="https://example.invalid/">
+          <strong>
+           Text 184
+          </strong>
+         </a>
+        </li>
+        <li>
+         <a href="https://example.invalid/">
+          <strong>
+           Text 185
+          </strong>
+         </a>
+        </li>
+       </ul>
+      </div>
+      <div>
+       <div>
+        <strong>
+         Text 186
+        </strong>
+       </div>
+       <ul>
+        <li>
+         <a href="https://example.invalid/">
+          <strong>
+           Text 187
+          </strong>
+         </a>
+        </li>
+        <li>
+         <a href="https://example.invalid/">
+          <strong>
+           Text 188
+          </strong>
+         </a>
+        </li>
+        <li>
+         <a href="https://example.invalid/">
+          <strong>
+           Text 189
+          </strong>
+         </a>
+        </li>
+        <li>
+         <a href="https://example.invalid/">
+          <strong>
+           Text 190
+          </strong>
+         </a>
+        </li>
+        <li>
+         <a href="https://example.invalid/">
+          <strong>
+           Text 191
+          </strong>
+         </a>
+        </li>
+       </ul>
+      </div>
+     </div>
+    </div>
+    <div>
+     <div>
+      <strong title="Text 192">
+       Text 193
+      </strong>
+      <a href="https://example.invalid/">
+       <strong>
+        Text 194
+       </strong>
+      </a>
+      <a href="https://example.invalid/">
+       <strong>
+        Text 195
+       </strong>
+      </a>
+      <div>
+       <div>
+        <svg aria-label="Text 196"></svg>
+       </div>
+       <select aria-label="Text 197">
+        <option value="Text 198">
+         Text 199
+        </option>
+        <option value="Text 200">
+         Text 201
+        </option>
+        <option value="Text 202">
+         Text 203
+        </option>
+        <option value="Text 204">
+         Text 205
+        </option>
+        <option value="Text 206">
+         Text 207
+        </option>
+        <option value="Text 208">
+         Text 209
+        </option>
+        <option value="Text 210">
+         Text 211
+        </option>
+        <option value="Text 212">
+         Text 213
+        </option>
+        <option value="Text 214">
+         Text 215
+        </option>
+        <option value="Text 216">
+         Text 217
+        </option>
+       </select>
+      </div>
+     </div>
+     <div>
+      <a href="https://example.invalid/">
+       <div>
+        <svg aria-label="Text 218"></svg>
+       </div>
+      </a>
+      <a href="https://example.invalid/">
+       <div>
+        <svg aria-label="Text 219"></svg>
+       </div>
+      </a>
+      <a href="https://example.invalid/">
+       <div>
+        <svg aria-label="Text 220"></svg>
+       </div>
+      </a>
+      <a href="https://example.invalid/">
+       <div>
+        <svg aria-label="Text 221"></svg>
+       </div>
+      </a>
+      <a href="https://example.invalid/">
+       <div>
+        <svg aria-label="Text 222"></svg>
+       </div>
+      </a>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <section aria-label="Text 223" tabindex="-1" aria-live="polite" aria-atomic="false"></section>
+  <div></div>
+  <div></div>
+  <next-route-announcer></next-route-announcer>
+  <div role="button" tabindex="0">
+   <div></div>
+   <div></div>
+  </div>
+  <div role="button" tabindex="0">
+   <div></div>
+   <div></div>
+  </div>
+  <img/>
+  <img alt=""/>
+  <iframe aria-hidden="true" tabindex="-1"></iframe>
+  <img alt="" aria-hidden="true"/>
+ </body>
+</html>

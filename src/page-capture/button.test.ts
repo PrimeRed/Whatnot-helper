@@ -133,8 +133,20 @@ describe('9. the box says what happened', () => {
     expect([saved, line()]).toEqual([[], '']);
   });
 
-  it('leaves with the life', () => {
+  it('comes back within a second where the page threw it out, each time', () => {
+    run();
+    const thrownOut = () => {
+      boxes()[0]?.remove();
+      vi.advanceTimersByTime(1000);
+      return [boxes().length, inBox('button')?.textContent];
+    };
+    expect([thrownOut(), thrownOut()]).toEqual([[1, 'Capture'], [1, 'Capture']]);
+  });
+
+  it('leaves with the life, and does not come back', () => {
     run().stop();
+    expect(boxes()).toEqual([]);
+    vi.advanceTimersByTime(TEN_SECONDS);
     expect(boxes()).toEqual([]);
   });
 });
