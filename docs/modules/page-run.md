@@ -326,6 +326,19 @@ Decided: In three presses: "Product Actions" on the product in the list,
 
 ### What can you set in the form that opens before an auction starts? The helper fills it in with the settings you used last, then checks that the form shows them. If it does not, the helper starts nothing and says so.
 
+Decided: More, in a panel headed "Auction Settings". From top to bottom:
+  "Format": "Sudden Death", a switch, off, with "This means when you're
+  down to 00:01, the last person to bid wins!" "Settings": "Starting
+  Price", a box to type a number in, as 15; "Time", which reads "30
+  sec", with a row of buttons under it that scrolls sideways: 2 sec, 3
+  sec, 5 sec, 7 sec, 10 sec, 15 sec, 20 sec, 30 sec, 45 sec, 1 min, 1
+  min 30 sec, 2 min, 2 min 30 sec, 3 min, 3 min 30 sec, 4 min, 4 min 30
+  sec, 5 min. "Counter-Bid Time", with "When the auction has less than
+  10 seconds remaining, any new bids will reset the timer to the
+  selected amount." and the buttons 2 sec, 3 sec, 5 sec, 7 sec, 10 sec.
+  The button picked is white. At the foot "Cancel" and "Start Auction",
+  and a cross at the top right, by the owner, 24 December 2026.
+
 - Four things (recommended): the starting bid, how long it runs, the
   seconds that a late bid puts the time back to, and Sudden Death on
   or off. That is what Whatnot's help pages name. Say for each
