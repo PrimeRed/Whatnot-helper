@@ -13,7 +13,7 @@ again.
 | [`router`](modules/router.md) | background | built | 1 | `types` | 2 of 2 |
 | [`store`](modules/store.md) | background | built | 1 | `types`, `router` | 3 of 3 |
 | [`fake-whatnot`](modules/fake-whatnot.md) | fake | building | 1 |  | 4 of 7 |
-| [`shell`](modules/shell.md) | extension | built, to be looked over | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 5 of 5 |
+| [`shell`](modules/shell.md) | extension | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 5 of 5 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built, to be looked over | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 5 of 5 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 2 of 2 |
 | [`fake-from-capture`](modules/fake-from-capture.md) | library | building | 2 | `types`, `fake-whatnot`, `page-capture` | 2 of 5 |
@@ -76,13 +76,12 @@ again.
 
 ## Now
 
-`shell` look: the look over its design, which another slice's work
-affected (design, S).
+`screen` 4: dragging the video aside, its place kept (build, S).
 
 ## Next
 
-`screen` 4: dragging the video aside, its place kept (build, S), once
-that has landed.
+`page-capture` look: the look over its design, which another slice's
+work affected (design, S), once that has landed.
 
 ## Parked
 

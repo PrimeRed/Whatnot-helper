@@ -10,7 +10,7 @@ files: [src/shell/**, e2e/shell/**, src/entrypoints/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/shell/ && pnpm -s e2e e2e/shell/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of shell", size: S, state: landed}
   - {id: 2, kind: build, title: "the extension loads on the seller page and nowhere else", size: M, state: landed}
@@ -113,8 +113,8 @@ without it until it is loaded again (tried).
 **When the extension reloads**, as at an update, the copy of the
 script in an open page is cut off. `lifecycle` ends its life within
 a second: the parts and the mark leave, and Whatnot's own page
-stands as it was (D10; tried with `page-capture`'s button there, and
-with a rough helper's screen lifted over the page).
+stands as it was, its video in its own box again (D10; tried from the
+helper's screen and from Whatnot's own).
 Chrome starts no new copy there (tried). The owner settled that it
 then comes back by itself (the second open question). That is not
 built yet (`docs/QUEUE.md`): until it is, nothing is said, and a
@@ -142,10 +142,10 @@ Its face is [src/shell/index.ts](../../src/shell/index.ts), and with
 it the two lists: the page's parts in
 [content.ts](../../src/entrypoints/content.ts) and the door's table
 in [background.ts](../../src/entrypoints/background.ts), both in
-`src/entrypoints/`. So far one part is on the first, `page-capture`'s
-button, and `store`'s entries alone are on the second. `screen` comes
-before that button on the first, in its own slice 3: a part that gives
-others their places starts before them.
+`src/entrypoints/`. So far two parts are on the first, `screen` and
+then `page-capture`'s button, and `store`'s entries alone are on the
+second. `screen` stays first: a part that gives others their places
+starts before them.
 
 ```ts
 function sellerPage(address: URL): boolean
@@ -208,9 +208,9 @@ type Loaded = {
   the part's to do, once it has its life.
 - A part imports what it needs of another module from that module's
   face. Where that would close a ring of `depends`, the entry file
-  hands it over in the call instead: so `screen`'s seat will reach
-  `page-capture`'s button
-  ([page-capture](page-capture.md#5-decisions)).
+  hands it over in the call instead: so `page-capture`'s button gets
+  its seat, which `content.ts` makes of `screen`'s `fill`, `notice`
+  and `own` ([page-capture](page-capture.md#5-decisions)).
 - A helper's own page is one more folder in `src/entrypoints/`, added
   by the module whose page it is: an `index.html`, whose name in the
   helper is the folder's, and the script it names, which does no more
@@ -233,10 +233,13 @@ type Loaded = {
   its part with a life of `lifecycle`'s. An end-to-end test imports
   `loaded` by its path, from
   [e2e/shell/loaded.ts](../../e2e/shell/loaded.ts).
-- Once `screen` is on the parts' list, the helper's screen lies over
-  the fake's live screen, and a click there does not reach the fake.
-  An end-to-end test that presses something of the fake's own presses
-  it by a script, with the element's own `click()`.
+- In a new profile the helper's screen comes to lie over the fake's
+  live screen, and a click there does not reach the fake. An end-to-end
+  test that presses something of the fake's own presses it by a script,
+  with the element's own `click()`. The mark does not say that the
+  helper's screen shows, which waits for an answer of its own: a test
+  that needs it waits for `helperScreen`
+  ([screen](screen.md#3-interface)).
 
 ## 4. Acceptance
 
@@ -255,9 +258,8 @@ fake's `addresses.live` has to be an address that `sellerPage`
 takes, and `addresses.elsewhere` one it does not. The second
 extension of line 6 is a made-up one, in `e2e/shell/stranger/`.
 
-The tests hold as well once [screen](screen.md#4-acceptance) is on
-the parts' list and its item on `store`'s (tried with a rough
-`screen` and that item, and without them):
+The tests hold with [screen](screen.md#4-acceptance) on the parts'
+list and its item on `store`'s, and lean on neither:
 
 - They follow the fake's link by a script's press: `follow` in
   `e2e/shell/with-helper.ts`.
@@ -305,7 +307,7 @@ what a person types or reads, and each can be undone later.
 |---|---|---|
 | The script is in every page of `https://www.whatnot.com`, and starts the parts on the seller live page alone. Taken, and kept, as the owner answered on 22 December 2026. | Line 4: a seller who comes to the show by a move never loads its address, and Chrome starts a script at a load alone. Chrome's warning at install is the same for one page of the host as for all. | A script for the show's address alone: it misses every seller who came by a move. A copy put in by the background part when a tab moves: more permissions (D14). |
 | One show's page is one place, and all other addresses one. Taken, and kept, as the owner answered on 22 December 2026. | A change of what follows `?` must not lose the chat on screen ([lifecycle.md](lifecycle.md)), and the next show must not inherit the last one's. Elsewhere nothing is on, so nothing need start anew. | Every address a place of its own, `lifecycle`'s default. |
-| The page bears a mark while the helper is on, which says whether the door answered. Taken, and kept, as the owner answered on 22 December 2026. | Starting must be seen before any part exists to show it: lines 1 to 5 are proved by a plain look at the page. It is one attribute on an element every page has, and hides nothing (D16). | A sign in the script's own world: only the debugging protocol reads it. An element of the helper's own: `screen`'s to make, in phase 2. |
+| The page bears a mark while the helper is on, which says whether the door answered. Taken, and kept, as the owner answered on 22 December 2026. | Starting must be seen before any part exists to show it: lines 1 to 5 are proved by a plain look at the page. It is one attribute on an element every page has, and hides nothing (D16). | A sign in the script's own world: only the debugging protocol reads it. An element of the helper's own: `screen`'s to make. |
 | `shell.hello` stays, asks nothing, answers nothing, and is sent once at each start on a seller live page. The parts do not wait for it. Taken, and kept, as the owner answered on 22 December 2026. | It gives line 3 a real ask of the page's script before any part has one, and wakes the background part as the show opens (D1). `page-capture` needs no background part, and must not wait for one. | Taking it off the list: in phase 1 no ask of the page's script could then be answered. Starting the parts on its answer alone: where it fails, a line for the seller, in a module with no screen. |
 | A part that throws does not stop the others. Taken, and kept, as the owner answered on 22 December 2026. | One part's fault must not take the seller's other controls with it (D10), and an error is never swallowed (ARCHITECTURE.md). | Letting it through: the parts after it on the list never start. |
 | The lists of what is started are in the entry files, and are this module's face. Taken, and kept, as the owner answered on 22 December 2026. | `src/shell/` then imports no part, and each part may import it. The entry files are sensitive paths: what runs in Whatnot's page gets a coder's look. | The lists in `src/shell/`: it would import every module that imports it. An entry file for each module: several scripts in the page, each with a `start`. |
@@ -335,8 +337,10 @@ what a person types or reads, and each can be undone later.
   next module on the door's table. [show-log.md](show-log.md): who
   asks for `showOf`, and brings the first own page. [fake-whatnot.md](fake-whatnot.md):
   `attach`, `addresses`, `nowhere`, `refused`, "A make".
-- [page-capture.md](page-capture.md): the first part on the list,
-  and what it leaves out of a copy by the mark's name.
+- [screen.md](screen.md): the first part on the list, the places it
+  gives the others, and the hands for a test.
+  [page-capture.md](page-capture.md): the second, its seat, and what
+  it leaves out of a copy by the mark's name.
 - [wxt.config.ts](../../wxt.config.ts): the name, the host,
   `storage` and the policy: a sensitive path.
   [tools/checks/manifest.mjs](../../tools/checks/manifest.mjs):
@@ -405,5 +409,6 @@ Built on 2026-12-23, in four build slices after the design of
 2026-12-22 and four looks at it. The second and the third, `shell` 3
 and 4, changed tests alone; the last, `shell` 5, gave the face
 `showOf`, as `show-log` asked. What they settled is in the sections
-above.
+above. Looked over on 2026-12-24, with `screen` on the parts' list: the
+design stands, and no slice is added.
 affects: log-store
