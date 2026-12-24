@@ -280,6 +280,15 @@ Decided: All the time, by the owner, 23 December 2026.
 
 ### While an auction runs, how does that place on Whatnot's screen read, from its first word to its last? The helper gives the item, the time left and the top bid, and your saved copies of Whatnot's page hold no words, so the builders cannot see which is which.
 
+Decided: The item has a number too: "$5 As Seen" in the list reads "$5
+  As Seen #23" in the auction. Under it stands the description. To the
+  right stand one price, as "$5", and one time, as "00:26", which counts
+  down. Before the first bid nothing else stands there, and the price is
+  the opening price. From the first bid on, the buyer stands above the
+  item, as "<buyer> is winning!", "Bids: 1" stands under the
+  description, and the price is the top bid, by the owner, 24 December
+  2026.
+
 - The item's name, one price and one time (recommended): the name is
   the same as in your list of products, the price is the top bid, or
   the opening price before the first bid, and the time counts down in
