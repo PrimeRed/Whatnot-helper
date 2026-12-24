@@ -1,6 +1,7 @@
 ---
 module: page-sales
-state: designed
+state: approved
+approved: 2026-12-24
 kind: page-reader
 phase: 3
 order: 4
@@ -395,6 +396,10 @@ Decided: All of this show's sales, from the first, with the newest on
 - Decides: the owner
 
 ### When a buyer's payment does not go through during the show, what does Whatnot show you, and what when it is put right? NotBot marks such a sale for you, and the helper is to do the same, on the sale that it belongs to.
+
+Decided: I have no clue what it looks like on the sales list, but I
+  think it says something like: payment pending. This is a guess and not
+  checked on a show, by the owner, 24 December 2026.
 
 - The sale stays in the list and bears the words "Payment failed",
   which go away when it is put right (recommended): the words are the
