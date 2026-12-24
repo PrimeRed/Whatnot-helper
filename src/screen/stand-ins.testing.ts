@@ -9,7 +9,7 @@ import { screen } from '@/screen';
 export const NOT_KEPT = 'Not kept: the helper could not save this choice. It holds until this page is loaded again.';
 export const DONE = { ok: true, value: null } as const;
 export const because = (kind: string) => ({ ok: false, reason: { kind } }) as const;
-export const looks = (actions: 'left' | 'right', share = 0.5) => ({ actions, share, helper: true });
+export const looks = (actions: 'left' | 'right', share = 0.5, helper = true) => ({ actions, share, helper });
 
 type Asked = { kind: string; [field: string]: unknown };
 
@@ -31,7 +31,10 @@ function standInForDialog(): void {
       this.setAttribute('open', '');
     },
     close(this: HTMLDialogElement) {
+      if (!this.hasAttribute('open')) return;
       this.removeAttribute('open');
+      // Said later, as Chrome does, when it may be lifted again.
+      queueMicrotask(() => this.dispatchEvent(new Event('close')));
     },
   });
 }
@@ -110,7 +113,10 @@ function inside(): ShadowRoot {
   return root;
 }
 export const sheets = (): CSSStyleSheet[] => [...inside().adoptedStyleSheets];
-export const isLifted = (): boolean => inside().querySelector('dialog')?.hasAttribute('open') === true;
+const dialog = (): HTMLDialogElement | null => inside().querySelector('dialog');
+export const isLifted = (): boolean => dialog()?.hasAttribute('open') === true;
+/** Closes the screen, as a hand that is not the helper's may. */
+export const closeByAnother = (): void => dialog()?.close();
 
 function area(name: string): Element {
   const found = inside().querySelector(`[aria-label="${name}"]`);
@@ -126,8 +132,24 @@ export const saidHow = (): string | null => area('Notice').getAttribute('aria-li
 export const markup = (): Element[] => [...area('Notice').children].flatMap((line) => [...line.children]);
 export const actionsSide = (): string | null => inside().querySelector('[data-actions]')?.getAttribute('data-actions') ?? null;
 
-export function swapSides(): void {
-  const button = [...inside().querySelectorAll('button')].find(({ textContent }) => textContent === 'Swap sides');
-  if (!button) throw new Error('no button that swaps the sides');
-  button.click();
+function button(words: string): HTMLButtonElement {
+  const found = [...inside().querySelectorAll('button')].find(({ textContent }) => textContent === words);
+  if (!found) throw new Error(`no button ${words}`);
+  return found;
+}
+export const swapSides = (): void => {
+  button('Swap sides').click();
+};
+/** Presses the switch, whose word says which screen shows. */
+export const toWhatnot = (): void => {
+  button('Whatnot (F2)').click();
+};
+export const toHelper = (): void => {
+  button('Helper (F2)').click();
+};
+/** Presses the switch's key, with what else is held. */
+export function pressKey(held: KeyboardEventInit = {}): void {
+  const how = { key: 'F2', code: 'F2', bubbles: true, ...held };
+  document.body.dispatchEvent(new KeyboardEvent('keydown', how));
+  document.body.dispatchEvent(new KeyboardEvent('keyup', how));
 }

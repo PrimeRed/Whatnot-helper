@@ -1,7 +1,8 @@
-// Acceptance line 1 of docs/modules/screen.md, less what is slice 3's:
-// everything fits with no scrolling, and nothing covers the video.
+// Acceptance line 1 of docs/modules/screen.md: everything fits with no
+// scrolling, and nothing covers the video. The box beside Capture, on
+// both screens, is in corner.spec.ts.
 import { expect, type Page } from '@playwright/test';
-import { helperScreen } from './hands';
+import { helperScreen, theSwitch } from './hands';
 import { area, type Box, boxOf, buttonOf, coloursAt, fillAll, isPicture, near, nineOf, swapSides, test, videoStands } from './with-screen';
 
 type Areas = { video: Box; status: Box; run: Box; actions: Box; chat: Box; talk: Box; questions: Box; box: Box };
@@ -129,7 +130,7 @@ test.describe('1. in a window 800 by 400', () => {
     await fillAll(helper);
     const scrolled = await helperScreen(page).evaluate((dialog) => [dialog.scrollWidth, dialog.scrollHeight, dialog.clientWidth, dialog.clientHeight]);
     expect(scrolled).toEqual([900, 480, 800, 400]);
-    for (const button of [...['status', 'run', 'chat', 'questions', 'stop', 'tools'].map((name) => buttonOf(page, name)), swapSides(page)]) {
+    for (const button of [...['status', 'run', 'chat', 'questions', 'stop', 'tools'].map((name) => buttonOf(page, name)), theSwitch(page), swapSides(page)]) {
       await expect(async () => {
         await page.keyboard.press('Tab');
         await expect(button).toBeFocused({ timeout: 50 });

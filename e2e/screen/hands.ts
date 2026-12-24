@@ -6,3 +6,8 @@ import type { Locator, Page } from '@playwright/test';
 export function helperScreen(page: Page): Locator {
   return page.getByRole('dialog', { name: 'Whatnot-helper', exact: true });
 }
+
+/** The switch in sight, on whichever screen shows. */
+export function theSwitch(page: Page): Locator {
+  return page.getByRole('button', { name: /^(Whatnot|Helper) \(F2\)$/ });
+}

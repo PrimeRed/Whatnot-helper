@@ -1,5 +1,5 @@
-// What stands in for the extension until `screen` is on `shell`'s list:
-// a script that Vite bundles and with-screen.ts runs in a world of its
+// What stands in for the extension where a test fills the places, for
+// which the built helper has no filler yet: a script that Vite bundles and with-screen.ts runs in a world of its
 // own in the page. No test imports it to run it.
 import { type Life, start, type Stop } from '@/lifecycle';
 import { fill, notice, type Place, screen } from '@/screen';
@@ -7,6 +7,8 @@ import { fill, notice, type Place, screen } from '@/screen';
 export type Trial = {
   /** Fills a place, in a life of its own, with a button of that name: `ok`, or the reason. */
   fill(place: Place, name: string, styles?: string): string;
+  /** Fills a place, in a life of its own, with a box to type in that holds those words. */
+  write(place: Place, words: string): string;
   /** Ends that filler's life. */
   leave(place: Place): void;
   /** Sets a line, in a life of its own. */
@@ -31,15 +33,21 @@ function aLife(): { life: Life; end: Stop } {
 const fillers = new Map<Place, Stop>();
 const said = new Map<string, Stop>();
 
+/** Fills a place with what `make` makes in the filler's life. */
+function fillWith(place: Place, make: (life: Life) => HTMLElement, styles?: string): string {
+  const { life, end } = aLife();
+  const answer = fill(life, place, styles);
+  if (!answer.ok) {
+    end();
+    return answer.reason.kind;
+  }
+  fillers.set(place, end);
+  answer.value.append(make(life));
+  return 'ok';
+}
+
 const trial: Trial = {
-  fill(place, name, styles) {
-    const { life, end } = aLife();
-    const answer = fill(life, place, styles);
-    if (!answer.ok) {
-      end();
-      return answer.reason.kind;
-    }
-    fillers.set(place, end);
+  fill: (place, name, styles) => fillWith(place, (life) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = name;
@@ -47,9 +55,14 @@ const trial: Trial = {
     life.listen(button, 'click', () => {
       button.dataset.presses = String(Number(button.dataset.presses ?? 0) + 1);
     });
-    answer.value.append(button);
-    return 'ok';
-  },
+    return button;
+  }, styles),
+  write: (place, words) => fillWith(place, () => {
+    const box = document.createElement('textarea');
+    box.setAttribute('aria-label', place);
+    box.value = words;
+    return box;
+  }),
   leave: (place) => fillers.get(place)?.(),
   say(tone, line) {
     said.set(line, notice(aLife().life, tone, line));

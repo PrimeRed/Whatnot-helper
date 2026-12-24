@@ -5,7 +5,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, type Locator, type Page, test as base } from '@playwright/test';
 import { build } from 'vite';
 import { addresses, attach, type Fake, nowhere, type Options } from '../../fakes/whatnot/index';
-import { helperScreen } from './hands';
+import { helperScreen, theSwitch } from './hands';
 import type { Trial } from './trial';
 
 /** The trial, as a test calls it from outside the page. */
@@ -42,7 +42,7 @@ async function runTrial(page: Page, code: string): Promise<Helper> {
   const call = <K extends keyof Trial>(name: K) => async (...given: Parameters<Trial[K]>) =>
     (await run(`trial.${name}(${given.map((one) => (one === undefined ? 'undefined' : JSON.stringify(one))).join()})`)) as ReturnType<Trial[K]>;
   return {
-    fill: call('fill'), leave: call('leave'), say: call('say'), unsay: call('unsay'), keeps: call('keeps'), end: call('end'),
+    fill: call('fill'), write: call('write'), leave: call('leave'), say: call('say'), unsay: call('unsay'), keeps: call('keeps'), end: call('end'),
     early: async () => (await run('early')) as string,
   };
 }
@@ -76,12 +76,41 @@ export const test = base.extend<Given, Worker>({
   },
 });
 
-const plays = (page: Page): Promise<boolean> =>
+export const plays = (page: Page): Promise<boolean> =>
   page.locator('video').first().evaluate((video: HTMLVideoElement) => !video.paused && video.videoWidth > 0 && video.currentTime > 0);
+
+/** What has the focus: the words of a button of the helper's, or what else it is. */
+export const focused = (page: Page): Promise<string> => page.evaluate(() => {
+  let at = document.activeElement;
+  const inHelper = Boolean(at?.shadowRoot);
+  while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement;
+  if (at === document.body || at === document.documentElement) return 'nothing';
+  return inHelper ? (at?.localName === 'button' ? at.textContent : `the helper's ${at?.localName ?? ''}`) : `the page's ${at?.localName ?? ''}`;
+});
+
+/** Presses a key as often as told, and gives what had the focus after each. */
+export async function walk(page: Page, key: string, steps: number): Promise<string[]> {
+  const seen: string[] = [];
+  for (let step = 0; step < steps; step += 1) {
+    await page.keyboard.press(key);
+    seen.push(await focused(page));
+  }
+  return seen;
+}
+
+/** Holds a key down for ten of its repeats, and lets it go. */
+export async function hold(page: Page, key: string): Promise<void> {
+  for (let press = 0; press < 11; press += 1) await page.keyboard.down(key);
+  await page.keyboard.up(key);
+}
 
 /** The areas, by what a screen reader calls them. */
 export const area = (page: Page, name: 'Notice' | 'Status' | 'Video' | 'Chat' | 'Actions' | 'Helper'): Locator =>
   helperScreen(page).getByRole('region', { name, exact: true });
+/** The corner that shows on Whatnot's own screen: its notice and its box. */
+export const corner = (page: Page, name: 'Notice' | 'Helper'): Locator => page.getByRole('region', { name, exact: true });
+/** A button of the helper's, on whichever screen shows. */
+export const cornerButton = (page: Page, name: string): Locator => corner(page, 'Helper').getByRole('button', { name, exact: true });
 export const swapSides = (page: Page): Locator => helperScreen(page).getByRole('button', { name: 'Swap sides', exact: true });
 export const buttonOf = (page: Page, name: string): Locator => helperScreen(page).getByRole('button', { name, exact: true });
 
@@ -108,19 +137,24 @@ export async function fillAll(helper: Helper, styles?: string): Promise<void> {
   for (const place of PLACES) expect(await helper.fill(place, place, styles)).toBe('ok');
 }
 
+/** How many elements with a shadow root the page has: the fake has none of its own. */
+export const helpersOwn = (page: Page): Promise<number> =>
+  page.evaluate(() => [...document.querySelectorAll('*')].filter(({ shadowRoot }) => shadowRoot !== null).length);
+
 /**
- * What the accessibility check finds in the helper's element, each by
- * its rule. It measures no contrast outside the page's `body` (tried by
- * `page-capture`), so for that rule alone a copy of the lifted screen,
- * styles and all, is made there.
+ * What the accessibility check finds in the helper's element, on
+ * whichever screen shows, each by its rule. It measures no contrast
+ * outside the page's `body` (tried by `page-capture`), so for that rule
+ * alone a copy of all that is in the element, styles and all, is made
+ * there.
  */
 export async function faultsOf(page: Page): Promise<string[]> {
-  await helperScreen(page).evaluate((dialog) => {
-    (dialog.getRootNode() as ShadowRoot).host.setAttribute('data-found-by-test', '');
+  await theSwitch(page).evaluate((button) => {
+    (button.getRootNode() as ShadowRoot).host.setAttribute('data-found-by-test', '');
   });
   const inPlace = await new AxeBuilder({ page }).include('[data-found-by-test]').analyze();
-  await helperScreen(page).evaluate((dialog) => {
-    const root = dialog.getRootNode() as ShadowRoot;
+  await theSwitch(page).evaluate((button) => {
+    const root = button.getRootNode() as ShadowRoot;
     const copy = document.createElement('div');
     copy.id = 'copied-by-test';
     const shadow = copy.attachShadow({ mode: 'open' });
@@ -129,17 +163,20 @@ export async function faultsOf(page: Page): Promise<string[]> {
       same.replaceSync([...sheet.cssRules].map(({ cssText }) => cssText).join('\n'));
       return same;
     });
-    const again = dialog.cloneNode(true) as HTMLDialogElement;
-    again.removeAttribute('open');
-    shadow.append(again);
     document.body.append(copy);
-    again.showModal();
+    for (const child of root.children) {
+      const again = child.cloneNode(true) as HTMLElement;
+      const lifted = again.hasAttribute('open');
+      again.removeAttribute('open');
+      shadow.append(again);
+      if (lifted) (again as HTMLDialogElement).showModal();
+    }
   });
   const contrast = await new AxeBuilder({ page }).include('#copied-by-test').withRules('color-contrast').analyze();
   await page.locator('#copied-by-test').evaluate((copy) => {
     copy.remove();
   });
-  // Both did look into the screen.
+  // Both did look into the element.
   expect(inPlace.passes.map(({ id }) => id)).toContain('button-name');
   expect(contrast.passes.map(({ id }) => id)).toEqual(['color-contrast']);
   expect(contrast.incomplete).toEqual([]);
