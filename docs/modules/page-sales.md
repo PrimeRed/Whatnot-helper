@@ -318,6 +318,9 @@ Decided: The item's name with its number first, as "$5 As Seen #26",
 
 ### When you load Whatnot's page again in the middle of a show, which sales stand in that list? The helper keeps no list of its own on the page, so this is how it knows a sale again and prints no label twice.
 
+Decided: All of this show's sales, from the first, with the newest on
+  top, by the owner, 24 December 2026.
+
 - All of this show's sales, from the first, with the newest on top
   (recommended): each is known again, and two purchases that are alike
   stay two.
