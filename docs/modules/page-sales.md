@@ -371,6 +371,12 @@ Decided: Yes, "the sales", by the owner, 23 December 2026.
 
 ### Is a saved copy of Whatnot's page in the project that was made while your sales were on the screen? The builders know the page only from your copies, and a copy shows one moment. One press of Capture late in a show, with an auction won, a buy-now, an offer and a givvy among the sales, and if it happens a failed payment, shows them all.
 
+Decided: Yes, but with no failed payment in it, and the builders start
+  with it: the copy of 23 December 2026 at 23:26:41, with "Sold" open
+  and six sales. Which kinds of sale they are is not known. The products
+  are not on the page in it: Whatnot shows either the products or the
+  sales, by the owner, 24 December 2026.
+
 - Yes, with at least an auction won and a failed payment among the
   sales (recommended): you answer this once a conversation has told
   you that the file is in the project. Whatever kind is not in it, the
