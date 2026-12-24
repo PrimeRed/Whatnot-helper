@@ -158,6 +158,24 @@ decision or a fix. Only open lines stay.
 - Above Whatnot's list of products stand a search field, and under "Auction" alone a button that is pressed or not and, beside how many products there are, a label with a button of two small pictures, which may choose the order (`fakes/captured/outline.txt`). No copy keeps their words, and what they do is not known (L5). Where one leaves products out of the list or orders it anew, `page-lineup` gives what it then shows as the whole of what waits, and "Run next" starts the first of that. For the build of `page-lineup`, and for the owner's try that ends phase 3 (`docs/modules/try-run-next.md`, "Where the try stops").
 - Whatnot's page holds two `video` elements, and `page-video` places the one that has a picture; where both have one it places neither (`docs/modules/page-video.md`, Behaviour). `docs/modules/try-quiet-chat.md`, "Where the try stops", has the owner say whether OBS was sending and whether the show was live. It could also ask whether a second picture was on Whatnot's page, as a guest's, and what it showed. For slice 2 of `try-quiet-chat`, or its next look.
 - A saved copy does not say whether a `video` had a picture, so the owner's eleven copies could not settle which of Whatnot's two `video`s is the seller's stream (`docs/modules/page-video.md`, Decisions). `page-capture` could write a `video`'s own width and height, or that it had none, which gives away nothing of the show. It changes what a copy keeps (D12). The look of 24 December 2026 left it: `page-video` finds the picture on the page itself, by the `video`'s own width and height, and no reader waits for it in a copy.
+- have the kit print, in the brief of a design look, the lines of the
+  other docs that name its module and what the landing changed for it,
+  since 6 of the 14 looks blamed reading whole docs to find this, and
+  looks cost 61.40 of the 96.56 dollars. The analyst proposed it at the
+  close of run 99, and the owner said yes on 24 December 2026: a change
+  to the process, made through adapt.
+- judge design looks by their total cost, not by cost per changed line,
+  since all 9 flags on that ceiling (5888) fell on the 14 looks, whose
+  median is about 10900 a line, and none on a small build or fix; one
+  flagged look cost only 1.41 dollars. The analyst proposed it at the
+  close of run 99, and the owner said yes on 24 December 2026: a change
+  to the process, made through adapt.
+- have the kit check the size of the docs before the full check and
+  state the cap in bytes (its KB is 1000), since 3 slices ran into the
+  cap on a doc, and one of them took five rounds of cuts and one more
+  finish to fit. The analyst proposed it at the close of run 99, and the
+  owner said yes on 24 December 2026: a change to the process, made
+  through adapt.
 
 ## Defects
 
