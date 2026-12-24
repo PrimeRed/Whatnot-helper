@@ -30,7 +30,7 @@ again.
 | [`page-sales`](modules/page-sales.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 4 |
 | [`page-run`](modules/page-run.md) | page-actor | approved | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`run-sheet`](modules/run-sheet.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`status-block`](modules/status-block.md) | feature | approved, to be looked over | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`status-block`](modules/status-block.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`stop-all`](modules/stop-all.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `screen`, `run-sheet`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`page-post`](modules/page-post.md) | page-actor | approved, to be looked over | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`chat-box`](modules/chat-box.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `screen`, `page-post`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
@@ -76,13 +76,12 @@ again.
 
 ## Now
 
-`status-block` look: the look over its design, which another slice's
+`try-run-next` look: the look over its design, which another slice's
 work affected (design, S).
 
 ## Next
 
-`try-run-next` look: the look over its design, which another slice's
-work affected (design, S), once that has landed.
+Nothing more is ready after that.
 
 ## Parked
 

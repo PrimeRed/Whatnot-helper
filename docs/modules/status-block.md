@@ -10,7 +10,7 @@ files: [src/status-block/**, e2e/status-block/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/status-block/ && pnpm -s e2e e2e/status-block/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of status-block", size: S, state: landed}
   - {id: 2, kind: build, title: "the block and its figures", size: S, state: todo}
@@ -45,7 +45,7 @@ reckons nothing: a figure is the text that `page-auction` gave.
 | `selling` | the item, the time left, the price |
 | `sold` | the item, and what it sold for |
 | `unsold` | the item, and that it was not sold |
-| `idle` | that nothing is on sale |
+| `idle` | that nothing is on sale, and no item, though one may stand on Whatnot's page and wait |
 | `unread` | that it waits for Whatnot's page. While `health` names the auction as off: that it is off, and where to look |
 
 - **No old figure stays.** With `unread` the item, the time and the
@@ -57,7 +57,13 @@ reckons nothing: a figure is the text that `page-auction` gave.
 - The price is the top bid, or the opening price before the first
   bid. `page-auction` does not say which, so the word over it is true
   of both (Presentation).
-- How an auction ended shows for as long as Whatnot shows it.
+- The item is the name that the line-up has. The number that Whatnot
+  puts after it, as `#23`, and the buyer of `sold` are not shown.
+- How an auction ended shows for as long as `page-auction` tells it: a
+  sale while Whatnot shows it, `Not sold` while that item stands there
+  unsold. Whatnot has no word for unsold, so `page-auction` tells it only
+  of an auction that it saw run: after a reload the block reads
+  `Nothing on sale` in its place.
 - **How many are watching** shows beside the item in every state,
   also while the auction is off. While it is told as `null`, a dash
   stands in the number's place, and never a nought or an old number.
@@ -80,7 +86,7 @@ is set.
   told: `page-auction`. The line that names what is off: `page-health`,
   in `screen`'s notice. The place's size and the shared look: `screen`.
 - What is next, and starting it: `run-sheet`. Who bids: nobody shows
-  it. Who won: `page-sales` reads it.
+  it. Who won: `sold` names the buyer for `page-sales`, not for the block.
 - Saying a change aloud to a screen reader: `run-sheet`'s line says
   what comes on sale (Decisions).
 
@@ -124,7 +130,7 @@ are right. `Seiko 5` stands for an item's name.
 |---|---|
 | at the top left, with an item | `Seiko 5`, on one line, the rest cut with `…` |
 | at the top right, always | `41 watching`; with the number not told, `– watching`, and to a screen reader `Number watching not known` |
-| on sale | `Time left` over `0:30`, and `Price` over `$17` |
+| on sale | `Time left` over `00:30`, and `Price` over `$17` |
 | sold | `Sold for` over `$17` |
 | not sold | `Not sold` |
 | nothing on sale | `Nothing on sale` |
@@ -156,25 +162,28 @@ Playwright's own Chromium, in a window 1920 by 950 where a line names
 no other. The end-to-end tests start `screen`, `page-auction` and this
 part from a bundle in a world of its own, as
 [screen's](screen.md#4-acceptance) do, on the fake drawn from the
-project's own make; that of line 9 goes through `shell`'s `loaded`. A
-state, or the number, that `page-auction` cannot read on that make
-([its line 7](page-auction.md#4-acceptance)) shows there as waiting,
-or as the dash, and the unit tests hold the rest. The fake writes a
+project's own make; that of line 9 goes through `shell`'s `loaded`. Where
+that make has no piece for `idle`, which slice 6 of
+[fake-from-capture](fake-from-capture.md#2-behaviour) adds, or no number
+watching, `page-auction` cannot read it
+([its lines 3 and 7](page-auction.md#4-acceptance)): the end-to-end tests
+then hold the words for waiting or for off, or the dash, in its place,
+and the unit tests hold the rest. The fake writes a
 time as `30` and a price as `$17` alone, so the tests of a size and of
 what is whole, those of the place, and the pictures start `screen` and
 this part from such a bundle with stand-ins for `read`, `watching` and
 `health`, which hand on whatever the test says. The build names each
-test's file. Slice 2 is built once `screen` 4, for the dragged video
-of line 1, and `page-auction` 2 have landed: handed the slice before that, a helper reports it
-blocked. It writes the hands, and this module's own end-to-end tests
+test's file. Slice 2 is built once `page-auction` 2 has landed: handed the slice
+before that, a helper reports it blocked. It needs nothing of that
+module's slices 3 and 4. It writes the hands, and this module's own end-to-end tests
 find the item and the price by them. `shots.spec.ts` saves a picture of
 each row of Presentation's table from on sale to off, and of a long
 item with a long price, at 693 and at 315 wide.
 
-1. The time left and the top bid are readable from arm's length. With `0:30` and `$17`, and with `1m 5s` and `$1,250`, each figure is 56 px and bold in the window 1920 by 950, and light on dark by a contrast of 7 to 1 at least. In windows 1280 by 590 and 900 by 480, and with the video dragged until the actions' side is 360 wide, a figure of up to eight characters is 26 px at least. In each, and with `1h 12m 30s` and `$12,345.00`, every figure is whole. So it is with a time of `1 hour 12 minutes 30 seconds`, at 16 px or more. Whole is: its text lies inside its half, and nothing of the block lies outside the place or needs a scroll. The price's left edge is the same with a time of one character and of ten. By hand, the owner, in the try that ends phase 3: both are read at a glance from where the seller sits. Proved by a test of each, but the last.
-2. They follow Whatnot's own figures within a second. In the call that tells a new time, a new price or both, the block shows them, to the letter, and the old ones nowhere. End to end, the standard show moved second by second from 0:20 to 0:49: within a second of each step the time, the price and the item are what the fake's page then shows, `$1`, `$4`, `$10` and `$17` among them. Proved by a test of each.
-3. When nothing is on sale, it says so. At `idle` the block reads `Nothing on sale`, with no item and no figure, and both hands find none. End to end: at the start of the standard show, at 0:55 and at 1:30. Proved by a test of each.
-4. It shows how an auction ended, for as long as Whatnot does. At `sold`: the item, `Sold for` and the price, and no time. At `unsold`: the item and `Not sold`, and no figure. Neither changes in an hour of the clock with nothing told. At the next `selling` the new item and its figures stand alone. End to end: at 0:50 the first item and `$17`, and at 1:25 the second and `Not sold`. Proved by a test of each.
+1. The time left and the top bid are readable from arm's length. With `00:30` and `$17`, and with `1m 5s` and `$1,250`, each figure is 56 px and bold in the window 1920 by 950, and light on dark by a contrast of 7 to 1 at least. In windows 1280 by 590 and 900 by 480, and with the video dragged until the actions' side is 360 wide, a figure of up to eight characters is 26 px at least. In each, and with `1h 12m 30s` and `$12,345.00`, every figure is whole. So it is with a time of `1 hour 12 minutes 30 seconds`, at 16 px or more. Whole is: its text lies inside its half, and nothing of the block lies outside the place or needs a scroll. The price's left edge is the same with a time of one character and of ten. By hand, the owner, in the try that ends phase 3: both are read at a glance from where the seller sits. Proved by a test of each, but the last.
+2. They follow Whatnot's own figures within a second. In the call that tells a new time, a new price or both, the block shows them, to the letter, and the old ones nowhere. End to end, the standard show moved second by second from 0:20 to 0:49: within a second of each step the time and the price are what the fake's page then shows, and the item is the show's, to the letter, `$1`, `$4`, `$10` and `$17` among them. Proved by a test of each.
+3. When nothing is on sale, it says so. At `idle` the block reads `Nothing on sale`, with no item and no figure, and both hands find none. End to end: at the start of the standard show, at 0:55 and at 1:30, where the make has a piece for `idle`; else it reads there as waiting or, once five seconds have gone by, as off, with no item and no figure. Proved by a test of each.
+4. It shows how an auction ended, for as long as Whatnot does. At `sold`: the item, `Sold for` and the price, and no time. At `unsold`: the item and `Not sold`, and no figure. Neither changes in an hour of the clock with nothing told. At the next `selling` the new item and its figures stand alone. End to end: at 0:50 the first item and `$17`, and at 1:25, the show having stood at a second of the second auction before, that item and `Not sold`. Proved by a test of each.
 5. When it cannot tell, it says that, and shows no old figure. At `unread` after `selling`, in the same call: `Waiting for Whatnot's page.`, with no item and no figure. Once `health` names the auction too: the words for off, to the letter. With `health` naming the chat alone: still waiting. With a state told while `health` names the auction: that state. At `unread` again after `health` named none: waiting. At `selling` with a time or a price of 31 characters: as at `unread`. End to end, during the first auction: after the fake's `remove` of the auction, waiting, then the words for off, with `page-health`'s line in the notice; after `restore`, what then stands. Proved by a test of each.
 6. It shows how many are watching. The number stands as it is told, `41` and `1.2K`, in each of the five states and while the auction is off, and changes in the call that tells it. At `null` after a number it reads `– watching`, and the auction shows on. End to end: the show's number at its start and at 0:40. Proved by a test of each.
 7. What strangers wrote is shown as text (D15). An item, a time, a price and a number that would be markup each show as their own characters, those of a figure in 30 at most, and add no element. An item of 300 characters, one of a single word among them, stands on one line, is cut before the number watching, and moves nothing. Proved by a test of each.
@@ -184,8 +193,10 @@ item with a long price, at 693 and at 315 wide.
 ## 5. Decisions
 
 Each was taken by the helper that designed the module, on 2026-12-23,
-and can be undone later. The words, and what shows after an auction,
-are not among them: those are the open question's.
+the last two by one that looked it over, on 2026-12-24, and can be
+undone later. The words are not among them, nor what shows after an
+auction but for how long `Not sold` stands: those are the open
+question's.
 
 | Decision | Why | What else was considered |
 |---|---|---|
@@ -193,10 +204,12 @@ are not among them: those are the open question's.
 | It says it waits until `health` calls the auction off, and then where to look. Taken, for review. | A redraw of Whatnot's may take the place away for less than a second, and "off" flashing by would alarm for nothing. After five seconds the notice says it too, and the two agree. | One sentence for both. |
 | A number that is not known shows as a dash. Taken, for review. | No other line names it ([page-auction](page-auction.md#2-behaviour)), and nothing acts on it: a sentence would be too much, and nothing at all would look like a fault of the block's. | Leaving the words out. A nought: false. |
 | The time and the price have a half each, in one size, and a figure too long for its half is drawn smaller by its number of characters. Taken, for review. | Tried: at 693 wide every figure up to nine characters keeps its 56 px, none was cut at 315, and the price never moved as the time changed. The size comes from the style sheet alone, with nothing measured. | One line for both: the price jumps as the time gets shorter. A scroll or a cut: a wrong price. |
-| The time has no colour for its last seconds. Taken, for review. | It is text to the block: to know the last ten seconds it would have to reckon with a form of time that nobody has seen yet, and a late bid may add time ([page-auction](page-auction.md#5-decisions)). | Red for the last ten seconds, once the owner's copies show how Whatnot writes the time. |
+| The time has no colour for its last seconds. Taken, for review. | It is text to the block: to know the last ten seconds it would have to reckon with it. Whatnot writes `00:26`, by the owner's answer, but how it writes a longer time is not known, and a late bid may add time ([page-auction](page-auction.md#7-open-questions)). | Red for the last ten seconds. |
 | Nothing in it is said aloud by itself, and nothing takes the focus. Taken, for review. | A time that changes each second would talk without end, and `run-sheet`'s line says what comes on sale. A seller on the keyboard gets to "Run next" with no stop between (D18). | The state as a live region: each sale said twice. |
 | Proved by unit tests and end to end; the done-check runs both; `depends` gains what it uses. Taken, for review. | The size of a figure, and that it is whole, are Chromium's to show. | Unit tests alone, as the draft had it. |
 | `hands.ts` gives any module's test the item and the price. Taken, for review. | [try-run-next](try-run-next.md) looks for what is on sale: a word of this module's held in its test would keep a slice here from landing. | Finding them by role and name: the words in two places. |
+| `Not sold` stands for as long as `page-auction` tells it, which may be until the next auction starts. Taken, for review. | The owner's answer has `Nothing on sale` between two auctions, and passed over the offer to keep how the last one ended until the next one starts. It was given before it was known that Whatnot leaves an unsold item standing there with no word: this comes near that offer, for an unsold item alone, so it is the first to look at. The block has no clock, and both words say that no auction runs. | `Nothing on sale` some seconds after the end, nearer to the answer: a clock of the block's own, and a time to choose. |
+| Neither the number after an item's name nor the buyer is shown. Taken, for review. | The owner settled the look with the name alone, and it is then the same name as in the line-up and in `run-sheet`'s line. Who won stands on Whatnot's own screen. | `#23` beside the name, which tells apart two items of one name. `to <buyer>` beside what it sold for: a viewer's name in large on the seller's screen. Both can come later, from what `page-auction` 3 and 4 give. |
 
 ## 6. Map
 
@@ -206,9 +219,11 @@ are not among them: those are the open question's.
   D15, D18.
 - [ARCHITECTURE.md](../ARCHITECTURE.md#the-contract-every-module-meets):
   what a feature may use, how it treats text, `shots.spec.ts`.
-- [page-auction.md](page-auction.md): the five states, what a figure
-  is, `watching`, and its open questions on how Whatnot shows an
-  auction and its end.
+- [page-auction.md](page-auction.md), of which "What it tells", "How it
+  reads a word", "The item's own number", "How many are watching",
+  Interface, and lines 2, 3, 5 and 7 are what this module needs, with its
+  second and third open questions on how Whatnot shows an auction and
+  its end.
 - [page-health.md](page-health.md): `health`, the part `auction` and
   its line.
 - [screen.md](screen.md): the place `status` and its sizes, `fill` with
@@ -219,7 +234,8 @@ are not among them: those are the open question's.
 - [shell.md](shell.md): the list of the page's parts, `loaded`.
   [lifecycle.md](lifecycle.md): a life.
 - [fake-whatnot.md](fake-whatnot.md): the standard show, `to`, `remove`
-  and `restore`. [fake-from-capture.md](fake-from-capture.md): the make.
+  and `restore`. [fake-from-capture.md](fake-from-capture.md): the make,
+  and its piece for `idle`.
 - [try-run-next.md](try-run-next.md): the walkthrough that the hands
   are for.
 - `src/status-block/index.ts`: the face, once slice 2 has written it.
@@ -266,3 +282,11 @@ draft lines to nine: the three are lines 1 to 3, made observable. The
 block was moved in the title and the Purpose from above the video to
 the top of the actions' side, as the owner settled in `screen`'s first
 question.
+
+**The look after `page-auction`'s look (2026-12-24).** `page-auction` now
+tells `unsold` only of an auction that it saw run, takes the number off
+an item's name, and gives the buyer; the owner has told how Whatnot
+writes the time. Put right: when `Not sold` and `Nothing on sale` show,
+lines 1 to 4, the decision on the time's colour, and two decisions more.
+No word is changed, but `Not sold` may stand until the next auction, where
+the owner's answer has `Nothing on sale` (Decisions). Nothing new was tried.
