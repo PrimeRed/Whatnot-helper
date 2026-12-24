@@ -164,6 +164,12 @@ decision or a fix. Only open lines stay.
   looks cost 61.40 of the 96.56 dollars. The analyst proposed it at the
   close of run 99, and the owner said yes on 24 December 2026: a change
   to the process, made through adapt.
+- judge design looks by their total cost, not by cost per changed line,
+  since all 9 flags on that ceiling (5888) fell on the 14 looks, whose
+  median is about 10900 a line, and none on a small build or fix; one
+  flagged look cost only 1.41 dollars. The analyst proposed it at the
+  close of run 99, and the owner said yes on 24 December 2026: a change
+  to the process, made through adapt.
 
 ## Defects
 
