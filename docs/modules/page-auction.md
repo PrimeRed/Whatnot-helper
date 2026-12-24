@@ -1,6 +1,7 @@
 ---
 module: page-auction
-state: designed
+state: approved
+approved: 2026-12-24
 kind: page-reader
 phase: 3
 order: 3
@@ -329,6 +330,12 @@ Decided: Only a sale shows in words. When it sells: "<buyer> won!" above
 - Decides: the owner
 
 ### Are two more saved copies of Whatnot's page in the project: one saved right after an item sold, and one right after an auction ended with no bid? The builders know Whatnot's page only from your copies, and a copy shows one moment. Without these two the helper cannot learn what an auction's end looks like. Each is one press of Capture while Whatnot still shows the result.
+
+Decided: Both are in: after a sale, the copies of 23 December 2026 at
+  21:01:24 and 21:11:30; after an auction with no bid, that of 24
+  December 2026 at 00:43:01. The one of 23 December at 21:04:29 shows no
+  number available, so it is not to be relied on for an auction with no
+  bid, by the owner, 24 December 2026.
 
 - Both are in (recommended): you answer this once a conversation has
   told you that both files are in the project. The helper then says
