@@ -1,6 +1,6 @@
 ---
 module: fake-from-capture
-state: approved
+state: building
 approved: 2026-12-24
 kind: library
 phase: 2
@@ -13,7 +13,7 @@ done_check: "pnpm -s unit src/fake-from-capture/ && pnpm -s e2e e2e/fake-from-ca
 review: false
 slices:
   - {id: 1, kind: design, title: "the design of fake-from-capture", size: S, state: landed}
-  - {id: 2, kind: build, title: "the fake's pages made from the saved copies", size: M, state: todo}
+  - {id: 2, kind: build, title: "the fake's pages made from the saved copies", size: M, state: landed}
   - {id: 3, kind: build, title: "the list of sales, taken from the copies", size: S, state: todo, phase: 3}
   - {id: 4, kind: build, title: "a product's menu and form, taken from the copies", size: M, state: todo, phase: 3}
   - {id: 5, kind: build, title: "the chat's send button, taken from the copies", size: S, state: todo, phase: 3}
@@ -23,7 +23,7 @@ slices:
 
 ## 1. Purpose
 
-Turns the copies in `captures/` that the owner saved on a show into the pages the fake Whatnot serves, so that tests run against Whatnot's real structure (L5, D12). It says what a new copy changed in that structure. It changes nothing in `captures/`, which is the owner's.
+Turns the copies in `captures/` that the owner saved on a show into the pages the fake Whatnot serves, so that tests run against Whatnot's real structure (L5, D12). It says what a new copy changed in that structure.
 
 ## 2. Behaviour
 
@@ -52,8 +52,8 @@ same name, the same attributes, and children that are alike. What
 counts for nothing: the made-up value of a label, an id or a pointer; a
 text's kind and number; how many alike there are; their order. An
 outline is lines in the copy's own form: an element once for all that
-are alike, with how many (`x183`), and a text as the kinds seen
-(`Number|Text`). 300 lines of chat fold to one for each kind there is. A
+are alike, with how many (`x183`, or `x4-5` where that differs from one
+place to another), and a text as the kinds seen (`Number|Text`). 300 lines of chat fold to one for each kind there is. A
 builder reads a copy by its outline: a few KB for megabytes (Built).
 
 **Two copies compared.** `compare` gives each place where the later
@@ -69,8 +69,10 @@ where the two part:
 | `shallower` | it is all there, and the element around it is gone |
 
 A difference names the thing by its opening as the outline has it, or
-as `a text`; how many elements are inside it; the names from the root
-down to it; and its line in the outline, the earlier one for `gone`.
+as `a text`; how many of the outline's elements are inside it; and, in
+the later outline, or the earlier for `gone`, its line and the names
+from the root down to it. Where under a third of a thing is left as it
+was, it is another: one `gone` and one `new`.
 Two moments of one page differ where the page did, as with an item on
 sale or none. It sees no change of order, nor which of several alike
 changed: where parts changed places, the report's spots say so.
@@ -78,8 +80,8 @@ changed: where parts changed places, the report's spots say so.
 **The map** says how each place that the fake's show needs is found
 in a copy, by what a copy keeps: names, attributes, kinds of text,
 nesting and order, never a made-up text's number. The module holds
-one map, of Whatnot's page, which slice 2 writes from the owner's
-copies. `make` takes any map: a test brings its own.
+one map, of Whatnot's page, [whatnot.ts](../../src/fake-from-capture/whatnot.ts),
+written from the owner's copies. `make` takes any map: a test brings its own.
 
 | Place | It is |
 |---|---|
@@ -245,7 +247,7 @@ something to say:
 whatnot-page-2026-12-22-184530.txt, made 2026-12-22 at 18:45 by Whatnot-helper 0.1.0: 4310 elements.
 Not read: 2 frames or walled-off parts. What is inside them is in no copy.
 Against whatnot-page-2026-12-20-101500.txt: 2 differences.
-1. In the chat, deeper: <div role="log"> with 24 inside, now inside a new <section>. At html > body > main > div, line 99 of the later outline.
+1. In the chat, deeper: <div role="log"> with 24 inside, now inside a new <section>. At html > body > main > section > div, line 99 of the later outline.
 2. Elsewhere, gone: a text. At html > body > nav > span, line 12 of the earlier outline.
 Every place found.
 From an older copy: idle, from whatnot-page-2026-12-20-101500.txt.
@@ -256,7 +258,7 @@ Another kind of text: left, in selling: Time before, Text now.
 
 It is set against the copy the make was of before. The first take-up
 says `The first copy.` there, and one with no difference
-`The same structure.` A difference is `In` the part of the fake's in which it
+`The same structure.`, or that the copy before is gone. A difference is `In` the part of the fake's in which it
 lies, as the map finds that part, the sales among them once the map has
 them, and else `Elsewhere`. The last two lines name each place whose
 spot in `page` is not that of the make before, to be looked at and no
@@ -267,11 +269,8 @@ fault, and a word's spot whose text is of another kind than there.
 - Drawing a make in the browser, the show played into it, that a
   word stays text there (D15), what is drawn for a kind that a make
   lacks, and refusing a make that cannot be drawn: `fake-whatnot`.
-- Which line of a copy is which, where the copies cannot tell: slice 2
-  asks the owner, with what the copies show.
-- A state that no copy shows; the words of Whatnot's own:
-  `docs/QUEUE.md`. Running the command when a copy lands: the
-  conversation's that adds it.
+- A state that no copy shows: `docs/QUEUE.md`. Running the command when
+  a copy lands: the conversation's that adds it.
 - A copy with sales on the screen, a failed payment among them, one
   each with the menu and the form open, and one with words in the chat
   box: `page-sales`, `page-run` and `page-post` ask the owner for them.
@@ -279,26 +278,14 @@ fault, and a word's spot whose text is of another kind than there.
 
 ## 3. Interface
 
-Its face is `src/fake-from-capture/index.ts`, which slice 2 writes.
+Its face is [index.ts](../../src/fake-from-capture/index.ts), which
+says where each type is, with `whatnot`, the map, and:
 
 ```ts
 function read(name: string, text: string): Result<Saved, { kind: 'no-top' } | { kind: 'bad-line'; line: number }>
-type Saved = { name: string; made: string; version: string; took: Took; root: El }
-type El = { name: string; attrs: Record<string, string>; kids: (El | Txt)[] }
-type Txt = { text: 'Text' | 'Number' | 'Money' | 'Time'; n: number }
-
 function outline(root: El): string[]
 function compare(earlier: El, later: El): Difference[]
-type Difference = { what: 'new' | 'gone' | 'changed' | 'deeper' | 'shallower'; thing: string; now?: string; inside: number; way: string[]; line: number }
-
 function make(copies: readonly Saved[], map: Map): Result<Make, { kind: 'not-once'; place: Place; found: number }>
-const whatnot: Map                      // of Whatnot's page, from the owner's copies
-type Map                                // for each place, each kind and each word: how it is found in a tree
-type Make = { copy: string; page: Piece; pieces: Partial<Record<Kind, Piece>>; from: Partial<Record<Kind, string>>; lacks: Kind[] }
-type Piece = { tree: El; spots: Record<string, Spot> }
-type Spot = { way: number[]; label?: string }
-type Place = 'head' | 'video' | 'chat' | 'auction' | 'lineup' | 'title' | 'seller' | 'watching' | 'lines' | 'box' | 'waiting'
-type Kind = 'say' | 'join' | 'notice' | 'product' | 'selling' | 'sold' | 'unsold' | 'idle'
 ```
 
 Slice 3 adds to it:
@@ -321,15 +308,14 @@ And slice 5:
 type Place = … | 'send' | 'send-word'
 ```
 
-- `Result` is `types`', `Took` is `page-capture`'s. `made` is the
-  top's day and time, as `2026-12-22 18:45`. `copies` come in any
-  order, and `make` takes the latest.
+- `copies` come in any order, and `make` takes the latest. In a map, a
+  place and a word are each a function from a tree to every spot that
+  fits, and a kind says of an example whether it is one.
 - The two files of `fakes/captured/` are its face too. `make.json` is a
   `Make` as JSON, which a test reads, typed so, and hands to the fake's
-  `attach`. Neither module imports the other: the fake has written again
-  what it reads of a `Make`, and the type check holds the two together
-  where a test hands one over.
-- `pnpm -s captured` is a line of `package.json`'s scripts.
+  `attach`. The fake has written again what it reads of one, as
+  neither module imports the other, and the type check holds the two
+  together there.
 
 ## 4. Acceptance
 
@@ -339,12 +325,8 @@ and 5. Line 1, and what lines 6 to 8 say end to end, is proved in
 extension, behind `nowhere`. Lines 2 to 4, and the rest of lines 6 to 8,
 by unit tests in `src/fake-from-capture/`, in jsdom: on pages, maps and
 folders of the tests' own, copied with `page-capture`'s `scrub` and
-`fileOf`. The build names each test's file.
-
-Line 5 needs the owner's copies in `captures/`
-([try-capture.md](try-capture.md#4-acceptance), line 4): the first open
-question holds the build until the owner says that they are in, and a
-helper that still finds none reports the slice blocked.
+`fileOf`. Line 1 is in `own-page`, line 2 in `read` and `make`, line 3
+in `take-up`, and line 4 in `compare` and `report`.
 
 By hand, for each of lines 6 to 8: the slice reads the owner's copies by
 their outlines, writes what it adds into the map of Whatnot's page as
@@ -368,19 +350,23 @@ owner answered that day.
 
 | Decision | Why | What else was considered |
 |---|---|---|
-| A place is found by a map, written over what a copy keeps. The map of Whatnot's page is written once, from the owner's copies. Kept, 23 December 2026. | A copy holds no word, class name or id (D12), and no builder has seen the page (L5). A map by structure finds its places again in the next copy, with no hand work; where it does not, that is the break, said by name (L1). | Places marked by a made-up text's number: hand work for every copy. |
-| A make is data in a file, and the fake draws it. Kept, 23 December 2026. | A file needs no import between `src/` and `fakes/`: the rules check refuses one way, and `depends` would run in a ring the other. Drawn by script, a `div` stays inside its `p` (tried). | A function that draws the show: its rules in two modules. The copy served as HTML, which moves what HTML forbids. |
-| The make is kept in the repository, and the command alone changes it. Kept, 23 December 2026. | A copy lands by a conversation that builds nothing ([try-capture.md](try-capture.md#7-open-questions)). A take-up is then a change whose checks show what broke (L1). | The make made anew from `captures/` at each run: a copy of a changed page would fail main as it lands. |
+| A place is found by a map, written over what a copy keeps. The map of Whatnot's page is written once, from the owner's copies. Kept, 23 December 2026. | A copy holds no word, class name or id (D12), and no builder has seen the page (L5). A map finds its places again in the next copy; where it does not, that is the break, said by name (L1). | Places marked by a made-up text's number: hand work for every copy. |
+| A make is data in a file, and the fake draws it. Kept, 23 December 2026. | A file needs no import between `src/` and `fakes/`: the rules check refuses one way, and `depends` would run in a ring the other. | A function that draws the show: its rules in two modules. |
+| The make is kept in the repository, and the command alone changes it. Kept, 23 December 2026. | A take-up is then a change of its own, whose checks show what broke (L1). | The make made anew from `captures/` at each run: a copy of a changed page would fail main as it lands. |
 | The latest copy gives the page. A kind it does not show comes from the newest older copy that does, and the report says so. Kept, 23 December 2026. | One press shows one moment: a later copy from a quiet one must not take the `join` line from the fake. | The latest copy alone, and the owner saves again (D1). |
-| Copies are compared by their outlines, where how many, which order and a text's kind count for nothing. Kept, 23 December 2026. | Two copies of one page differ in nearly every line, by their numbers alone. Folded, they came out the same (tried). | The files compared line by line. Counts or order kept: every show has others. |
+| Copies are compared by their outlines, where how many, which order and a text's kind count for nothing. Kept, 23 December 2026. | Two copies of one page differ in nearly every line, by their numbers alone. | The files compared line by line. |
 | A builder reads a copy by its outline, and copies stay whole. Kept, 23 December 2026. | A busy show's copy is more than a session reads (tried). | Long runs cut short: no longer the page. |
-| One command, a line of `package.json`'s scripts, with no new dependency. Kept, 23 December 2026. | Line 3. Vite, on the list (D19), runs a module's TypeScript (tried). | A test that writes files when told to. |
-| Proved by unit tests, and end to end where the fake serves the make: the done-check runs both. `depends` gains `types`. Kept, 23 December 2026. | All but the fake's drawing is plain data. | Unit tests alone: line 1 proved with no fake in it. |
-| What the fake asks of a map is left to the tests that hand it the make. Taken, for review, on 2026-12-23. | The fake refuses the first by name already, and `page-video`'s test on the project's make plays the picture. | `make` refusing both: the rule in two places. |
-| The list of sales, the menu with the form, and the send button come in slices of their own, in phase 3, each after the fake's, and each lands also where the copies do not show its thing. Taken, for review, on 2026-12-23. | `page-sales`, `page-run` and `page-post`, which need them, are of phase 3, and until the fake's slice is in, it refuses such a make. Every reader of phase 3 waits for this module, whatever it needs; the three look for their places themselves. | In slice 2: phase 2 would wait. Blocked until the copy is in. |
-| Kinds of sale that look alike may share one shape. Taken, for review, on 2026-12-23. | Where only a word tells a buy-now from an offer, no copy can (D12), and the fake writes that word itself. | One kind alone given the piece: the others drawn as a guess. |
+| One command, a line of `package.json`'s scripts, with no new dependency. Kept, 23 December 2026. | Line 3. Vite, on the list (D19), runs a module's TypeScript (tried). | A test that writes files. |
+| Proved by unit tests, and end to end where the fake serves the make: the done-check runs both. `depends` gains `types`. Kept, 23 December 2026. | All but the fake's drawing is plain data. | Unit tests alone. |
+| What the fake asks of a map is left to the tests that hand it the make. Taken, for review, on 2026-12-23. | The fake refuses the first by name, and `page-video`'s test plays the picture. | `make` refusing both: the rule in two places. |
+| The list of sales, the menu with the form, and the send button come in slices of their own, in phase 3, each after the fake's, and each lands also where the copies do not show its thing. Taken, for review, on 2026-12-23. | `page-sales`, `page-run` and `page-post`, which need them, are of phase 3, and until the fake's slice is in, it refuses such a make. | In slice 2: phase 2 would wait. Blocked until the copy is in. |
+| Kinds of sale that look alike may share one shape. Taken, for review, on 2026-12-23. | Where only a word tells a buy-now from an offer, no copy can (D12), and the fake writes that word itself. | One kind alone given the piece. |
 | An open copy gives the menu and the form, never the page. Taken, for review, on 2026-12-23. | A test begins with nothing open, and an open form may leave marks on the whole page, as `aria-hidden` and `inert`. | The menu and the form cut out of the latest copy: those marks would stay. |
-| A copy without the list or the send button is not taken up once the map has it, and no older copy lends its own. Taken, for review, on 2026-12-23. | One rule for every place, and nothing lost from the fake in silence (L1): with no button it would post at Enter, and `page-post`'s tests fail far from the cause. | None found let through. An older copy's button set into the latest page: a page that no copy shows. |
+| A copy without the list or the send button is not taken up once the map has it, and no older copy lends its own. Taken, for review, on 2026-12-23. | One rule for every place, and nothing lost from the fake in silence (L1). | An older copy's button set into the latest page: a page that no copy shows. |
+| `selling` is taken only from an auction with a bid. Taken, for review, on 2026-12-24. | Before the first bid Whatnot shows no bidder: a piece from the newer copy of 00:42:59 would never show who bids. | That copy. As it is, the fake has the bidder's place before a bid too, empty. |
+| `join` has the shape of a plain message. Taken, for review, on 2026-12-24. | The owner says that the two may be made alike ([page-chat](page-chat.md#7-open-questions)), and no copy has a line of another make but for badges and links. | `join` in `lacks`, and drawn by hand. |
+| `video` is the first of the page's two `video`s. Taken, for review, on 2026-12-24. | It stands under what Whatnot draws over the picture; the other, with an `audio`, stands after that. | The element around both: the auction is in it too. |
+| `title` is the text over the tabs of the products, and `watching` the number between the clock and the show's address. Taken, for review, on 2026-12-24. | The first alone has a `title` label, as a text that may be cut does. No copy can tell for certain. | Both left out: `page-auction` would have neither. |
 
 ## 6. Map
 
@@ -470,17 +456,32 @@ Decided: When the helper tells you that a part of it is off, by the
 
 ## 8. Built
 
-**1, the design of fake-from-capture (2026-12-22).** With no copy in
-`captures/` yet. Tried on a made-up page: a copy of 1.64 MB folded in 0.08 s to an outline of 3.7 KB; copies with
-300 and 800 lines of chat compared the same, and each of seven changes
-gave one line; 1,212 elements drawn by script came back as drawn.
+**1, the design (2026-12-22), and four looks (2026-12-23):** what the
+fake asks of a map, and slices 3, 4 and 5. The copy that `page-post`
+asks for must be the latest and show all else in the map.
 
-affects: fake-whatnot
+affects: fake-whatnot, page-post
 
-**Four looks (2026-12-23),** with no trial. After `fake-whatnot` 4:
-what the fake asks of a map. After `page-sales`, `page-run` and
-`page-post` 1: slices 3, 4 and 5. The last sets what the copy that
-`page-post` asks for must be: the latest, showing all else that the map
-has.
+**2, the fake's pages (2026-12-24).** `pnpm -s captured`, run once on
+the owner's eleven copies, printed:
 
-affects: page-post
+```
+whatnot-page-2026-12-24-004301.txt, made 2026-12-24 at 00:43 by Whatnot-helper 0.0.0: 610 elements.
+Not read: 2 frames or walled-off parts. What is inside them is in no copy.
+The first copy.
+Every place found.
+From an older copy: selling, from whatnot-page-2026-12-23-210958.txt; sold, from whatnot-page-2026-12-23-211130.txt.
+In no copy: notice, idle.
+```
+
+- It `lacks` `notice`, as each line of chat is made as a message is,
+  and `idle`, as no copy surely shows nothing on sale
+  (`docs/QUEUE.md`). The map has no `seller`: no copy shows where.
+- `waiting` is found only with the second tab of the products open,
+  "Auction". With "Sold" or another open a copy is not taken up.
+- The auction is the second of two `section`s over the picture. With a
+  bidder and a time it is `selling`, with a bidder alone `sold`, with
+  neither and a third text under the item, how many are left, `unsold`.
+  "Unpin Product", under one sold, is outside it.
+
+affects: page-video, page-auction

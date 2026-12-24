@@ -10,7 +10,7 @@ files: [src/page-video/**, e2e/page-video/**]
 sources: [docs/sources/sketch-note.md]
 connectors: []
 done_check: "pnpm -s unit src/page-video/ && pnpm -s e2e e2e/page-video/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of page-video", size: S, state: landed}
   - {id: 2, kind: build, title: "finding the video and placing it", size: M, state: todo}

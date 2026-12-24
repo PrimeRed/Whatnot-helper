@@ -16,9 +16,9 @@ again.
 | [`shell`](modules/shell.md) | extension | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot` | 5 of 5 |
 | [`page-capture`](modules/page-capture.md) | page-reader | built | 1 | `types`, `lifecycle`, `shell`, `fake-whatnot` | 5 of 5 |
 | [`try-capture`](modules/try-capture.md) | walkthrough | built | 1 | `types`, `lifecycle`, `router`, `store`, `fake-whatnot`, `shell`, `page-capture` | 2 of 2 |
-| [`fake-from-capture`](modules/fake-from-capture.md) | library | approved | 2 | `types`, `fake-whatnot`, `page-capture` | 1 of 5 |
+| [`fake-from-capture`](modules/fake-from-capture.md) | library | building | 2 | `types`, `fake-whatnot`, `page-capture` | 2 of 5 |
 | [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
-| [`page-video`](modules/page-video.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`page-video`](modules/page-video.md) | page-reader | approved, to be looked over | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`screen`](modules/screen.md) | screen | approved | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 1 of 4 |
 | [`page-chat`](modules/page-chat.md) | page-reader | approved | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
@@ -26,7 +26,7 @@ again.
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | approved | 3 | `types`, `lifecycle` | 1 of 2 |
 | [`page-lineup`](modules/page-lineup.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
-| [`page-auction`](modules/page-auction.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
+| [`page-auction`](modules/page-auction.md) | page-reader | approved, to be looked over | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-sales`](modules/page-sales.md) | page-reader | designed | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`page-run`](modules/page-run.md) | page-actor | approved | 3 | `types`, `lifecycle`, `action-guard`, `page-health`, `page-lineup`, `page-auction`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
 | [`run-sheet`](modules/run-sheet.md) | feature | approved | 3 | `types`, `lifecycle`, `shell`, `store`, `action-guard`, `page-health`, `screen`, `page-lineup`, `page-auction`, `page-run`, `fake-whatnot`, `fake-from-capture` | 1 of 3 |
@@ -76,13 +76,12 @@ again.
 
 ## Now
 
-`fake-from-capture` 2: the fake's pages made from the saved copies
-(build, M).
+`page-chat` 2: reading the lines and telling their kinds (build, M).
 
 ## Next
 
-`page-video` 2: finding the video and placing it (build, M), once that
-has landed.
+`page-video` look: the look over its design, which another slice's work
+affected (design, S), once that has landed.
 
 ## Parked
 
