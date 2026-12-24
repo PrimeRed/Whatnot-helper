@@ -10,7 +10,7 @@ files: [src/page-capture/**, e2e/page-capture/**]
 sources: []
 connectors: []
 done_check: "pnpm -s unit src/page-capture/ && pnpm -s e2e e2e/page-capture/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of page-capture", size: S, state: landed}
   - {id: 2, kind: build, title: "the scrubber: structure kept, every text replaced", size: M, state: landed}
@@ -169,7 +169,9 @@ Whichever it is, the button and its line leave with the life.
 - A menu that closes as the mouse leaves it is gone before the press,
   and one closed by such an early listener may be (not tried).
   Where Whatnot's page has lifted a dialog of Chrome's own, no press
-  reaches the button (tried, as the first): `docs/QUEUE.md`.
+  reaches the button (tried, as the first): `docs/QUEUE.md`. The
+  menu and the form that start an auction are in the owner's copies.
+- What shows by colour alone, as the picked button of a row.
 - Making the seat of `screen`'s parts: the entry file's.
 
 ## 3. Interface
@@ -314,13 +316,13 @@ the owner settled, under Open questions.
 | An id that something points to is replaced by a made-up one, and its pointers follow. Taken, and kept, as the owner answered on 22 December 2026. | Which label belongs to which control is structure (line 3). No id of the page's is kept (D12). | Dropping every id and pointer. |
 | The file is plain text, named `.txt`, its markup well-formed as XML, one thing to a line. Taken, and kept, as the owner answered on 22 December 2026. | Line 6: opened by the owner it shows its top, where a browser would open an `.html` and hide it. Nothing in a text file can run. As XML it gives the page's tree exactly (tried), and two copies compare line by line. | `.html`. A format of the helper's own: a reader to write. |
 | The file is handed to Chrome as a link to the browser's own memory, pressed outside the page, within the real press. Taken, and kept, as the owner answered on 22 December 2026. | No new permission (D14, L20) and no background part. Tried: one download, no request, and the page sees nothing of it. | Chrome's downloads: a permission, and a warning to every seller. The browser's save dialog: more presses (D1). The link put in the page: the page sees a second click (tried). |
-| A page is copied whole, however long, but for its frames and shadow roots, which are counted. Taken, and kept, as the owner answered on 22 December 2026. | A reader needs the rare line too, as a sale's notice among the chat. The page stands still for 0.1 s at 15,000 elements, for a file of 0.6 MB, and for 0.4 s and 3.4 MB at 90,000 (tried). Whether Whatnot's page has a shadow root is not known: the first copy's count will say. | A long run of like lines cut short (`docs/QUEUE.md`). Reading open shadow roots now. |
+| A page is copied whole, however long, but for its frames and shadow roots, which are counted. Taken, and kept, as the owner answered on 22 December 2026. | A reader needs the rare line too, as a sale's notice among the chat. The page stands still for 0.1 s at 15,000 elements (tried). The owner's copies have 600 to 810 elements, and count two parts not read: an `iframe`, and a shadow root or a frame in a part left out: no copy says which. | A long run of like lines cut short. Reading open shadow roots. |
 | Until `screen` was built, the button was in a box of this module's own. Taken, and kept, as the owner answered on 22 December 2026. The box stays for where `screen` gives no place. Taken, for review, on 2026-12-24. | Phase 1 had no screen, and phase 2 is built on the copies. A screen that does not start then takes no Capture with it. | No button before phase 2. The box taken out: no copy just when something is wrong. |
 | Proved by unit tests and end to end, and the done-check runs both. `depends` gains `fake-whatnot`. Taken, and kept, as the owner answered on 22 December 2026. | A download, a real press and a form's stand-in fields are Chromium's alone (tried). | The unit tests alone, as the done-check stood. |
-| The button takes its seat from outside. `screen` is not in `depends`, and no slice is added for the move. Taken, for review, on 2026-12-23. | `screen` stands on this module already, by way of `page-video` and `fake-from-capture`: naming it in `depends` closes a ring, in which the kit starts nothing (tried on its planner). Higher code hands in the place, as with `store`'s `shut` in [shell](shell.md#5-decisions). The move and the screen so landed together. | A slice of its own between `screen`'s 2 and 3: with no `depends` to hold it, the kit hands it out before there is a place to fill (tried). `screen` drawing the button: this module's words in two places. |
+| The button takes its seat from outside. `screen` is not in `depends`, and no slice is added for the move. Taken, for review, on 2026-12-23. | `screen` stands on this module already, by way of `page-video` and `fake-from-capture`: naming it in `depends` closes a ring, in which the kit starts nothing (tried on its planner). Higher code hands in the place, as with `store`'s `shut` in [shell](shell.md#5-decisions). | A slice of its own between `screen`'s 2 and 3: with no `depends` to hold it, the kit hands it out before there is a place to fill (tried). `screen` drawing the button: this module's words in two places. |
 | The counts take in what lies inside a part that is left out, by name alone, and a picture counts only where the copy has its place. Taken, for review, on 2026-12-23. | The file's top says what was taken out, and a drawing's inside was. A picture's line there says that its place is kept. | Counting a left-out part as one: the top would say less than was taken. |
 | The button is white on near black, 13 px. In the box its line is so too, 12 px from the corner, over all of Whatnot's page, and a failure's looks as a copy's does. Taken, for review, on 2026-12-23. | It reads on whatever lies under it, as no builder has seen the page. The words tell the two lines apart. | A red ground for a failure: `screen`'s notice gives a fault its colour, and the box is there only where that is not. |
-| By mouse the copy is made as the button goes down, heard first at the window, and saved at the click. Taken, for review, on 2026-12-23. | `page-run` needs a copy with a product's menu open. Tried on the built helper with 13 menus and forms, those of Radix and Headless UI among them: made at the click, four were in the copy open; made so, eleven. The button's own listener came too late for one that closes at the window. | A key for it: one to learn, which Whatnot's page hears too. A copy some seconds after the press: a new line to read. Saving at once: a press let go elsewhere saves a file. |
+| By mouse the copy is made as the button goes down, heard first at the window, and saved at the click. Taken, for review, on 2026-12-23. | `page-run` needed a copy with a menu open. Tried on the built helper with 13 menus and forms, those of Radix and Headless UI among them: made at the click, four were in the copy open; made so, eleven. The button's own listener came too late for one that closes at the window. | A key for it: one to learn, which Whatnot's page hears too. A copy some seconds after the press: a new line to read. Saving at once: a press let go elsewhere saves a file. |
 
 ## 6. Map
 
@@ -350,8 +352,8 @@ the owner settled, under Open questions.
 - [screen.md](screen.md#3-interface): `fill`, `notice` and `own`.
   [page-video.md](page-video.md#2-behaviour): the mark and the
   `popover` it sets on the `video`.
-- [page-run.md](page-run.md#3-interface): "What it asks of others",
-  why a menu must be in a copy.
+- [page-run.md](page-run.md#6-map): the copies with the menu and the
+  form.
 - [try-capture.md](try-capture.md) presses the button first, and
   [fake-from-capture.md](fake-from-capture.md) reads a copy first.
 - [eslint.config.js](../../eslint.config.js): what a `page-*`
@@ -422,6 +424,5 @@ Decided: Yes, in the corner's row on both screens, with its messages
 ## 8. Built
 
 Built on 2026-12-23, in four slices. The last, `page-capture` 5, has a
-menu open at a mouse's press in the copy, as `page-run` asked. Looked
-over on 2026-12-24, with the button in `screen`'s seat: the design
-stands, and no slice is added.
+menu open at a mouse's press in the copy, for `page-run`. Looked over
+twice on 2026-12-24: the design stands, with no slice added.
