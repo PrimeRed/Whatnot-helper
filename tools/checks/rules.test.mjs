@@ -56,6 +56,20 @@ describe('the checks of the rules', () => {
     expect(cleanCapture('captures/show.html', '<a href="https://example.invalid/">Text 1</a><div role="log">Text 2</div>')).toHaveLength(0);
   });
 
+  it.each([
+    ['after a word', 'a//real.example/a'],
+    ['after a quote', '<img src="//real.example/a">'],
+    ['after a space', 'see //real.example/a'],
+    ['at the start', '//real.example/a'],
+    ['of another scheme', 'wss://real.example/a'],
+  ])('refuses a saved copy with an address with no `https:`, %s', (_where, text) => {
+    expect(cleanCapture('captures/show.html', text)).toHaveLength(1);
+  });
+
+  it('takes the made-up address with no scheme in a saved copy', () => {
+    expect(cleanCapture('captures/show.html', '<a href="//example.invalid/">')).toHaveLength(0);
+  });
+
   it('refuses a dependency that is not on the list, or not pinned', () => {
     const list = { preact: 'D7' };
     expect(listedDependencies({ dependencies: { preact: '11.3.0', lodash: '4.17.21' } }, list)).toHaveLength(1);

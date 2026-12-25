@@ -101,9 +101,8 @@ comment, and names the file (Presentation). It is plain text, all
 of it ASCII. It first checks the whole text for the four things
 that the project's check of a saved copy refuses: `<script`, an
 address other than the made-up one, what looks like an email
-address, and what looks like a token, as that check has each. With
-the lists that cannot happen; if it does, the answer is `unclean`,
-with no file.
+address, and what looks like a token. With the lists that cannot
+happen; if it does, the answer is `unclean`, with no file.
 
 **The press.** The part shows one button. A real press of it, by
 mouse or by key, makes the copy and the file and hands the file to
@@ -332,11 +331,11 @@ the owner settled, under Open questions.
 - [ARCHITECTURE.md, "The contract every module meets"](../ARCHITECTURE.md#the-contract-every-module-meets):
   how a failure is reported, and where a screen's pictures go.
 - [tools/checks/rules.mjs](../../tools/checks/rules.mjs):
-  `cleanCapture`, whose four patterns `fileOf` repeats. No file in
-  `src/` may import it, and no `.ts` file can: an end-to-end test
-  hands it the saved file in a `node` of its own (tried). The four
-  are repeated in [clean.ts](../../src/page-capture/clean.ts), which
-  `scrub` asks of each element's name.
+  `cleanCapture`. Its four patterns are repeated in
+  [clean.ts](../../src/page-capture/clean.ts), for `fileOf` and for
+  `scrub`'s names: the two change together. No file in `src/` may
+  import it, and no `.ts` file can (tried): an end-to-end test runs
+  it in a `node` of its own.
 - [box.ts](../../src/page-capture/box.ts): the module's own seat;
   [content.ts](../../src/entrypoints/content.ts): the one it gets.
   [save.ts](../../src/page-capture/save.ts): how a file is handed
@@ -359,7 +358,6 @@ the owner settled, under Open questions.
 - [eslint.config.js](../../eslint.config.js): what a `page-*`
   module may name. [NISSE.md](../NISSE.md): `src/page-capture/**`
   is a sensitive path.
-- The shelf holds nothing for this module.
 
 ## 7. Open questions
 
@@ -423,6 +421,8 @@ Decided: Yes, in the corner's row on both screens, with its messages
 
 ## 8. Built
 
-Built on 2026-12-23, in four slices. The last, `page-capture` 5, has a
-menu open at a mouse's press in the copy, for `page-run`. Looked over
-twice on 2026-12-24: the design stands, with no slice added.
+Built on 2026-12-23, in four slices. Looked over twice on 2026-12-24:
+the design stands, with no slice added.
+Put right on 2026-12-25 (fix-d4bddb): the pattern for an address began
+with `\b`, so `//real.example/a` passed after a quote or a space. No
+copy held one.
