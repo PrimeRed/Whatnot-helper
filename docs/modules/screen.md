@@ -10,7 +10,7 @@ files: [src/screen/**, e2e/screen/**]
 sources: [docs/sources/idea.md, docs/sources/sketch-note.md, docs/sources/video-drag-note.md]
 connectors: []
 done_check: "pnpm -s unit src/screen/ && pnpm -s e2e e2e/screen/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of screen", size: S, state: landed}
   - {id: 2, kind: build, title: "the layout round the vertical video, with its places", size: M, state: landed}
@@ -162,9 +162,9 @@ do so, on the chat's side: `log` of
 [show-log](show-log.md#3-interface), above `chat`, and `write` of
 [chat-box](chat-box.md#3-interface), under it. Each is as high as
 what it holds, and takes that from `chat` alone, so `questions`
-stays where it is. `chat`, once filled, keeps 88 px, its head and
-two lines; where that leaves too little, the side scrolls within
-itself, above the box (tried).
+stays where it is. `chat`, once filled, keeps 88 px: its head and
+48 px of its list, a message of one row and part of another.
+Where that is too little, the side scrolls, above the box (tried).
 
 Whatnot's styles do not reach inside the shadow root, and the
 element itself is held against them (tried). Every place gets the
@@ -233,7 +233,7 @@ function theSwitch(page: Page): Locator      // the switch in sight, on whicheve
 - The video's place is no name on the list: this module hands it to
   `page-video`'s `place` itself.
 - A filler's unit test starts the real `screen` with a life first,
-  with stand-ins for what jsdom lacks (Acceptance).
+  with the stand-ins of Acceptance.
 - `helperScreen` is not `own`'s element, in sight on both screens.
 
 ## Data and state
@@ -277,13 +277,13 @@ fake's live screen in a window 1920 by 950. The unit tests are in
 `lifecycle`, `page-health` and `page-video`, with stand-ins for a
 dialog's lift, the areas' boxes and Chrome's answer to an ask.
 
-Nothing was tried with the font of the owner's computer. What the built
-helper can show goes through `shell`'s `loaded`, in `corner`, `switch`
-and `kept`. What needs a place filled runs from a bundle in a world of
-its own, as [page-video's](page-video.md#4-acceptance) do, where each
-ask is `unanswered` until the test says that saves are kept.
-`shots.spec.ts` saves pictures of both screens. The second and later
-tests that a line names lie beside its first, or in `src/screen/`.
+The font of the owner's computer was not tried. What the built helper
+can show goes through `shell`'s `loaded`, in `corner`, `switch` and
+`kept`. A test that fills a place runs from a bundle in a world of its
+own, as [page-video's](page-video.md#4-acceptance) do, where each ask
+is `unanswered` until the test says that saves are kept.
+`shots.spec.ts` saves pictures of both. A line's later tests lie
+beside its first, or in `src/screen/`.
 
 1. On a 1920 by 1080 monitor in a normal Chrome window, everything fits with no scrolling and nothing covers the video. With the helper's screen showing: its box is the window's; neither it nor any area has more to scroll than it shows; each area is where the table of the layout has it and of its size, within a pixel, and no two overlap; the picture of the screen shows the fake's picture at nine points of the video's place, for 1080 by 1920 and 720 by 1280. The same in a window 1280 by 590 and 900 by 480, by the layout's rule. In each of the three, on both screens and after `Swap sides`, with a button 187 px wide that the test put into `stop`: it is 8 px from the window's left edge and foot, within a pixel, Capture is next to it, the box has two rows at most, none cut off, and the switch has the same box on both screens. With `stop` empty, Capture is at the corner. In a window 800 by 400 the screen scrolls, and each control is brought into sight by keys alone. Proved by `e2e/screen/layout.spec.ts`, `corner`.
 2. One press, or one key, goes to Whatnot's own screen, and one comes back. After a press of the switch on the helper's screen: the picture of the screen shows the fake's page, the `video` bears nothing of the helper's and has the box it had before any placing, the fake's own link takes a press, the switch reads as Presentation has it, `helperScreen` is out of sight, and `theSwitch` is the one switch in sight. After the next press the helper's screen is back, `helperScreen` in sight, with the video in its place. Through both the `video` hears no `pause`, and the fake is asked for no page. The key does the same from each screen, also with the cursor in the fake's chat box, where nothing is typed. The key held for ten repeats, and Enter held on the switch, switch once, and the fake's chat box, which has the focus back, hears none of the repeats; the key with Ctrl, Alt or Shift does nothing. With the cursor within the words of a box that the test put into `chat`, the key pressed twice leaves the words and the cursor as they were, and so does a click on the switch and the key; with the switch held by Enter for the way back, that box has the focus and hears no repeat; with the box taken out meanwhile, the focus is on the switch. While the helper's screen shows, a press at the point of the fake's link does nothing there, three Escapes change nothing, and the wheel does not move the fake's page. Proved by `e2e/screen/switch.spec.ts`, `focus`.
@@ -349,8 +349,9 @@ but for what is marked.
   `Seat`, joined to this module in
   [content.ts](../../src/entrypoints/content.ts), a sensitive path;
   `scrub` and its `own`.
-- [try-quiet-chat.md](try-quiet-chat.md): uses the hands. [chat-box.md](chat-box.md),
-  [show-log.md](show-log.md): `write` and `log`.
+- [quiet-chat.md](quiet-chat.md): fills `chat`.
+  [try-quiet-chat.md](try-quiet-chat.md): the hands.
+  [chat-box.md](chat-box.md), [show-log.md](show-log.md): `write`, `log`.
 - [fake-whatnot.md](fake-whatnot.md): the live screen, `remove` and
   `restore`, the two addresses.
 - [screen.ts](../../src/screen/screen.ts): the part, and what is
