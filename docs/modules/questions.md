@@ -1,6 +1,6 @@
 ---
 module: questions
-state: approved
+state: built
 approved: 2026-12-23
 kind: feature
 phase: 2
@@ -13,7 +13,7 @@ done_check: "pnpm -s unit src/questions/ && pnpm -s e2e e2e/questions/"
 review: false
 slices:
   - {id: 1, kind: design, title: "the design of questions", size: S, state: landed}
-  - {id: 2, kind: build, title: "the list, the tick and the count", size: S, state: todo}
+  - {id: 2, kind: build, title: "the list, the tick and the count", size: S, state: landed}
 ---
 
 # questions: viewers' questions, to tick off
@@ -56,9 +56,12 @@ never do, whatever their words: a notice has nobody who asked. A
 - A word is told whatever its capitals, with the signs at its ends
   gone, and with its apostrophe straight, curly or left out.
 
-The lists are closed, English and this module's. The rule is wrong
-both ways at times (Built), and whether it is the right one is the
-second open question.
+The lists are closed, English and this module's. A word with an
+apostrophe that is in no list is no other word for it: `we're the
+first` does not ask, though `were the` would. The rule is wrong both
+ways at times: it misses `shipping combined` and `wait is the
+bracelet included`, and lists `what a beauty`. The owner settled it
+in the second open question.
 
 **What shows.** The head, with the name, the count of the open
 questions and, while a ticked question is held, `Undo`. Under it
@@ -78,7 +81,7 @@ words, open or ticked.
 |---|---|
 | nothing yet | The list is empty, and says nothing. |
 | `came` | Each line that asks is a new open question at the foot, all in one drawing. Asked again by the same name in the same words while it is open, it adds nothing: one row. Asked again once it was ticked, it is open anew, at the foot, and is no ticked one any more: `Undo` does not bring it back a second time. |
-| `stood`, the first and each later one | A standing line that asks, with the name and the words of a question held, open or ticked, is that question: nothing is added, and a tick stays a tick. Each other one that asks is a new open question, in the page's order. A question held that stands no longer stays as it is. |
+| `stood`, the first and each later one | A standing line that asks, with the name and the words of a question held, open or ticked, is that question: nothing is added, and a tick stays a tick. Each other one that asks is a new open question, in the page's order. What was held is told before any of them is added, so a ticked one that goes for want of room does not come back by the same `stood`. A question held that stands no longer stays as it is. |
 | from `health`, that the chat is off | The questions stay, and can be ticked. A line above the list says that no new one shows (Presentation), and goes once `health` says otherwise. |
 
 With the chat found and no open question, the list says so
@@ -94,21 +97,26 @@ question left to `Undo`. Under a pointer the next question's tick
 is then where the press was (tried). `Undo` puts the question
 ticked last back where it stood among the open ones, with the focus
 on its tick; pressed again, the one before; and it shows for as
-long as a ticked question is held.
+long as a ticked question is held. Enter held down is one press.
+Where what comes takes away what had the focus, as `Undo` once its
+last question is asked again, the focus goes to the first tick, and
+the list does not scroll for it.
 
 **How much it holds.** 500 questions, open and ticked together. As
-one more comes, the oldest ticked one goes, and with none ticked
-the oldest open one. A ticked question that has gone and still
+one more comes, the ticked one goes that came first, and with none
+ticked the open one that did. With the list
+scrolled down, what is in sight stays where it is; at its top, with
+500 open, the one that goes is in sight, and those below move up. A ticked question that has gone and still
 stands at a later `stood` is open again.
 
 **Where it is held.** In the page alone, as what the list shows and
 what was ticked. Nothing is asked of `store`, saved or sent (D3,
 D17), so all of it goes with the page: at the next show, and after
 a reload, the list starts with what Whatnot's chat then shows, each
-question open. The third open question asks whether a reload should
-keep the ticks. While Whatnot's own screen shows, the list goes on
-out of sight ([screen](screen.md#2-behaviour)): a question that
-comes then is in it at the switch back, and a tick stays a tick.
+question open, as the owner settled in the third open question.
+While Whatnot's own screen shows, the list goes on out of sight
+([screen](screen.md#2-behaviour)): a question that comes then is in
+it at the switch back, and a tick stays a tick.
 
 **When its life ends** the place is empty, and nothing of the
 module's is set or held.
@@ -129,8 +137,7 @@ module's is set or held.
 
 ## 3. Interface
 
-Its face is `src/questions/index.ts`, which the next slice writes,
-and the build links the name here to its source.
+Its face is [src/questions/index.ts](../../src/questions/index.ts).
 
 ```ts
 const questions: PagePart   // its line in shell's list of the page's parts, after screen
@@ -159,8 +166,8 @@ gone with the page (D17).
 
 ## Presentation
 
-Every word of the module's own. The first open question asks
-whether they are right.
+Every word of the module's own, as the owner settled them in the
+first open question.
 
 | Where | Reads |
 |---|---|
@@ -191,29 +198,28 @@ window 1920 by 950. The end-to-end tests of the list start
 `screen`, `page-chat` and this part from a bundle in a world of its
 own, as [screen's](screen.md#4-acceptance) do, on the fake drawn
 from the project's own make. That of line 8 goes through `shell`'s
-`loaded`, and looks at no line of chat. The build names each test's
-file. Slice 2 is
-built once `shell` 2, `screen` 3 and `page-chat` 2 have landed:
-handed the slice before that, a helper reports it blocked. Slice 2 writes the hands, and this
-module's own end-to-end tests find the rows and the ticks by them.
+`loaded`, in `leaves.spec.ts`, and looks at no line of chat. This
+module's own end-to-end tests find the rows and the ticks by the
+hands.
 `shots.spec.ts` saves a picture of the list with questions, with
 none, with a question cut at three lines, and with the chat off.
 
-1. A chat line that asks something appears in the list, with who asked. After a `stood` of a message that asks, one that does not, a join and a notice that holds a question mark, the list holds one row: the asker's name and the words. After a `came` of three that ask it holds four, in order. Each example of Behaviour's table asks or does not as it says there; so does a word of each list, with capitals, with a curly apostrophe and with none; and a helping word with no subject word after it does not. End to end, with the standard show moved through its two minutes in steps: the rows, as `openQuestions` gives them, are the show's messages whose `asks` is set, in order, each once, with name and words to the letter, and no other. Should the owner choose the mark alone, the examples of a beginning do not ask, and the show's question that has no mark is no row. Proved by a test of each.
-2. A tick takes it off the open list, and a count shows how many are open. With three open the count reads `3 open`. After a press of the second one's tick the list holds the first and the third, the count reads `2 open`, and the focus is on the third's tick; after the third's, on the first's; after the last, on `Undo`, and the count reads `0 open`. Enter and Space tick. `Undo` does not show before the first tick. Its press puts the question ticked last back where it stood, with the focus on its tick, and each further press the one before, until `Undo` is gone. End to end: after a press at the middle of the first row's tick, as `tickOf` gives it, the tick at that point is the next question's. Proved by a test of each.
-3. The list is empty again at the next show, and no question is kept after it (D17). Through questions that come, ticks and `Undo`, the stand-in for `ask` hears nothing from this module. With a new life, the list is empty and `Undo` does not show, whatever the last one held. End to end, with a question ticked: after a reload the list is the questions of the chat as the show stands, each open, each once, and the fake refused no address. Proved by a test of each.
-4. A question is shown as plain text, whatever it holds (D15). A question whose name and words are markup with a script shows those characters, and its row holds the same elements as any other. The list holds no link and no picture, and no control but the ticks. End to end: nothing of such a question has run; a name that begins with a sign which turns the writing leaves the tick at its left and the words at its right; a word of 3,000 characters leaves the list nothing to scroll sideways; and a question of 1,000 characters is no higher than one of three lines; that it ends in `…` is seen in the picture. Proved by a test of each.
-5. It has its place, and is worked by keyboard alone (D18). The head and the list lie inside `screen`'s place `questions`, and fill it. Tab reaches `Undo`, while it shows, and then each tick from the top; each shows the ring; a tick that takes the focus is in sight. The tick is a button named as Presentation has it. The place holds a list, and no `log`. The accessibility check finds nothing in the place: with questions, with none, and with the chat off. No text is under 16 px. Where `fill` answers `taken` or `none`, `read` is not called. `pnpm -s rules` holds the px. Proved by a test of each.
-6. A question that was ticked does not come back, and the list says when the chat is off. Before the first `stood` the list is empty and without words. After a `stood` with no line that asks it reads `No open questions.`, which goes with the first question. With one question open and one ticked, a second `stood` of those two lines and a third that asks leaves the ticked one ticked and the open one a single row, and adds the third. A `came` of the open one's name and words adds nothing; of the ticked one's, a row at the foot, after which `Undo` does not show. Once `health` tells the chat off, the rows and the count stay, a tick still ticks, and Presentation's line stands above the list, word for word; it goes when `health` tells otherwise. End to end: after a tick, and the fake's `remove` of the chat and its `restore`, the list is as it was, the ticked question not in it; and after a tick, a press of `screen`'s switch, a step of the show that brings a question, and a press of the switch again, the list holds that question at its foot, and not the ticked one. Proved by a test of each.
-7. It holds no more than it says. After 500 questions with 20 of them ticked, one more takes the oldest ticked one out: `Undo` then brings back 19. With none ticked, one more takes the oldest open one out, and the count stays `500 open`. Proved by a test of each.
-8. It leaves with its life, and leaves nothing. After the life has ended: the place is empty and can be filled anew, the lives that `read` and `health` were given have ended, and lines that the stand-in hands on change nothing. End to end, through `loaded`: after the fake's move to the other screen no element of the module's is in the page, and back on the live screen the head stands once. Proved by a test of each.
-9. A busy chat does not slow the screen. Slice 2 measures on Chromium, with 440 questions held, and says so under Built: from the call of a `came` of 500 lines to the list laid out is no more than 20 ms with 60 questions among them, and no more than 5 ms with none. By hand.
+1. A chat line that asks something appears in the list, with who asked. After a `stood` of a message that asks, one that does not, a join and a notice that holds a question mark, the list holds one row: the asker's name and the words. After a `came` of three that ask it holds four, in order. Each example of Behaviour's table asks or does not as it says there; so does a word of each list, with capitals, with a curly apostrophe and with none; and a helping word with no subject word after it does not. End to end, with the standard show moved through its two minutes in steps: the rows, as `openQuestions` gives them, are the show's messages whose `asks` is set, in order, each once, with name and words to the letter, and no other. Proved by `src/questions/asks.test.ts`, `src/questions/comes.test.ts` and `e2e/questions/list.spec.ts`.
+2. A tick takes it off the open list, and a count shows how many are open. With three open the count reads `3 open`. After a press of the second one's tick the list holds the first and the third, the count reads `2 open`, and the focus is on the third's tick; after the third's, on the first's; after the last, on `Undo`, and the count reads `0 open`. Enter and Space tick, and Enter held down ticks one. `Undo` does not show before the first tick. Its press puts the question ticked last back where it stood, with the focus on its tick, and each further press the one before, until `Undo` is gone. End to end: after a press at the middle of the first row's tick, as `tickOf` gives it, the tick at that point is the next question's. Proved by `src/questions/ticks.test.ts`, `e2e/questions/list.spec.ts` and `e2e/questions/keys.spec.ts`.
+3. The list is empty again at the next show, and no question is kept after it (D17). Through questions that come, ticks and `Undo`, the stand-in for `ask` hears nothing from this module. With a new life, the list is empty and `Undo` does not show, whatever the last one held. End to end, with a question ticked: after a reload the list is the questions of the chat as the show stands, each open, each once, and the fake refused no address. Proved by `src/questions/leaves.test.ts` and `e2e/questions/list.spec.ts`.
+4. A question is shown as plain text, whatever it holds (D15). A question whose name and words are markup with a script shows those characters, and its row holds the same elements as any other. The list holds no link and no picture, and no control but the ticks. End to end: nothing of such a question has run; a name that begins with a sign which turns the writing leaves the tick at its left and the words at its right; a word of 3,000 characters leaves the list nothing to scroll sideways; and a question of 1,000 characters is no higher than one of three lines; that it ends in `…` is seen in the picture. Proved by `src/questions/plain-text.test.ts`, `e2e/questions/plain-text.spec.ts` and `e2e/questions/shots.spec.ts`.
+5. It has its place, and is worked by keyboard alone (D18). The head and the list lie inside `screen`'s place `questions`, and fill it. Tab reaches `Undo`, while it shows, and then each tick from the top; each shows the ring; a tick that takes the focus is in sight. The tick is a button named as Presentation has it. The place holds a list, and no `log`. The accessibility check finds nothing in the place: with questions, with none, and with the chat off. No text is under 16 px. Where `fill` answers `taken` or `none`, `read` is not called. `pnpm -s rules` holds the px. Proved by `src/questions/plain-text.test.ts`, `src/questions/leaves.test.ts` and `e2e/questions/keys.spec.ts`.
+6. A question that was ticked does not come back, and the list says when the chat is off. Before the first `stood` the list is empty and without words. After a `stood` with no line that asks it reads `No open questions.`, which goes with the first question. With one question open and one ticked, a second `stood` of those two lines and a third that asks leaves the ticked one ticked and the open one a single row, and adds the third. A `came` of the open one's name and words adds nothing; of the ticked one's, a row at the foot, after which `Undo` does not show. Once `health` tells the chat off, the rows and the count stay, a tick still ticks, and Presentation's line stands above the list, word for word; it goes when `health` tells otherwise. End to end: after a tick, and the fake's `remove` of the chat and its `restore`, the list is as it was, the ticked question not in it; and after a tick, a press of `screen`'s switch, a step of the show that brings a question, and a press of the switch again, the list holds that question at its foot, and not the ticked one. Proved by `src/questions/comes.test.ts` and `e2e/questions/list.spec.ts`.
+7. It holds no more than it says. After 500 questions with 20 of them ticked, one more takes the oldest ticked one out: `Undo` then brings back 19. With none ticked, one more takes the oldest open one out, and the count stays `500 open`. Proved by `src/questions/holds.test.ts`.
+8. It leaves with its life, and leaves nothing. After the life has ended: the place is empty and can be filled anew, the lives that `read` and `health` were given have ended, and lines that the stand-in hands on change nothing. End to end, through `loaded`: after the fake's move to the other screen no element of the module's is in the page, and back on the live screen the head stands once. Proved by `src/questions/leaves.test.ts` and `e2e/questions/leaves.spec.ts`.
+9. A busy chat does not slow the screen. On Chromium, with 440 questions held, from the call of a `came` of 500 lines to the list laid out is no more than 20 ms with 60 questions among them, and no more than 5 ms with none. Measured on Chromium 159 on 2026-12-25, eight pages of each, with a stand-in for `page-chat`: 5.2 ms at most with 60, and 2.4 ms with none. By hand.
 
 ## 5. Decisions
 
-Each was taken by a helper, at the design on 2026-12-23 or at a
-look since, and each can be undone later. What a person reads and
-presses is not among them: those are the open questions.
+Each can be undone later. "Kept" was taken by a helper at the design
+on 2026-12-23 or at a look since; "for review" by the one that built
+it, on 2026-12-25. What a person reads and presses is not among them,
+but for Enter held down: the rest are the open questions.
 
 | Decision | Why | What else was considered |
 |---|---|---|
@@ -227,6 +233,8 @@ presses is not among them: those are the open questions.
 | A question shows three lines at most, and no link. Taken, and kept, as the owner answered on 23 December 2026. | The place shows six rows, and one long line would take them all: tried, 3,000 characters stood 88 px high. The whole line is in the chat, where it shows whole. D15. | The whole line: the quiet chat's way, with room for it. One line: too little to answer from. |
 | Proved by unit tests and end to end; the done-check runs both; `depends` gains what it uses. Taken, and kept, as the owner answered on 23 December 2026. | Where the focus and the next tick stand, and what three lines cut, is Chromium's. That it reads the real chat is proved in the feature's own tests ([page-chat.md](page-chat.md#3-interface)). | Unit tests alone, on the tests' own lines. |
 | `e2e/questions/hands.ts` gives any module's test the open rows, and a row's tick. Taken, and kept, as the owner answered on 23 December 2026. | [try-quiet-chat](try-quiet-chat.md#5-decisions) ticks a question: a word of this module's held in its test would keep a slice here from landing. This module's tests use the hands, so one that finds nothing fails here first. | Finding them by role and name: the words in two places. |
+| Enter held down ticks one question. Taken, for review. | The focus goes to the next tick, and a held key presses again some thirty times a second: a list would be gone in a moment, to be put back one press at a time. Space held down presses once in any case. | Leaving it, as any button has it. |
+| With the list scrolled down, Chrome holds what is in sight where it is as a question goes from above, and the module does nothing for it. Taken, for review. | Proved with 500 held and the list scrolled down: nothing in sight moved as five came and five went, and a tick then still had the next under the press. | The module's own hold, as the quiet chat has: it needs that to tell its own scroll from the seller's, and here no scroll has a meaning. |
 
 ## 6. Map
 
@@ -254,7 +262,9 @@ presses is not among them: those are the open questions.
   hands are for, and the owner's try.
 - [idea.md](../sources/idea.md): "i keep having to scroll back to
   find stuff". The shelf holds no more for this module.
-- `src/questions/index.ts`: the face, once slice 2 has written it.
+- `src/questions/asks.ts`: the rule. `src/questions/held.ts`: what is
+  held, and what goes. `src/questions/words.ts`: every word of the
+  module's own.
 
 ## 7. Open questions
 
@@ -315,36 +325,6 @@ Decided: No, start over after a reload, by the owner, 23 December 2026.
 
 ## 8. Built
 
-**1, the design of questions (2026-12-23).** Every section written,
-from the owner's words on the shelf, D4, D15 and D17, the designs
-of `page-chat`, `screen`, `quiet-chat` and `store`, and the fake's
-standard show. No code landed. What the doc gives as tried was
-tried outside the repository. The rule, in Node 22, on 60 lines of
-the helper's own making, 32 of them questions to its eye and no
-real chat among them (L5): it found 26, missed `so is the crystal
-sapphire`, `shipping combined`, `you take offers`, `wait is the
-bracelet included`, `does shipping combine` and `u ship today`, and
-listed `what a beauty`, `do it!` and `how nice is that`; by the
-mark alone it found 7 and listed none. The list, in Chromium 159
-with Playwright 1.63.0: a throwaway list of plain elements in the
-shadow root of a lifted dialog, in a place 726 by 298. Beyond the
-figures above: a question of two lines stood 64 px high; markup
-added no element and ran nothing; a name that turned the writing
-left the tick at the left and the words at the right; Tab went from
-tick to tick; with the last one ticked the focus went to the one
-above. Acceptance went from three draft lines to nine: the three
-are lines 1 to 3, made observable. The standard show is now held to this module's
-rule: `fake-whatnot`'s build words each message that has `asks` so
-that it asks by the rule, and each other so that it does not
-(line 1).
-
-affects: fake-whatnot
-
-**The look after try-quiet-chat 1 (2026-12-23).** Its walkthrough
-ticks a question by hands of this module's: `hands.ts` in
-Interface, a sentence of Acceptance, a clause of lines 1 and 2, the
-last decision. It leaves to this module's tests that the list goes
-on while Whatnot's own screen shows: a sentence of Behaviour, a
-clause of line 6. It finds the chat as the screen's one `log`:
-Presentation and line 5 keep this list from being one. The rest
-holds as it reads it.
+Built on 2026-12-25, in one build slice after the design of
+2026-12-23 and a look the same day. What they settled is in the
+sections above.
