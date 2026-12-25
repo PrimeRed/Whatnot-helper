@@ -61,8 +61,8 @@ describe('5. the side that the actions sit on', () => {
     swapSides();
     expect(actionsSide()).toBe('left');
     expect(stage.asked.slice(1)).toEqual([
-      { kind: 'store.save', 'screen.look': looks('right', 0.4) },
-      { kind: 'store.save', 'screen.look': looks('left', 0.4) },
+      { kind: 'store.save', 'screen.look': looks('right', 0.4), 'quiet-chat.look': null },
+      { kind: 'store.save', 'screen.look': looks('left', 0.4), 'quiet-chat.look': null },
     ]);
     await settled();
     expect(lines()).toEqual([]);

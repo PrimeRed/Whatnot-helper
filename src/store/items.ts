@@ -8,6 +8,7 @@ import type { ListOf, ValuesOf } from './list';
 export type Values = ValuesOf<{
   'store.tidied': string;
   'screen.look': { readonly actions: 'left' | 'right'; readonly share: number; readonly helper: boolean };
+  'quiet-chat.look': { readonly joins: boolean };
 }>;
 
 /** Each item's line. One that is open is on the two kinds in `types` too. */
@@ -22,5 +23,13 @@ export const ITEMS = {
     open: true,
     savedBy: ['page', 'own'],
     check: record({ actions: oneOf('left', 'right'), share: amount(0, 1), helper: flag }),
+  },
+  // Whether the chat shows the joins (docs/modules/quiet-chat.md).
+  'quiet-chat.look': {
+    version: 1,
+    start: { joins: false },
+    open: true,
+    savedBy: ['page'],
+    check: record({ joins: flag }),
   },
 } satisfies ListOf<Values>;
