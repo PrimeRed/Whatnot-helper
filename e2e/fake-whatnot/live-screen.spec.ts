@@ -1,7 +1,7 @@
 // Acceptance line 3: the live screen is a page worth saving a copy of.
 import { expect } from '@playwright/test';
 import { addresses, attach, planted, standard } from '../../fakes/whatnot/index';
-import { asksOf, partOf, test } from './with-fake';
+import { asksOf, JOINED, partOf, test } from './with-fake';
 
 test.describe("3. the five parts, at the show's start", () => {
   test.beforeEach(async ({ page, fake }) => {
@@ -23,7 +23,7 @@ test.describe("3. the five parts, at the show's start", () => {
     await expect(lines.nth(0).getByText('tidewater_lee', { exact: true })).toBeVisible();
     await expect(lines.nth(0).getByText('good evening from the north coast', { exact: true })).toBeVisible();
     await expect(lines.nth(1).getByText('brass_lantern', { exact: true })).toBeVisible();
-    await expect(lines.nth(1).getByText('joined', { exact: true })).toBeVisible();
+    await expect(lines.nth(1).getByText(JOINED, { exact: true })).toBeVisible();
     await expect(lines.nth(2)).toHaveText('Parcels from one evening travel together');
   });
 

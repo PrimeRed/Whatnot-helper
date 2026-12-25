@@ -144,7 +144,7 @@ test.describe('6. the standard show, on the page', () => {
     await openLive(page);
     const held = [standard.title, standard.seller, ...standard.lineup, ...standard.happenings.flatMap((happening) => [...lineOf(happening), 'who' in happening ? happening.who : ''])];
     // The page's own words. A number is told by its digits.
-    const own = /^\s*(?:|watching|joined|Chat|Say something|Auction|Line-up|Nothing is on sale|Opening bid|Top bid|by|for|Time left|Sold to|Not sold|\$?\d+)\s*$/;
+    const own = /^\s*(?:|watching|joined 👋|Chat|Say something|Auction|Line-up|Nothing is on sale|Opening bid|Top bid|by|for|Time left|Sold to|Not sold|\$?\d+)\s*$/;
     const found: string[] = [];
     for (const at of [0, 30_000, 45_000, 50_000, 72_000, 85_000, 120_000]) {
       await fake.tab(page).to(at);

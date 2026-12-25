@@ -60,7 +60,7 @@ const drawn = (kind: Kind, words: Words): Held => {
 const lines = standard.happenings.flatMap((happening): Held[] => {
   if (happening.at > 0) return [];
   if (happening.kind === 'say') return [drawn('say', { who: happening.who, text: happening.text })];
-  if (happening.kind === 'join') return [drawn('join', { who: happening.who, word: 'joined' })];
+  if (happening.kind === 'join') return [drawn('join', { who: happening.who, word: 'joined 👋' })];
   return happening.kind === 'notice' ? [drawn('notice', { text: happening.text })] : [];
 });
 const joins = standard.happenings.filter(({ kind, at }) => kind === 'join' && at === 0).length;

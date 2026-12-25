@@ -10,6 +10,9 @@ export const test = base.extend<{ fake: Fake }>({
   },
 });
 
+/** A join's words on Whatnot's page, as the owner gave them. */
+export const JOINED = 'joined 👋';
+
 /** The five parts, in the order they stand on the live screen. */
 export const parts = ['head', 'video', 'chat', 'auction', 'lineup'] as const satisfies readonly Part[];
 
@@ -86,7 +89,7 @@ export function lineOf(happening: Happening): string[] {
     case 'say':
       return [happening.who, happening.text];
     case 'join':
-      return [happening.who, 'joined'];
+      return [happening.who, JOINED];
     case 'notice':
       return [happening.text];
     case 'start':

@@ -19,7 +19,7 @@ slices:
   - {id: 5, kind: build, title: "a list of the show's sales, in a sixth part", size: M, state: todo, phase: 3}
   - {id: 6, kind: build, title: "a product's menu and form, which start its auction", size: M, state: todo, phase: 3}
   - {id: 7, kind: build, title: "a chat box that takes a line, and its button", size: M, state: todo, phase: 3}
-  - {id: 8, kind: build, title: "a join's words as Whatnot has them", size: S, state: todo, phase: 2}
+  - {id: 8, kind: build, title: "a join's words as Whatnot has them", size: S, state: landed, phase: 2}
 ---
 
 # fake-whatnot: a fake Whatnot seller page for tests
@@ -80,7 +80,7 @@ order; those at 0 are there as the page opens.
 | Happening | On the page |
 |---|---|
 | `say` | a line in the chat: who, and their words. Its `asks` is a note for a test, not shown |
-| `join` | a "joined" line: who, and the word "joined", from slice 8 `joined 👋`, as [the owner reads it](page-chat.md#7-open-questions). One more is watching |
+| `join` | a "joined" line: who, and `joined 👋`, as [the owner reads it](page-chat.md#7-open-questions). One more is watching |
 | `notice` | a line in the chat that is neither: its words |
 | `start` | an auction begins: an item of the line-up, its opening bid in whole dollars, its seconds |
 | `bid` | the top bid, and who made it |
@@ -340,8 +340,9 @@ type Post = { words: string; came: number | null }
 
 Each line is proved by a test of each thing it says, end to end in
 `e2e/fake-whatnot/`, in Playwright's own Chromium with no extension,
-behind `nowhere`, in a file of its own. Lines 1 to 9 are proved, line 9
-on makes that its tests write. Lines 10 to 13 are those of slices 5 to 8.
+behind `nowhere`, in a file of its own. Lines 1 to 9 and 13 are proved,
+9 and 13 on makes that its tests write. Lines 10 to 12 are those of
+slices 5 to 7.
 That the helper's script runs on the page, its asks through the route, is
 proved in `e2e/shell/`, and that a script sees 500 lines that one step
 added in `e2e/page-chat/`.
@@ -413,10 +414,10 @@ None.
 
 ## 8. Built
 
-Slices 1 to 4 landed by 2026-12-23, and the looks to 2026-12-24 added
-slices 5 to 7: all is in the sections above.
+Slices 1 to 4 landed by 2026-12-23, and the looks to 2026-12-25 added
+slices 5 to 8: all is in the sections above.
 
-**The look after `page-chat`'s (2026-12-25)** added slice 8, which also
-puts the word right in `e2e/fake-from-capture/own-page.spec.ts`.
+**Slice 8 (2026-12-25)** words a join in one place for both pages, and
+puts `e2e/fake-from-capture/own-page.spec.ts` right too.
 
-affects: fake-from-capture
+affects: fake-from-capture, page-chat

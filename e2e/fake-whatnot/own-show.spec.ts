@@ -1,7 +1,7 @@
 // Acceptance line 7: a test can give a show of its own.
 import { expect, test as bare } from '@playwright/test';
 import { attach, nowhere, type Happening, type Show } from '../../fakes/whatnot/index';
-import { linesOf, openLive, saleOf, waitingOf, watchingOf } from './with-fake';
+import { JOINED, linesOf, openLive, saleOf, waitingOf, watchingOf } from './with-fake';
 
 const show = (...happenings: Happening[]): Show => ({ title: 'A test of its own', seller: 'made_up_seller', watching: 7, lineup: ['Brenlow Pocket 50', 'Castwick Dress 34'], happenings });
 const start = (at: number, item = 'Brenlow Pocket 50'): Happening => ({ at, kind: 'start', item, from: 10, seconds: 20 });
@@ -16,10 +16,10 @@ bare.describe('7. a show of its own', () => {
     await expect(page.getByRole('region', { name: 'A test of its own' }).getByText('made_up_seller', { exact: true })).toBeVisible();
     expect(await watchingOf(page)).toBe(8);
     expect(await waitingOf(page)).toEqual(['Brenlow Pocket 50', 'Castwick Dress 34']);
-    expect(await linesOf(page)).toEqual([['plover_grey', 'joined']]);
+    expect(await linesOf(page)).toEqual([['plover_grey', JOINED]]);
     await fake.tab(page).to(3000);
     expect(await linesOf(page)).toEqual([
-      ['plover_grey', 'joined'],
+      ['plover_grey', JOINED],
       ['plover_grey', 'well bid'],
     ]);
     // A first bid of the opening bid itself is no lower than it.
