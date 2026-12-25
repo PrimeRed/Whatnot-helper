@@ -6,7 +6,7 @@ import type { Told } from '../files';
 import type { El, Kind, Make, Piece } from '../make';
 import type { Line, Sale } from '../stand';
 import { asItIs, pointers } from './names.js';
-import { auction, dollars, line, product } from './parts.js';
+import { auction, dollars, JOINED, line, product } from './parts.js';
 import { playedIn } from './picture.js';
 import { plain } from './plain.js';
 import type { Tree } from './tree.js';
@@ -49,7 +49,7 @@ function wordsOfLine(said: Line): Words {
     case 'say':
       return { who: said.who, text: said.text };
     case 'join':
-      return { who: said.who, word: 'joined' };
+      return { who: said.who, word: JOINED };
     case 'notice':
       return { text: said.text };
   }

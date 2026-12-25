@@ -80,7 +80,7 @@ type Rows = readonly string[];
 const deeper = (rows: Rows) => rows.map((row) => `  ${row}`);
 
 export const said = (who: string, text: string): Rows => ['<li>', '  <p>', '    <div>', `      "${who}"`, '    "Time 21"', '    <div>', `      "${text}"`];
-export const joined = (who: string): Rows => [`<li aria-label="${who}">`, '  <em>', '    "joined"'];
+export const joined = (who: string): Rows => [`<li aria-label="${who}">`, '  <em>', '    "joined 👋"'];
 export const noticed = (text: string): Rows => ['<p data-by-hand="">', `  "${text}"`];
 export const waits = (item: string): Rows => ['<li>', '  <span>', `    "${item}"`, '  <button type="button">', '    "Text 26"'];
 export const idle: Rows = ['<div aria-live="polite">', '  <p>', '    "Text 33"'];

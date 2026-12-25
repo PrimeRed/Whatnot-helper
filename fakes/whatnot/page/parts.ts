@@ -42,12 +42,15 @@ function chat(lines: readonly Line[]): Tree {
   );
 }
 
+/** A join's words on Whatnot's page, as the owner gave them. */
+export const JOINED = 'joined 👋';
+
 export function line(said: Line): Tree {
   switch (said.kind) {
     case 'say':
       return from(said.who, 'said', said.text);
     case 'join':
-      return from(said.who, 'joined', 'joined');
+      return from(said.who, 'joined', JOINED);
     case 'notice':
       return tree('p', { class: 'line notice' }, said.text);
   }

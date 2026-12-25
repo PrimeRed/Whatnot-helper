@@ -10,7 +10,7 @@ files: [src/page-chat/**, e2e/page-chat/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/page-chat/ && pnpm -s e2e e2e/page-chat/"
-review: false
+review: true
 slices:
   - {id: 1, kind: design, title: "the design of page-chat", size: S, state: landed}
   - {id: 2, kind: build, title: "reading the lines and telling their kinds", size: M, state: landed}
