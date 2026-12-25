@@ -193,3 +193,107 @@ describe('9. when the page moves', () => {
     expect(lives).toHaveLength(1);
   });
 });
+
+// The owner's first try, on a real show: the page threw out what it
+// did not put there as it finished loading.
+describe('9. the mark, when the page throws it out', () => {
+  const second = () => {
+    vi.advanceTimersByTime(1000);
+  };
+  /** Puts a new root in place of the old one, and gives the old one. */
+  const renew = (fresh: Element = document.createElement('html')): Element => {
+    const old = document.documentElement;
+    fresh.replaceChildren(...old.childNodes);
+    old.replaceWith(fresh);
+    return old;
+  };
+  const cloned = () => document.documentElement.cloneNode() as Element;
+  const bears = (root: Element) => root.hasAttribute('data-whatnot-helper');
+
+  beforeEach(() => {
+    history.replaceState(null, '', SHOW);
+  });
+
+  it.each([
+    ['on', NOTHING],
+    ['alone', REFUSED],
+  ])('comes back within a second, on the same root and on a new one, as `%s`', async (marked, answer) => {
+    chrome.sendMessage.mockResolvedValue(answer);
+    run();
+    await settled();
+    document.documentElement.removeAttribute('data-whatnot-helper');
+    second();
+    expect(mark()).toBe(marked);
+    const old = renew();
+    expect(mark()).toBeNull();
+    second();
+    expect(mark()).toBe(marked);
+    expect(bears(old)).toBe(false);
+    expect(chrome.sendMessage).toHaveBeenCalledOnce();
+  });
+
+  it('comes back on a root that is put in some time after the old one was taken out', async () => {
+    run();
+    await settled();
+    const old = document.documentElement;
+    const fresh = document.createElement('html');
+    fresh.append(...old.childNodes);
+    old.remove();
+    second();
+    document.append(fresh);
+    second();
+    expect(mark()).toBe('on');
+  });
+
+  it('is gone from the old root, where the helper leaves while the page has none', async () => {
+    const thrown = vi.fn((event: ErrorEvent) => {
+      event.preventDefault();
+    });
+    window.addEventListener('error', thrown);
+    run();
+    await settled();
+    const old = document.documentElement;
+    old.remove();
+    stop();
+    document.append(old);
+    window.removeEventListener('error', thrown);
+    expect(thrown).not.toHaveBeenCalled();
+    expect(mark()).toBeNull();
+  });
+
+  it('is not set anew while it stands', async () => {
+    run();
+    await settled();
+    const changed = vi.fn();
+    const watch = new MutationObserver(changed);
+    watch.observe(document.documentElement, { attributes: true });
+    second();
+    second();
+    await settled();
+    watch.disconnect();
+    expect(changed).not.toHaveBeenCalled();
+    expect(mark()).toBe('on');
+  });
+
+  it('is gone from a new root after a move away, and does not come back', async () => {
+    run();
+    await settled();
+    renew();
+    second();
+    expect(mark()).toBe('on');
+    move(ELSEWHERE);
+    expect(mark()).toBeNull();
+    second();
+    expect(mark()).toBeNull();
+  });
+
+  it('is gone from the old root and from a copy of it, where the helper leaves before it has looked', async () => {
+    run();
+    await settled();
+    const old = renew(cloned());
+    expect(mark()).toBe('on');
+    stop();
+    expect(mark()).toBeNull();
+    expect(bears(old)).toBe(false);
+  });
+});

@@ -65,9 +65,11 @@ one, which Whatnot's page does not see.
 
 **The mark** is the attribute `data-whatnot-helper` on the page's
 root element. By it a test, a coder and Whatnot's own page can tell
-that the helper is on: nothing is built to hide it (D5, D16). It
-is no reading of Whatnot's page (L1): every page has its root. The
-name of any other mark of the helper's begins with this one's, as
+that the helper is on: nothing is built to hide it (D5, D16).
+Whatnot's page throws out what it did not put there as it finishes
+loading, so the script looks once a second and puts the mark back,
+on the root of that moment. The mark is no reading of Whatnot's page
+(L1): every page has its root. The name of any other mark of the helper's begins with this one's, as
 `page-video`'s does: by that a saved copy leaves them all out
 ([page-capture](page-capture.md#2-behaviour)).
 
@@ -294,7 +296,7 @@ and with `unlimitedStorage`, and without them):
 6. On Chromium, the door lets in the helper's own script on a seller page and nobody else. `shell.hello` sent from the script's world on the live screen is answered. Sent from the script's world on the other screen, it is `refused` with `sender`. A message that a second, made-up extension sends to the helper finds nobody listening. Proved by a test of each, in `e2e/shell/door.spec.ts`.
 7. On Chromium, the storage is closed to the page's script and kept over a restart. After a start the area comes to hold `item:store.tidied` at the helper's version, and a read of the area from the script's world is refused. The built script of the page holds no code that opens the storage, and the background part's does. After `again`, a key that the test put there before is still there, and the read is still refused. In a next `loaded` that key is not there. Proved by a test of each, in `e2e/shell/storage.spec.ts`.
 8. `sellerPage` takes a show's address and no other. It says yes to the address the first open question settles, with and without what follows `?` and `#`, and with a `/` at its end; and no to another path of the host, one below a show's among them, to the same path at another host, at `whatnot.com` without `www`, and by plain `http`. Two shows' addresses are two places, one show's with another `?` or `#` is one, and all other addresses are one. `showOf` gives the show's code, to the letter, for each address that `sellerPage` takes, the same one whatever follows `?` and `#` and with a `/` at the end, and `null` for each that it does not take. Proved by a test of each, in `src/shell/seller-page.test.ts`.
-9. `startPage` starts the parts with the place, and marks the page. At a seller live address each part is called once, in the list's order, with a life and the address; one `shell.hello` is sent; and the mark is `on` for an answer, `alone` for `refused` and for `unanswered`. When one part throws, the others are still called, and the error reaches the `error` event of the script's own world, uncaught. At another address no part is called, nothing is sent and no mark is set. A move within one show calls nothing again. A move to another show ends the life and calls each part with a new one. After a move away the mark is gone, and so is what a part set through its life; an answer that comes after it sets no mark. Proved by a test of each, in `src/shell/page.test.ts`.
+9. `startPage` starts the parts with the place, and marks the page. At a seller live address each part is called once, in the list's order, with a life and the address; one `shell.hello` is sent; and the mark is `on` for an answer, `alone` for `refused` and for `unanswered`. When one part throws, the others are still called, and the error reaches the `error` event of the script's own world, uncaught. At another address no part is called, nothing is sent and no mark is set. A move within one show calls nothing again. A move to another show ends the life and calls each part with a new one. After a move away the mark is gone, and so is what a part set through its life; an answer that comes after it sets no mark. Where the page takes the mark off, or puts a new root in place of the old one, the mark is back within a second, and still leaves with the life. Proved by a test of each, in `src/shell/page.test.ts`; a new root on Chromium too, in `e2e/shell/where-it-starts.spec.ts`.
 10. `startBackground` has the door open and the closing asked by the time it returns. A `shell.hello` handed in at once, from the sender Chrome names for a seller page's script, is answered with nothing; the same from an own page is `refused` with `sender`; `shut` was called once. Where `shut` gives `failed`, nothing is thrown and the door stands. Proved by a test of each, in `src/shell/background.test.ts`.
 
 ## 5. Decisions
@@ -320,6 +322,7 @@ what a person types or reads, and each can be undone later.
 | `store`'s `shut` is handed to `startBackground` by the background part's entry file. Taken, for review, on 2026-12-23. | `src/shell/` is in the page's script as well. Imported there, `store` brought along the code that opens the storage (D13). Since `store` 3 the build leaves that out (tried), and handed in, it does not hang on the build. | Importing `store` in `src/shell/`, as was first built. A face of its own for the background part. |
 | `showOf` gives a show's code to any part that asks. Taken, for review, on 2026-12-23. | [show-log](show-log.md#3-interface) keeps each show under its code. The address is the owner's to correct, so one file alone knows its form. | The code handed to each part beside the address: every part would get what one needs. `show-log` taking the address apart itself: a second place to put right. |
 | A show's address may end in a `/`, and nothing may follow that. Taken, for review, on 2026-12-23. | The owner gave the address up to the show's code. A `/` more is the same page to any site, and a helper that stayed away for it would look broken. What lies below a show's page is not known, and may be no page to run a show from. | The address without the `/` alone. Every page below a show's as well. |
+| The mark is looked for once a second, and put back on the root of that moment. Taken, for review, on 2026-12-25. | As [screen](screen.md#5-decisions) does with its element: a page that threw it out every time is not kept busy without end. | At each change of the page. |
 
 ## 6. Map
 
@@ -411,4 +414,8 @@ and 4, changed tests alone; the last, `shell` 5, gave the face
 `showOf`, as `show-log` asked. What they settled is in the sections
 above. Looked over on 2026-12-24, with `screen` on the parts' list: the
 design stands, and no slice is added.
+Put right on 2026-12-25 (fix-dcf830): the mark was set once, on the
+root that the page had as the door answered. Whatnot's page threw out
+what it did not put there at the owner's first try on a show, and a new
+root then stayed without the mark (seen on Chromium, with the fake).
 affects: log-store
