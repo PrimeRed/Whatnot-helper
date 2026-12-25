@@ -3,13 +3,29 @@
 import { expect } from '@playwright/test';
 import { addresses, standard } from '../../fakes/whatnot/index';
 import { make, OWN } from './small-make';
-import { FAR, MARK, openAt, openOn, test } from './with-helper';
+import { FAR, follow, MARK, openAt, openOn, test } from './with-helper';
 
 test.describe('1. it starts on the seller live page and nowhere else', () => {
   test('a tab at the live screen gets the mark', async ({ helper }) => {
     const page = await openAt(helper, addresses.live);
     await expect(helper.mark(page)).toHaveAttribute(MARK, 'on');
     expect(helper.fake.refused()).toEqual([]);
+  });
+
+  // The owner's first try, on a real show: the page threw out what it
+  // did not put there as it finished loading.
+  test('when the page puts a new root in place of the old one, the mark comes back, and leaves with the live screen', async ({ helper }) => {
+    const page = await openOn(helper);
+    await page.evaluate(() => {
+      const old = document.documentElement;
+      const fresh = document.createElement('html');
+      fresh.append(...old.querySelectorAll(':scope > head, :scope > body'));
+      old.replaceWith(fresh);
+    });
+    await expect(helper.mark(page)).toHaveAttribute(MARK, 'on');
+    await follow(page);
+    await expect(page).toHaveURL(addresses.elsewhere);
+    await expect(helper.mark(page)).not.toHaveAttribute(MARK);
   });
 
   for (const [where, address] of [

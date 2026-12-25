@@ -11,6 +11,11 @@ export type PagePart = (life: Life, show: URL) => void;
 // helper is on: nothing is built to hide it (D16).
 const MARK = 'data-whatnot-helper';
 
+// Whatnot's page throws out what it did not put there as it finishes
+// loading. Looked for by the clock, and not at each change: a page that
+// threw the mark out every time would then be kept busy without end.
+const LOOK_EVERY_MS = 1000;
+
 /** For the page's script, which calls it once, with the list of parts. */
 export function startPage(parts: readonly PagePart[]): Stop {
   return start((life, address) => {
@@ -30,9 +35,23 @@ export function startPage(parts: readonly PagePart[]): Stop {
 async function markPage(life: Life): Promise<void> {
   const answer = await ask<'shell.hello'>({ kind: 'shell.hello' });
   if (life.ended) return;
-  const root = document.documentElement;
-  root.setAttribute(MARK, answer.ok ? 'on' : 'alone');
+  const says = answer.ok ? 'on' : 'alone';
+  // The root of now: the page may have put a new one in its place, and
+  // has none for a moment where it took the old one out first.
+  const rootNow = () => document.querySelector(':root');
+  let marked: Element | null = null;
+  const putOn = () => {
+    const root = rootNow();
+    if (!root) return;
+    if (root !== marked) marked?.removeAttribute(MARK);
+    marked = root;
+    if (root.getAttribute(MARK) !== says) root.setAttribute(MARK, says);
+  };
+  putOn();
+  life.every(LOOK_EVERY_MS, putOn);
   life.atEnd(() => {
-    root.removeAttribute(MARK);
+    marked?.removeAttribute(MARK);
+    // A new root that was copied from the old one bears the mark too.
+    rootNow()?.removeAttribute(MARK);
   });
 }
