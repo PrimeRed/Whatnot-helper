@@ -22,7 +22,7 @@ again.
 | [`screen`](modules/screen.md) | screen | built | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 4 of 4 |
 | [`page-chat`](modules/page-chat.md) | page-reader | built | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 2 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | built | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 2 of 2 |
-| [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
+| [`questions`](modules/questions.md) | feature | built | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 2 of 2 |
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
 | [`action-guard`](modules/action-guard.md) | library | approved | 3 | `types`, `lifecycle` | 1 of 2 |
 | [`page-lineup`](modules/page-lineup.md) | page-reader | approved | 3 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 1 of 4 |
@@ -76,12 +76,12 @@ again.
 
 ## Now
 
-`questions` 2: the list, the tick and the count (build, S).
+`try-quiet-chat` 2: the walkthrough test (build, S).
 
 ## Next
 
-`try-quiet-chat` 2: the walkthrough test (build, S), once that has
-landed.
+`fake-whatnot` 5: a list of the show's sales, in a sixth part (build,
+M), once that has landed.
 
 ## Parked
 

@@ -3,6 +3,7 @@
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { capture, type FindSeat } from '@/page-capture';
 import { quietChat } from '@/quiet-chat';
+import { questions } from '@/questions';
 import { fill, notice, own, screen } from '@/screen';
 import { type PagePart, startPage } from '@/shell';
 
@@ -14,7 +15,7 @@ const seat: FindSeat = (life, styles) => {
 };
 
 // `screen` comes before every part that fills one of its places.
-const parts: readonly PagePart[] = [screen, capture(seat), quietChat];
+const parts: readonly PagePart[] = [screen, capture(seat), quietChat, questions];
 
 export default defineContentScript({
   // Every page of the host: a seller may come to the show by a move,
