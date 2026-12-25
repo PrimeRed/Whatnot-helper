@@ -60,7 +60,7 @@ export function cleanCapture(file, text) {
   const out = [];
   const fix = 'Save the copy again with the helper\'s own Capture button, which takes these out. Never clean a copy by hand: ask the owner for a new one.';
   if (/<script\b/i.test(text)) out.push(finding(file, 'it holds a script (D12)', fix));
-  const addresses = text.match(/\b(?:https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}/gi) ?? [];
+  const addresses = text.match(/(?:https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}/gi) ?? [];
   const real = addresses.filter((address) => !/\/\/example\.invalid$/i.test(address));
   if (real.length > 0) out.push(finding(file, `it holds an address, ${real[0]} (D12)`, fix));
   if (/[\w.+-]+@[\w-]+\.[\w.-]+/.test(text)) out.push(finding(file, 'it holds what looks like an email address (D12)', fix));

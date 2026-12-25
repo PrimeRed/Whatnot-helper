@@ -8,6 +8,10 @@ describe('what the check of a saved copy refuses', () => {
     ['a script', '<SCRIPT src>'],
     ['an address', '<a href="https://real.example/">'],
     ['an address with no scheme, after a word', 'a//real.example/a'],
+    ['one after a quote', '<img src="//real.example/a">'],
+    ['one after a space', 'see //real.example/a'],
+    ['one at the start', '//real.example/a'],
+    ['an address of another scheme', 'wss://real.example/a'],
     ['a real address beside the made-up one', 'https://example.invalid/ https://real.example/'],
     ['one that begins as the made-up one', 'https://example.invalid.example/'],
     ['an email address', 'rolf@zenith.example'],
@@ -21,6 +25,7 @@ describe('what the check of a saved copy refuses', () => {
 
   it.each([
     ['the made-up address', '<a href="https://example.invalid/">'],
+    ['the made-up one with no scheme', '<a href="//example.invalid/">'],
     ['a run of 39', 'a'.repeat(39)],
     ['a made-up text', '<p title="Text 1">'],
   ])('and not %s', (_what, text) => {
