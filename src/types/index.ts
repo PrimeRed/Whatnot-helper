@@ -39,6 +39,8 @@ type TellList<List extends { [K in keyof List]: K extends Kind ? Fields | null :
 
 // What `screen.look` holds, as its line in `store` has it.
 type ScreenLook = { readonly actions: 'left' | 'right'; readonly share: number; readonly helper: boolean };
+// What `quiet-chat.look` holds, likewise.
+type QuietChatLook = { readonly joins: boolean };
 
 // The list of asks: from the page's script or one of the helper's own
 // pages to the background part. The slice that builds a kind's answer
@@ -48,8 +50,8 @@ type Asks = AskList<{
   // `item` is the name of an open item of `store`'s, and the answer is
   // what one holds. A save has a field for each item that someone
   // outside may save: its value, or `null` to leave it as it is.
-  'store.read': { asks: { item: 'screen.look' }; answers: ScreenLook; reasons: { kind: 'denied' } | { kind: 'failed' } };
-  'store.save': { asks: { 'screen.look': ScreenLook | null }; answers: null; reasons: { kind: 'denied' } | { kind: 'failed' } };
+  'store.read': { asks: { item: 'screen.look' | 'quiet-chat.look' }; answers: ScreenLook | QuietChatLook; reasons: { kind: 'denied' } | { kind: 'failed' } };
+  'store.save': { asks: { 'screen.look': ScreenLook | null; 'quiet-chat.look': QuietChatLook | null }; answers: null; reasons: { kind: 'denied' } | { kind: 'failed' } };
 }>;
 
 // The list of tells: from the background part to the page's script.
