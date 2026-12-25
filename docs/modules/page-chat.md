@@ -10,7 +10,7 @@ files: [src/page-chat/**, e2e/page-chat/**]
 sources: [docs/sources/idea.md]
 connectors: []
 done_check: "pnpm -s unit src/page-chat/ && pnpm -s e2e e2e/page-chat/"
-review: true
+review: false
 slices:
   - {id: 1, kind: design, title: "the design of page-chat", size: S, state: landed}
   - {id: 2, kind: build, title: "reading the lines and telling their kinds", size: M, state: landed}
@@ -186,10 +186,11 @@ does, from a bundle of its own in a world of its own, as
 [page-video's](page-video.md#4-acceptance) does. There it asks
 `whole` and waits out no timer.
 
-The fake words its own join `joined`, with no hand. Until it has the
-owner's words, the end-to-end tests play the standard show with each
-join as a `say` of `joined 👋`, which the make draws alike: that is a
-join as Whatnot's page has it.
+The fake's own join reads `joined 👋`, as Whatnot's does, and the
+reader gives each of the standard show's as a `join` (tried on
+2026-12-25). The end-to-end tests still play each as a `say` of those
+words, which the make draws alike, so they hold either way
+(`docs/QUEUE.md`).
 
 1. Each line in Whatnot's chat is given out once, in order, with its kind. With three lines standing, `hear` is called within `read`: `stood`, with the three in the page's order, numbered 1 to 3. Lines added after that come a turn later as one `came`, in order, with the next numbers: a `say` with its `who` and `text`, a `join` with its `who`, a `notice` with its `text`, the white space at the ends gone and each run one space. A listener set later is told `stood` at once, with the same numbers, and then what the first is told. What `hear` is handed comes back the same from a structured clone. End to end, with the standard show moved through its two minutes in steps: the lines given, `stood` and `came` together, are the show's `say`, `join` and `notice` happenings and each sale's notice, in order, each once, with its kind: a `say` and a `join` with their words to the letter, a `notice` with its words in its `text`. The message that would be markup has its own characters as its `text`, and adds no element. Proved by a test of each, in `src/page-chat/given-once.test.ts` and `e2e/page-chat/lines.spec.ts`.
 2. A "joined" line is told from a message that only holds the word. A message whose only word is `joined` is a `say` with that text. A line whose whole text is `joined 👋` is a `join`, with a picture, a letter or badges beside its name; with a word more or another word it is a `say`. A line of a shape that the reader does not know is a `notice` with all its words. A message with a link in its text is a `say`, with the link's characters in the text. End to end: the standard show's message whose only word is "joined" is a `say`, and each of its joins a `join`. Proved by a test of each, in `src/page-chat/kinds.test.ts` and `e2e/page-chat/lines.spec.ts`.
@@ -323,6 +324,5 @@ Decided: Yes, put it in now, and the practice page right after, by the
 ## 8. Built
 
 Built on 2026-12-25, in one build slice after the design of
-2026-12-23. What both settled is in the sections above. The fake's
-join has yet to read `joined 👋`, as the owner gave it.
+2026-12-23. What both settled is in the sections above.
 affects: fake-whatnot

@@ -177,7 +177,8 @@ decision or a fix. Only open lines stay.
   owner said yes on 24 December 2026: a change to the process, made
   through adapt.
 - The kit's `next` says `land` while the helper is still in its turn after `finish`, once the checks are green. Pull request 115 was merged so while its helper was mending what a second review had found, and the second `finish` found the branch gone. `next` could wait until the helper is idle: the kit's, through adapt.
-- Once `fake-whatnot` 8 has landed, the fake's own join reads `joined 👋`: `page-chat`'s end-to-end tests can then play the standard show as it is, without turning each join into a message of those words (`e2e/page-chat/with-chat.ts`), and its doc drop what it says of the old word, in two places (`docs/modules/page-chat.md`, Acceptance and Built). Until then they hold either way.
+- The fake's own join reads `joined 👋` since `fake-whatnot` 8: `page-chat`'s end-to-end tests can play the standard show as it is, without turning each join into a message of those words (`e2e/page-chat/with-chat.ts`, whose comment still gives the old word), and its doc then drop the sentence on it (`docs/modules/page-chat.md`, Acceptance). Tried on 2026-12-25: they pass so, once `saidBy` there gives a `join` for a join of the show, and `e2e/page-chat/lines.spec.ts` counts the show's joins and no longer its messages of those words. Until then they hold either way.
+- The brief of a look does not show the lines of `docs/QUEUE.md` that name its module: the look of `page-chat` after `fake-whatnot` 8 read three docs and the diffs of earlier looks before it met the one line here that said what to change, and in which two places. `begin` could print those lines: the kit's, through adapt.
 
 ## Defects
 

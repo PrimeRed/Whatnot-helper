@@ -20,7 +20,7 @@ again.
 | [`page-health`](modules/page-health.md) | page-reader | built | 2 | `types`, `lifecycle` | 2 of 2 |
 | [`page-video`](modules/page-video.md) | page-reader | built | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 2 of 2 |
 | [`screen`](modules/screen.md) | screen | built | 2 | `types`, `shell`, `lifecycle`, `store`, `page-video`, `page-health`, `fake-whatnot` | 4 of 4 |
-| [`page-chat`](modules/page-chat.md) | page-reader | built, to be looked over | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 2 of 2 |
+| [`page-chat`](modules/page-chat.md) | page-reader | built | 2 | `types`, `lifecycle`, `page-health`, `fake-whatnot`, `fake-from-capture` | 2 of 2 |
 | [`quiet-chat`](modules/quiet-chat.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `store`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`questions`](modules/questions.md) | feature | approved | 2 | `types`, `lifecycle`, `shell`, `page-health`, `screen`, `page-chat`, `fake-whatnot`, `fake-from-capture` | 1 of 2 |
 | [`try-quiet-chat`](modules/try-quiet-chat.md) | walkthrough | approved | 2 | `shell`, `fake-whatnot`, `fake-from-capture`, `page-health`, `page-video`, `screen`, `page-chat`, `quiet-chat`, `questions` | 1 of 2 |
@@ -76,13 +76,12 @@ again.
 
 ## Now
 
-`page-chat` look: the look over its design, which another slice's work
-affected (design, S).
+`quiet-chat` 2: the chat, the joins left out, the switch (build, M).
 
 ## Next
 
-`quiet-chat` 2: the chat, the joins left out, the switch (build, M),
-once that has landed.
+`questions` 2: the list, the tick and the count (build, S), once that
+has landed.
 
 ## Parked
 
