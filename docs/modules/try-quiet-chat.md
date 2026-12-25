@@ -1,6 +1,6 @@
 ---
 module: try-quiet-chat
-state: approved
+state: built
 approved: 2026-12-23
 kind: walkthrough
 phase: 2
@@ -13,7 +13,7 @@ done_check: "pnpm -s e2e e2e/try-quiet-chat/"
 review: false
 slices:
   - {id: 1, kind: design, title: "the design of try-quiet-chat", size: S, state: landed}
-  - {id: 2, kind: build, title: "the walkthrough test", size: S, state: todo}
+  - {id: 2, kind: build, title: "the walkthrough test", size: S, state: landed}
 ---
 
 # try-quiet-chat: the second phase, walked through
@@ -33,9 +33,12 @@ owner reads is `screen`'s, `quiet-chat`'s, `questions`' or
 **The walkthrough** is one test on the built helper, through
 `shell`'s `loaded`, in a window 1920 by 950. The fake draws the
 project's own make, so the page has the structure of the owner's
-latest copy, and plays its standard show into it. Here the built helper, with every part of phase 2,
-first meets that structure. It does in order what a seller will. It moves no clock but the fake's, and waits for nothing but
-what the page shows.
+latest copy, and plays its standard show into it. Here alone the
+built helper, with every part of phase 2, meets that structure. It
+does in order what a seller will. It moves no clock but the fake's,
+and waits for nothing but what the page shows, and on the first page
+for the answer to an ask of its own: by then the script has started
+there, and a mark would show.
 
 | Step, as a seller will | What the test then finds |
 |---|---|
@@ -56,16 +59,18 @@ by itself, with no press.
 **The video in the centre** means the `video` of the fake's page:
 its box has its middle at the window's, from left to right, and is
 upright, 9:16, each to within a pixel; it is as high as `screen`'s
-layout has the video's place in that window; and a picture of the
-screen shows the fake's picture at the box's middle, so nothing
-lies over it. Playing means not paused, with its time moving on.
+layout has the video's place in that window, from its top; and a picture of the
+screen has at the box's middle the colour that the `video`'s own
+picture has at its middle, so nothing lies over it. Playing means
+not paused, with its time moving on.
 
 **The chat** is read as a person reads it, as text: the helper's
 screen has one `log`, which is `quiet-chat`'s list. Its text, the
 white space left out, has to be that of the lines the show has
 given by then, in the show's order, each once: a message's `who`
 and then its `text`, a notice's words, the notice that names a
-sale's winner among them as the fake words it. A join's line would
+sale's winner among them as the fake words it: the test reads those
+words in the fake's own chat, once the sale has ended. A join's line would
 be more text than that, and so would a line shown twice. By 2:00 the show has posted 20 joins
 or more, ten of them in one step, and none shows. The message whose
 only word is "joined" shows, and the one that would be markup shows
@@ -166,8 +171,8 @@ from step 1 with the mended helper.
 
 It has no face: nothing imports it, and it adds nothing to the
 built helper. It is one file,
-`e2e/try-quiet-chat/walkthrough.spec.ts`, with one test, which
-slice 2 writes. What it uses of others, each by its path:
+[walkthrough.spec.ts](../../e2e/try-quiet-chat/walkthrough.spec.ts),
+with one test. What it uses of others, each by its path:
 
 ```ts
 loaded({ make })                  // e2e/shell/loaded.ts: the built helper, the fake attached with that make, behind `nowhere`
@@ -179,32 +184,24 @@ openQuestions(page): Locator      // e2e/questions/hands.ts: the rows of the ope
 tickOf(row: Locator): Locator     // e2e/questions/hands.ts: that row's tick
 ```
 
-- `Loaded`'s `mark` and `fake` give the mark and `refused`, and the
-  fake's `Tab` gives `to`.
-- `make` in `loaded`, and the two files of hands, are in their
-  modules' designs under these names. `loaded` has its `make`
-  already; the hands come with the slices that build `screen` and
-  `questions`, and slice 2 takes them as it finds them. A hand gives a
-  locator of Playwright's and holds its module's words, as
-  `page-capture`'s `saved` does for Capture.
+- `Loaded`'s `mark` and `fake` give the mark and `refused`, its
+  `inScript` the ask on the first page, and the fake's `Tab` gives
+  `to`.
+- A hand gives a locator of Playwright's and holds its module's
+  words, as `page-capture`'s `saved` does for Capture.
 - The chat's list it finds itself, as the one `log` of the helper's
   screen. The words of a sale's notice are the fake's own, and no
-  happening of `standard`: the test takes them from the fake's face,
-  where `fake-whatnot` 3 gives them for the tests of `page-chat`
-  and `quiet-chat`, which need them too, and else reads them in the
-  fake's own chat on the page. It never writes them out itself.
+  happening of `standard`: the test never writes them out. It takes
+  the item, the end and the winner from `standard`, and reads the
+  one text with both names in it on the fake's page.
 - The owner's try has no interface but the steps above.
 
 ## 4. Acceptance
 
-Lines 1 to 4 are slice 2's: proved together by the one test, on the
-built helper in Playwright's own Chromium. It is built once
-`shell` 2, `fake-from-capture` 2, `page-video` 2, `screen` 3,
-`page-chat` 2, `quiet-chat` 2 and `questions` 2 have landed, with
-what Interface asks of `shell`, `screen` and `questions`: handed
-the slice before that, a helper reports it blocked. Line 5 is the
-owner's, after phase 2 is built, and no slice's: with it the phase
-ends ([PLAN.md](../PLAN.md#phases)).
+Lines 1 to 4 are proved together by the one test, on the built
+helper in Playwright's own Chromium. Line 5 is the owner's, after
+phase 2 is built, and no slice's: with it the phase ends
+([PLAN.md](../PLAN.md#phases)).
 
 1. The helper's screen opens on the fake show, with the video in the centre. A tab that opens `addresses.elsewhere` bears no mark, and the helper's screen is not in sight. After a press of the link there, with no load, the page bears the mark `on` and the helper's screen comes into sight by itself. The `video`'s box then has its middle at the window's, from left to right, is upright 9:16, each to within a pixel, and is as high as `screen`'s layout has the video's place in a window 1920 by 950. A picture of the screen shows the fake's picture at that box's middle. The `video` is not paused, and its time moves on. Proved by `e2e/try-quiet-chat/walkthrough.spec.ts`.
 2. The chat shows no "joined" line while the fake show posts many. With the show at its start, and after each of four steps or more to 2:00, one of them over the ten joins at one time: the text of the helper's one `log`, its white space left out, is that of the show's messages and notices so far, in order, each once, a message as its `who` and then its `text`, with the notice that names the first sale's winner among them, and nothing else. At 2:00 the show has posted 20 joins or more. The message whose only word is "joined" is in the list, and the one that would be markup as its own characters. Proved by `e2e/try-quiet-chat/walkthrough.spec.ts`.
@@ -215,7 +212,8 @@ ends ([PLAN.md](../PLAN.md#phases)).
 ## 5. Decisions
 
 Each was taken by the helper that designed the module, on
-2026-12-23, and each can be undone later. What the owner does in
+2026-12-23, save where a row says otherwise, and each can be undone
+later. What the owner does in
 the try is the owner's answer, under Open questions, but for the
 last: the look after `screen`'s added a step to it.
 
@@ -230,6 +228,7 @@ last: the look after `screen`'s added a step to it.
 | Line 5 stays by hand, its steps are this doc's, and nothing of a viewer's is written down. Taken, and kept, as the owner answered on 23 December 2026. | No builder can sign in to Whatnot, and no session may reach it (L5). What six designs left to this try is gathered in one table. The project is public (D3). | A trial that a session runs. The lines that went wrong, quoted. |
 | `depends` gains `shell` and `fake-whatnot`. Taken, and kept, as the owner answered on 23 December 2026. | It imports `loaded` and the fake's face. | The list as it stood. |
 | The owner's try names the switch by its word, and has a step for dragging the video, on the private show. Taken, for review, on 2026-12-23. | `screen` has Capture first in the corner now, so "the first button" would make a copy and not switch. The video's moving (D23) is built in phase 2 by `screen` 4, and meets Whatnot's real page first in this try. It adds a minute with nobody watching. Line 5 stands as it was. | "The corner's second button": wrong again once `stop-all` fills the corner. No step: the first drag on Whatnot's page is then in mid-show. |
+| Whether the picture shows is told by one colour: the screen's at the box's middle against the `video`'s own there, to within what a video's coding takes. Taken, for review, on 2026-12-25. | The test then holds no colour of the fake's, and would see a cover, a blank and a `video` that lies under the screen. | `screen`'s nine points, which hold the fake's colours: they are private to its own tests, and nine points of its place are proved there. |
 
 ## 6. Map
 
@@ -281,29 +280,10 @@ second: "The owner's try" names it by its word, and has a step more.
 
 ## 8. Built
 
-**1, the design of try-quiet-chat (2026-12-23).** Every section
-written, from the plan's line for phase 2, the designs this one
-stands on, the pattern of `try-capture`, and nine lines of
-`docs/QUEUE.md` that waited for this design. No code landed. Tried
-outside the repository, in Chromium 159 with Playwright 1.63.0,
-behind a proxy that led nowhere, on a made-up page with a stand-in
-for the helper's screen, a dialog in an open shadow root with the
-`video` lifted over it: Playwright found the dialog, the `log` and
-a row's button by their roles, and read the log's text, markup as
-its own characters; the page gave the helper's element for a point
-beside the video, and an element of its own once the dialog was
-down; through two switches the `video` heard no `pause`. The five draft lines
-stay five, each made observable. `depends` gained `shell` and
-`fake-whatnot`; the done-check stays. Three lines left
-`docs/QUEUE.md`, taken in here, six there were put right, and two
-went there.
-
-affects: shell, screen, questions
-
-**The look after screen's (2026-12-23).** `screen` put Capture first
-in the corner and lets the seller drag the video: the owner's try
-follows both, by the last decision. Where the owner has answered
-since the design, the doc says what was settled, in lines 1 and 3
-too, and the hands it asked for are in their modules' designs. The
-walkthrough's steps stand: it presses the switch by its hand,
-wherever that is in the corner. Nothing was tried anew.
+Built on 2026-12-25, in one build slice after the design and the look
+of 2026-12-23. What they settled is in the sections above. The test
+was seen to fail on ten faults put into a copy of the helper, one at
+a time: joins shown, a line twice, a pause at the switch, a tick that
+does nothing or takes the wrong row, the questions in another order,
+the video too small or covered, and the helper's screen or its corner
+left over Whatnot's. Line 5, the owner's try, is still to come.
